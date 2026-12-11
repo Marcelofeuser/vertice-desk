@@ -14,6 +14,8 @@ Aplicativo web completo, didático e intuitivo para acompanhamento de day trader
 - **Macroeconomia & Calendário:** Principais indicadores (Selic, IPCA, Fed Funds, CPI, DXY, US10Y, Brent, Minério), calendário econômico com guia didático de impacto e gráfico da Curva de Juros Futuros (DI).
 - **Gestão de Risco:** Calculadora de Position Sizing (WIN, WDO e Ações), configuração de limites diários (Meta, Stop e Máx. Trades) e tabela de recuperação de drawdown.
 - **Performance & Playbook:** Gráficos de P&L por Setup e Faixa Horária, impacto de erros comportamentais e glossário didático pesquisável.
+- **IA Vértice (Copiloto de Investimentos):** Assistente inteligente conectado em tempo real ao seu diário de trades, gráficos (VWAP/EMAs), calendário macro e gestão de risco, com simulador de perfis (Conservador, Moderado e Arrojado) e suporte opcional a Gemini API Key.
+- **Comunidade & Chat Online:** Fórum de debates com categorias, curtidas, comentários e criação de tópicos + Chat Online dividido em salas (`#geral-pregao`, `#mini-indice`, `#mini-dolar`, `#macro-acoes`) com perfil editável e menção `@IA` para análises ao vivo na sala.
 - **Modo Didático (ON/OFF) & Tema Claro/Escuro:** Explicações contextuais ativáveis no topo da interface.
 
 ## Como Executar Localmente

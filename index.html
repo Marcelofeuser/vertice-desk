@@ -173,6 +173,8 @@
       <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="macro" data-active="false">Macroeconomia</button>
       <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="risk" data-active="false">Gestão de Risco</button>
       <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="analytics" data-active="false">Performance & Guia</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="ai" data-active="false">IA Investimentos</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="community" data-active="false">Comunidade & Chat</button>
     </nav>
   </header>
 
@@ -205,6 +207,14 @@
         <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="analytics" data-active="false">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Performance & Playbook</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="ai" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          <span>IA de Investimentos</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="community" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Comunidade & Chat</span>
         </button>
       </div>
 
@@ -850,6 +860,186 @@
           <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 text-xs"></div>
         </div>
       </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 7: IA VÉRTICE (COPILOTO DE INVESTIMENTOS & TRADING)   -->
+      <!-- ========================================================= -->
+      <section id="tab-ai" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight">IA Vértice — Copiloto de Investimentos</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Análise personalizada conectada ao seu diário, ao mercado ao vivo, à macroeconomia e à sua gestão de risco.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-ai-config-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">
+              Configurar API (Opcional)
+            </button>
+            <button id="btn-ai-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">
+              Limpar Conversa
+            </button>
+          </div>
+        </div>
+
+        <!-- OPTIONAL API KEY PANEL -->
+        <div id="ai-config-panel" class="hidden p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold">Motor de Inteligência Artificial</span>
+            <span id="ai-mode-badge" class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--success)] font-medium">Motor Local Integrado Ativo</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            A IA Vértice já funciona imediatamente usando o <strong>Motor Analítico Local</strong> conectado em tempo real aos seus trades, gráficos e calendário macro. Se desejar, você pode informar sua própria chave de API do Google Gemini (salva apenas no seu navegador) para respostas generativas avançadas.
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="ai-api-key-input" type="password" placeholder="Cole sua Gemini API Key (opcional)..." class="flex-1 min-w-[220px] px-3 py-2 rounded-lg" />
+            <button id="btn-save-ai-key" type="button" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Salvar Chave</button>
+            <button id="btn-clear-ai-key" type="button" class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">Usar Motor Local</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-4">
+          <!-- CHAT COLUMN -->
+          <div class="xl:col-span-3 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col overflow-hidden" style="min-height: 540px; max-height: 680px;">
+            <!-- QUICK PROMPTS -->
+            <div class="p-3 border-b border-[var(--card-border)] bg-[var(--content)] flex flex-wrap items-center gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)] mr-1 font-medium">Atalhos:</span>
+              <button type="button" data-ai-prompt="Analise minha performance e meus trades registrados" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Analisar minha performance</button>
+              <button type="button" data-ai-prompt="Qual a leitura técnica atual do WINJ26 e WDOJ26?" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Leitura WIN & WDO agora</button>
+              <button type="button" data-ai-prompt="Quais os alertas macroeconômicos de hoje e como me proteger?" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Alertas Macro</button>
+              <button type="button" data-ai-prompt="Como montar uma carteira equilibrada entre Renda Fixa, Ações e Day Trade?" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Plano de Alocação</button>
+              <button type="button" data-ai-prompt="Avalie minha gestão de risco e disciplina emocional" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Risco & Disciplina</button>
+            </div>
+
+            <!-- MESSAGES AREA -->
+            <div id="ai-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs leading-relaxed"></div>
+
+            <!-- INPUT FORM -->
+            <form id="ai-form" class="p-3 border-t border-[var(--card-border)] bg-[var(--content)] flex items-center gap-2">
+              <input id="ai-input" type="text" placeholder="Pergunte sobre seus trades, WIN, WDO, ações, renda fixa, gestão de risco ou macro..." class="flex-1 px-3.5 py-2.5 rounded-lg text-xs" autocomplete="off" />
+              <button id="ai-send-btn" type="submit" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0">Enviar</button>
+            </form>
+          </div>
+
+          <!-- LIVE AI DIAGNOSTICS SIDEBAR -->
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+              <h3 class="text-sm font-semibold">Diagnóstico Automático</h3>
+              <div id="ai-live-diagnostics" class="space-y-2.5"></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5 text-xs">
+              <h3 class="text-sm font-semibold">Simulador de Perfil</h3>
+              <p class="text-[var(--muted-foreground)]">Clique no seu perfil para a IA sugerir uma alocação didática de capital:</p>
+              <div class="grid grid-cols-1 gap-1.5">
+                <button type="button" data-ai-prompt="Sugira uma alocação para perfil Conservador com foco em proteção e renda fixa" class="px-3 py-2 rounded-lg text-left bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+                  <div class="font-semibold">Conservador</div>
+                  <div class="text-[var(--muted-foreground)]">Preservação + Selic 12,25%</div>
+                </button>
+                <button type="button" data-ai-prompt="Sugira uma alocação para perfil Moderado equilibrando renda fixa, ações e FIIs" class="px-3 py-2 rounded-lg text-left bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+                  <div class="font-semibold">Moderado</div>
+                  <div class="text-[var(--muted-foreground)]">Crescimento com controle</div>
+                </button>
+                <button type="button" data-ai-prompt="Sugira uma alocação para perfil Arrojado combinando ações, dólar e margem de day trade" class="px-3 py-2 rounded-lg text-left bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+                  <div class="font-semibold">Arrojado (Trader)</div>
+                  <div class="text-[var(--muted-foreground)]">Renda variável + margem ativa</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong class="text-[var(--foreground)]">Aviso Educacional:</strong> A IA Vértice é um copiloto analítico e educacional. As análises não constituem recomendação regulada de compra ou venda (CVM).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 8: COMUNIDADE VÉRTICE (DEBATES + CHAT ONLINE)         -->
+      <!-- ========================================================= -->
+      <section id="tab-community" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight">Comunidade Vértice — Debates & Chat Online</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Troque ideias de mercado, debata setups e converse ao vivo com outros traders nas salas do pregão.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 bg-[var(--card)] border border-[var(--border)] p-1 rounded-lg text-xs">
+              <button type="button" data-comm-view="both" data-active="true" class="comm-view-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer hidden xl:inline-block">Dividido</button>
+              <button type="button" data-comm-view="forum" data-active="false" class="comm-view-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer">Fórum de Debates</button>
+              <button type="button" data-comm-view="chat" data-active="false" class="comm-view-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer">Chat Online</button>
+            </div>
+            <button id="btn-new-post" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ Novo Debate</button>
+          </div>
+        </div>
+
+        <!-- PROFILE BAR -->
+        <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-[var(--muted-foreground)]">Seu perfil na comunidade:</span>
+            <input id="comm-handle-input" type="text" value="Você (Trader)" maxlength="24" class="px-2.5 py-1 rounded-lg w-40 font-medium" />
+            <select id="comm-role-input" class="px-2.5 py-1 rounded-lg">
+              <option value="Day Trader">Day Trader</option>
+              <option value="Swing Trader">Swing Trader</option>
+              <option value="Investidor">Investidor</option>
+              <option value="Analista Macro">Analista Macro</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            <span id="comm-online-count" class="tabular-nums font-medium text-[var(--foreground)]">18 traders online</span>
+            <span>• Dica: digite <strong class="text-[var(--primary)]">@IA</strong> no chat para chamar o copiloto</span>
+          </div>
+        </div>
+
+        <!-- SPLIT LAYOUT: FORUM + ONLINE CHAT -->
+        <div id="comm-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <!-- FORUM COLUMN -->
+          <div id="comm-forum-col" class="xl:col-span-7 space-y-3">
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center gap-2 text-xs">
+              <input id="forum-search" type="text" placeholder="Pesquisar debates, ativos ou estratégias..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg" />
+              <select id="forum-cat-filter" class="px-2.5 py-1.5 rounded-lg">
+                <option value="ALL">Todas categorias</option>
+                <option value="Análise Técnica">Análise Técnica</option>
+                <option value="Macroeconomia">Macroeconomia</option>
+                <option value="Gestão de Risco">Gestão de Risco</option>
+                <option value="Psicologia">Psicologia</option>
+                <option value="Ações & Investimentos">Ações & Investimentos</option>
+              </select>
+            </div>
+
+            <div id="forum-posts-list" class="space-y-3"></div>
+          </div>
+
+          <!-- ONLINE CHAT COLUMN -->
+          <div id="comm-chat-col" class="xl:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col overflow-hidden" style="min-height: 540px; max-height: 680px;">
+            <!-- ROOM TABS -->
+            <div class="p-2.5 border-b border-[var(--card-border)] bg-[var(--content)] flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+              <button type="button" data-chat-room="geral" data-active="true" class="chat-room-btn pill-btn shrink-0 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">#geral-pregao</button>
+              <button type="button" data-chat-room="win" data-active="false" class="chat-room-btn pill-btn shrink-0 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">#mini-indice</button>
+              <button type="button" data-chat-room="wdo" data-active="false" class="chat-room-btn pill-btn shrink-0 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">#mini-dolar</button>
+              <button type="button" data-chat-room="macro" data-active="false" class="chat-room-btn pill-btn shrink-0 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">#macro-acoes</button>
+            </div>
+
+            <!-- ACTIVE ROOM INFO -->
+            <div class="px-3.5 py-2 border-b border-[var(--card-border)] flex items-center justify-between text-xs">
+              <span id="chat-room-desc" class="text-[var(--muted-foreground)] truncate">Conversa geral do pregão em tempo real</span>
+              <label class="inline-flex items-center gap-1.5 shrink-0 cursor-pointer select-none text-[var(--muted-foreground)]">
+                <input id="chat-live-sim" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Feed ativo</span>
+              </label>
+            </div>
+
+            <!-- CHAT MESSAGES -->
+            <div id="chat-messages-list" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs"></div>
+
+            <!-- CHAT INPUT -->
+            <form id="chat-form" class="p-2.5 border-t border-[var(--card-border)] bg-[var(--content)] flex items-center gap-2">
+              <input id="chat-input" type="text" placeholder="Enviar mensagem na sala (use @IA para análise)..." class="flex-1 px-3 py-2 rounded-lg text-xs" autocomplete="off" />
+              <button type="submit" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -952,6 +1142,50 @@
         <div class="flex items-center justify-end gap-2 pt-2">
           <button id="btn-cancel-modal" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">Cancelar</button>
           <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Salvar Operação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL: NOVO DEBATE NA COMUNIDADE -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/50">
+    <div class="w-full max-w-lg rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h3 class="text-base font-semibold">Criar Novo Debate na Comunidade</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Compartilhe uma análise, dúvida ou tese de investimento.</p>
+        </div>
+        <button id="btn-close-post-modal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Fechar">✕</button>
+      </div>
+      <form id="post-form" class="space-y-3 text-xs">
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Título do Debate</span>
+          <input id="p-title" type="text" required placeholder="Ex: Pullback na VWAP após abertura de NY funciona melhor no WIN?" class="w-full px-3 py-2 rounded-lg" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Categoria</span>
+            <select id="p-cat" class="w-full px-3 py-2 rounded-lg">
+              <option value="Análise Técnica">Análise Técnica</option>
+              <option value="Macroeconomia">Macroeconomia</option>
+              <option value="Gestão de Risco">Gestão de Risco</option>
+              <option value="Psicologia">Psicologia</option>
+              <option value="Ações & Investimentos">Ações & Investimentos</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Ativo / Tag</span>
+            <input id="p-tag" type="text" value="WINJ26" placeholder="Ex: WINJ26, WDO, PETR4, Selic" class="w-full px-3 py-2 rounded-lg" />
+          </label>
+        </div>
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Descrição / Tese</span>
+          <textarea id="p-body" rows="4" required placeholder="Detalhe seu ponto de vista, gráfico observado ou dúvida..." class="w-full px-3 py-2 rounded-lg"></textarea>
+        </label>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="btn-cancel-post-modal" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Publicar Debate</button>
         </div>
       </form>
     </div>
@@ -2161,6 +2395,8 @@
           if (tabId === 'macro') renderMacro();
           if (tabId === 'risk') updateRiskCalc();
           if (tabId === 'analytics') renderAnalytics();
+          if (tabId === 'ai') renderAIPanel();
+          if (tabId === 'community') { applyCommunityView(); renderForum(); renderChatRoom(); }
         });
       }
 
@@ -2409,9 +2645,628 @@
         if (el) el.textContent = now.toLocaleTimeString('pt-BR', { hour12: false });
       }
 
+
+      // ==========================================================
+      // 12. IA VÉRTICE (COPILOTO DE INVESTIMENTOS & TRADING)
+      // ==========================================================
+      const AI_STORAGE_KEY = 'vertice_desk_ai_msgs_v1';
+      const AI_KEY_STORAGE = 'vertice_desk_gemini_key_v1';
+      const COMM_POSTS_KEY = 'vertice_desk_comm_posts_v1';
+      const COMM_CHAT_KEY = 'vertice_desk_comm_chat_v1';
+      const COMM_PROFILE_KEY = 'vertice_desk_comm_profile_v1';
+
+      const DEFAULT_AI_MSGS = [
+        {
+          role: 'assistant',
+          time: 'Agora',
+          text: 'Olá! Sou a **IA Vértice**, seu copiloto de investimentos e day trading.\n\nEstou conectado em tempo real ao seu **Diário de Operações**, aos **gráficos ao vivo (VWAP/EMAs)**, ao **Calendário Macro** e aos seus **Limites de Risco**.\n\nClique em um dos atalhos acima ou me pergunte qualquer coisa sobre seus trades, ativos (WIN, WDO, PETR4, VALE3, BTC), Renda Fixa ou gestão de risco!'
+        }
+      ];
+
+      const DEFAULT_POSTS = [
+        {
+          id: 'p1', author: 'Rafael_Mendes', role: 'Day Trader', time: 'Hoje 09:45',
+          category: 'Análise Técnica', tag: 'WINJ26', likes: 14, liked: false,
+          title: 'Pullback na VWAP após 10h30: vocês filtram pelo DI1F27?',
+          body: 'Notei nas últimas 3 semanas que minhas entradas de Pullback na VWAP no Mini-Índice sobem de 55% para 72% de acerto quando só entro comprado se o DI1F27 estiver caindo ou estável. Mais alguém usa esse filtro de juros?',
+          comments: [
+            { author: 'Camila_Fluxo', role: 'Analista Macro', time: '09:58', text: 'Sim! DI subindo forte drena liquidez dos bancos e varejo no Ibovespa. Filtrar pela curva de juros evita a maioria dos falsos rompimentos no WIN.' },
+            { author: 'Lucas_WDO', role: 'Day Trader', time: '10:06', text: 'Faço exatamente isso, mas olho também o S&P 500 futuro junto com o DI.' }
+          ]
+        },
+        {
+          id: 'p2', author: 'Camila_Fluxo', role: 'Analista Macro', time: 'Hoje 09:12',
+          category: 'Macroeconomia', tag: 'Payroll / WDO', likes: 21, liked: false,
+          title: 'Checklist para operar dias de Payroll (10h30) sem levar violinada',
+          body: 'Em dias de Payroll nos EUA, costumo zerar qualquer posição 5 minutos antes das 10h30 e só voltar a operar após o fechamento do primeiro candle de 5 minutos (10h35), quando o spread do book normaliza. Qual o protocolo de vocês?',
+          comments: [
+            { author: 'Bruno_Risk', role: 'Gestão de Risco', time: '09:24', text: 'Regra de ouro. Slippage em notícia de alto impacto destrói o payoff da semana inteira.' }
+          ]
+        },
+        {
+          id: 'p3', author: 'Marina_Alocacao', role: 'Investidor', time: 'Ontem 18:30',
+          category: 'Ações & Investimentos', tag: 'Selic 12,25%', likes: 19, liked: false,
+          title: 'Estratégia Barbell: 80% em Renda Fixa (Selic/IPCA+) + 20% Renda Variável e Margem',
+          body: 'Para quem faz day trade, manter o patrimônio principal rendendo 12,25% a.a. no Tesouro Selic / CDB liquidez diária (que também serve de garantia na corretora) tira a pressão psicológica de precisar ganhar todo dia no pregão.',
+          comments: []
+        }
+      ];
+
+      const DEFAULT_CHAT = {
+        geral: [
+          { author: 'Rafael_Mendes', role: 'Day Trader', time: '09:50', text: 'Bom dia pessoal! WIN abriu respeitando bem a VWAP hoje.' },
+          { author: 'Camila_Fluxo', role: 'Analista Macro', time: '09:55', text: 'Fiquem atentos ao Payroll às 10h30 — volatilidade deve aumentar no WDO e no DXY.' },
+          { author: 'Bruno_Risk', role: 'Gestão de Risco', time: '10:02', text: 'Lembrem de travar o stop diário na plataforma antes da notícia!' }
+        ],
+        win: [
+          { author: 'Rafael_Mendes', role: 'Day Trader', time: '10:04', text: 'WIN segurando acima da EMA 9 no 5m, Petrobras ajudando com Brent em alta.' }
+        ],
+        wdo: [
+          { author: 'Lucas_WDO', role: 'Day Trader', time: '10:01', text: 'DXY cedendo -0,32% lá fora, dando alívio vendedor no Mini-Dólar.' }
+        ],
+        macro: [
+          { author: 'Marina_Alocacao', role: 'Investidor', time: '09:40', text: 'IPCA-15 veio em 0,39% vs 0,42% esperado — alívio leve na ponta curta do DI.' }
+        ]
+      };
+
+      const ROOM_DESCS = {
+        geral: 'Conversa geral do pregão em tempo real',
+        win: 'Análises de fluxo, VWAP e níveis do Mini-Índice (WIN)',
+        wdo: 'Dólar futuro (WDO), DXY e fluxo cambial',
+        macro: 'Macroeconomia, Selic, ações (PETR4, VALE3) e investimentos'
+      };
+
+      let aiMessages = loadJSON(AI_STORAGE_KEY, DEFAULT_AI_MSGS);
+      let commPosts = loadJSON(COMM_POSTS_KEY, DEFAULT_POSTS);
+      let commChat = loadJSON(COMM_CHAT_KEY, DEFAULT_CHAT);
+      let commProfile = loadJSON(COMM_PROFILE_KEY, { handle: 'Você (Trader)', role: 'Day Trader' });
+      let activeChatRoom = 'geral';
+      let activeCommView = 'both';
+      let expandedPostIds = new Set(['p1']);
+
+      function saveCommunityAndAI() {
+        try {
+          localStorage.setItem(AI_STORAGE_KEY, JSON.stringify(aiMessages.slice(-40)));
+          localStorage.setItem(COMM_POSTS_KEY, JSON.stringify(commPosts));
+          localStorage.setItem(COMM_CHAT_KEY, JSON.stringify(commChat));
+          localStorage.setItem(COMM_PROFILE_KEY, JSON.stringify(commProfile));
+        } catch {}
+      }
+
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function formatRichText(text) {
+        return escapeHTML(text)
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="text-[var(--foreground)]">$1</strong>')
+          .replace(/\n/g, '<br />');
+      }
+
+      function getLiveContextSummary() {
+        const trades = state.trades;
+        const nets = trades.map((t) => ({ t, m: computeTradeMetrics(t) }));
+        const totalNet = nets.reduce((a, x) => a + x.m.net, 0);
+        const wins = nets.filter((x) => x.m.net >= 0);
+        const losses = nets.filter((x) => x.m.net < 0);
+        const wr = trades.length ? (wins.length / trades.length) * 100 : 0;
+        const avgWin = wins.length ? wins.reduce((a, x) => a + x.m.net, 0) / wins.length : 0;
+        const avgLoss = losses.length ? losses.reduce((a, x) => a + Math.abs(x.m.net), 0) / losses.length : 0;
+        const payoff = avgLoss > 0 ? avgWin / avgLoss : (avgWin > 0 ? 2.5 : 0);
+        const planCount = trades.filter((t) => t.discipline === 'Seguiu o plano').length;
+        const discPct = trades.length ? Math.round((planCount / trades.length) * 100) : 100;
+        const errNet = nets.filter((x) => x.t.discipline !== 'Seguiu o plano').reduce((a, x) => a + x.m.net, 0);
+
+        const bySetup = {};
+        nets.forEach(({ t, m }) => { bySetup[t.setup] = (bySetup[t.setup] || 0) + m.net; });
+        const sortedSetups = Object.entries(bySetup).sort((a, b) => b[1] - a[1]);
+        const bestSetup = sortedSetups[0] || ['Pullback VWAP', 0];
+        const worstSetup = sortedSetups[sortedSetups.length - 1] || ['--', 0];
+
+        const winM = state.market.WINJ26;
+        const wdoM = state.market.WDOJ26;
+        const winLast = winM.candles[winM.candles.length - 1];
+        const wdoLast = wdoM.candles[wdoM.candles.length - 1];
+
+        return {
+          totalTrades: trades.length, totalNet, wr, payoff, discPct, errNet,
+          bestSetup, worstSetup,
+          winPrice: winLast.close, winVwap: winLast.vwap, winBias: winLast.close >= winLast.vwap ? 'Comprador (acima da VWAP)' : 'Vendedor (abaixo da VWAP)', winPressure: winM.buyPressure,
+          wdoPrice: wdoLast.close, wdoVwap: wdoLast.vwap, wdoBias: wdoLast.close >= wdoLast.vwap ? 'Comprador (acima da VWAP)' : 'Vendedor (abaixo da VWAP)', wdoPressure: wdoM.buyPressure
+        };
+      }
+
+      function generateLocalAIResponse(prompt) {
+        const q = prompt.toLowerCase();
+        const ctx = getLiveContextSummary();
+
+        if (q.includes('performance') || q.includes('trade') || q.includes('diário') || q.includes('diario') || q.includes('resultado')) {
+          return `**Diagnóstico da sua Performance Atual**\n` +
+            `• **Resultado Líquido Total:** ${fmtBRL(ctx.totalNet, true)} em ${ctx.totalTrades} operações.\n` +
+            `• **Taxa de Acerto:** ${ctx.wr.toFixed(1)}% | **Payoff:** ${ctx.payoff.toFixed(2).replace('.', ',')}x.\n` +
+            `• **Melhor Setup:** ${ctx.bestSetup[0]} (${fmtBRL(ctx.bestSetup[1], true)}).\n` +
+            `• **Ponto de Atenção:** Setup **${ctx.worstSetup[0]}** (${fmtBRL(ctx.worstSetup[1], true)}) e trades fora do plano somaram **${fmtBRL(ctx.errNet, true)}**.\n\n` +
+            `**Recomendação prática:** Concentre seus próximos contratos no setup **${ctx.bestSetup[0]}** e elimine entradas por impulso (FOMO / fora de horário) — sua aderência ao plano está em **${ctx.discPct}%**.`;
+        }
+
+        if (q.includes('win') || q.includes('wdo') || q.includes('técnica') || q.includes('tecnica') || q.includes('mercado') || q.includes('vwap') || q.includes('gráfico') || q.includes('grafico')) {
+          return `**Leitura Técnica Ao Vivo (Mercado Intraday)**\n` +
+            `• **WINJ26 (Mini-Índice):** ${fmtPrice(ctx.winPrice, 0)} pts | VWAP: ${fmtPrice(ctx.winVwap, 0)} | Viés: **${ctx.winBias}** | Pressão compradora: ${ctx.winPressure}%.\n` +
+            `• **WDOJ26 (Mini-Dólar):** ${fmtPrice(ctx.wdoPrice, 1)} | VWAP: ${fmtPrice(ctx.wdoVwap, 1)} | Viés: **${ctx.wdoBias}** | Pressão compradora: ${ctx.wdoPressure}%.\n\n` +
+            `**Dica operacional:** Priorize entradas a favor da VWAP após pequenos recuos (pullbacks) na EMA 9/21, evitando comprar esticado em máximas ou vender em mínimas sem confirmação de volume.`;
+        }
+
+        if (q.includes('macro') || q.includes('payroll') || q.includes('ipca') || q.includes('selic') || q.includes('fomc') || q.includes('notícia') || q.includes('noticia')) {
+          return `**Radar Macroeconômico & Proteção no Pregão**\n` +
+            `• **IPCA-15 (BR 09h00):** Veio em 0,39% (abaixo da projeção de 0,42%), trazendo alívio leve à curva de juros (DI).\n` +
+            `• **Payroll EUA (10h30 — Alto Impacto):** Projeção 195K vs. 212K anterior. É o maior gatilho de volatilidade do dia.\n` +
+            `• **Ata do FOMC (15h00 — Alto Impacto):** Pode reprecificar o DXY e os Treasuries (US10Y em 4,18%).\n\n` +
+            `**Protocolo de proteção:** Fique zerado 5 minutos antes de dados 3/3 e só volte a operar após o book normalizar.`;
+        }
+
+        if (q.includes('conservador')) {
+          return `**Sugestão Educacional — Perfil Conservador**\n` +
+            `• **70% Pós-fixado (Tesouro Selic / CDB 100% CDI):** Aproveita a Selic em 12,25% a.a. com liquidez diária.\n` +
+            `• **20% Inflação (Tesouro IPCA+ curto/médio):** Proteção real de poder de compra.\n` +
+            `• **10% Multimercado / Ações defensivas de dividendos:** Exposição controlada.\n\n` +
+            `*Se operar day trade, utilize no máximo 2% a 5% do patrimônio como margem e mantenha a reserva intacta.*`;
+        }
+
+        if (q.includes('moderado')) {
+          return `**Sugestão Educacional — Perfil Moderado**\n` +
+            `• **50% Renda Fixa (Selic + IPCA+):** Base sólida e geradora de caixa.\n` +
+            `• **25% Ações de Qualidade (Brasil + ETF S&P 500):** Crescimento no longo prazo com proteção cambial.\n` +
+            `• **15% Fundos Imobiliários (FIIs):** Renda mensal recorrente.\n` +
+            `• **10% Caixa de Oportunidade / Margem Trading:** Permite operar com tranquilidade psicológica.`;
+        }
+
+        if (q.includes('arrojado') || q.includes('alocação') || q.includes('alocacao') || q.includes('carteira') || q.includes('investir') || q.includes('renda fixa') || q.includes('ações') || q.includes('acoes')) {
+          return `**Plano de Alocação Inteligente (Estilo Barbell para Traders)**\n` +
+            `• **45% Renda Fixa Líquida (Selic 12,25%):** Serve como colchão de segurança e garantia para margem na B3.\n` +
+            `• **30% Ações & ETFs Globais (ex: PETR4, VALE3, S&P 500):** Combina dividendos locais com dolarização.\n` +
+            `• **15% FIIs / Renda Mensal:** Fluxo recorrente independente do pregão.\n` +
+            `• **10% Capital de Giro para Day Trade:** Com risco máximo de **1% por operação** e stop diário de **${fmtBRL(state.limits.stop)}**.`;
+        }
+
+        if (q.includes('risco') || q.includes('stop') || q.includes('disciplina') || q.includes('emocional') || q.includes('psicologia') || q.includes('drawdown')) {
+          return `**Auditoria de Risco & Disciplina**\n` +
+            `• **Estado emocional atual:** ${state.mood}.\n` +
+            `• **Aderência ao plano:** ${ctx.discPct}% das operações.\n` +
+            `• **Regras configuradas:** Meta ${fmtBRL(state.limits.goal)} | Stop Diário -${fmtBRL(state.limits.stop)} | Máx. ${state.limits.maxTrades} trades/dia.\n\n` +
+            `**Regra prática:** Nunca mova o stop loss contra a operação. Se atingir 2 perdas seguidas no dia, pause 30 minutos ou reduza a mão pela metade na aba **Gestão de Risco**.`;
+        }
+
+        if (q.includes('petr') || q.includes('vale') || q.includes('btc') || q.includes('bitcoin')) {
+          const sym = q.includes('petr') ? 'PETR4' : (q.includes('vale') ? 'VALE3' : 'BTCUSD');
+          const m = state.market[sym];
+          const sp = ASSET_SPECS[sym];
+          const last = m.candles[m.candles.length - 1];
+          const pct = ((last.close - m.openDay) / m.openDay) * 100;
+          return `**Raio-X Ao Vivo de ${sym} (${sp.name})**\n` +
+            `• **Preço atual:** ${fmtPrice(last.close, sp.decimals)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% no dia).\n` +
+            `• **VWAP Intraday:** ${fmtPrice(last.vwap, sp.decimals)} — preço está **${last.close >= last.vwap ? 'acima (viés comprador)' : 'abaixo (viés vendedor)'}**.\n` +
+            `• **Fluxo:** ${m.buyPressure}% compra vs. ${100 - m.buyPressure}% venda.\n` +
+            `• **Dica:** Antes de montar posição, valide o tamanho da mão na aba **Gestão de Risco** para manter a perda máxima sob controle.`;
+        }
+
+        return `**Análise Rápida — IA Vértice**\n` +
+          `Com base no seu contexto atual (**${ctx.totalTrades} trades**, resultado líquido **${fmtBRL(ctx.totalNet, true)}**, WIN em **${fmtPrice(ctx.winPrice, 0)}** e Selic em **12,25%**):\n\n` +
+          `1. **No curto prazo (Day Trade):** Mantenha foco no seu melhor setup (**${ctx.bestSetup[0]}**) e respeite o stop diário de **${fmtBRL(state.limits.stop)}**.\n` +
+          `2. **No médio/longo prazo:** Aproveite juros reais altos para manter sua base em Renda Fixa líquida e diversifique gradualmente em ativos geradores de caixa e dólar.\n\n` +
+          `Se quiser aprofundar, pergunte sobre um ativo específico (**WIN, WDO, PETR4, VALE3, BTC**), **alocação de carteira** ou **análise do seu diário**!`;
+      }
+
+      async function askVerticeAI(userPrompt) {
+        const apiKey = localStorage.getItem(AI_KEY_STORAGE);
+        if (!apiKey) {
+          return generateLocalAIResponse(userPrompt);
+        }
+        try {
+          const ctx = getLiveContextSummary();
+          const sysPrompt = `Você é a IA Vértice, copiloto educacional de investimentos e day trading em português do Brasil. Contexto atual do usuário: ${ctx.totalTrades} trades, resultado ${fmtBRL(ctx.totalNet, true)}, Win Rate ${ctx.wr.toFixed(1)}%, Payoff ${ctx.payoff.toFixed(2)}x, melhor setup ${ctx.bestSetup[0]}, WINJ26 a ${fmtPrice(ctx.winPrice, 0)} (${ctx.winBias}), WDOJ26 a ${fmtPrice(ctx.wdoPrice, 1)} (${ctx.wdoBias}), Selic 12,25%. Responda de forma clara, objetiva, didática e profissional.`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: sysPrompt + '\n\nPergunta do usuário: ' + userPrompt }] }]
+            })
+          });
+          if (!res.ok) throw new Error('API status ' + res.status);
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          return txt || generateLocalAIResponse(userPrompt);
+        } catch {
+          return generateLocalAIResponse(userPrompt) + '\n\n*(Fallback automático para o Motor Local Integrado)*';
+        }
+      }
+
+      function renderAIPanel() {
+        const key = localStorage.getItem(AI_KEY_STORAGE);
+        const badge = document.getElementById('ai-mode-badge');
+        if (badge) {
+          badge.textContent = key ? 'Gemini API Conectada' : 'Motor Local Integrado Ativo';
+        }
+
+        const box = document.getElementById('ai-messages');
+        if (box) {
+          box.innerHTML = aiMessages.map((m) => {
+            const isUser = m.role === 'user';
+            return `
+              <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[88%] rounded-xl px-3.5 py-2.5 space-y-1 ${isUser ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]'}">
+                  <div class="flex items-center justify-between gap-3 text-[11px] opacity-75">
+                    <span class="font-semibold">${isUser ? commProfile.handle : 'IA Vértice'}</span>
+                    <span>${m.time}</span>
+                  </div>
+                  <div>${isUser ? escapeHTML(m.text) : formatRichText(m.text)}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          box.scrollTop = box.scrollHeight;
+        }
+
+        const diag = document.getElementById('ai-live-diagnostics');
+        if (diag) {
+          const ctx = getLiveContextSummary();
+          diag.innerHTML = `
+            <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-0.5">
+              <div class="text-[var(--muted-foreground)]">Score de Disciplina</div>
+              <div class="text-base font-bold tabular-nums ${ctx.discPct >= 80 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${ctx.discPct}% no plano</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-0.5">
+              <div class="text-[var(--muted-foreground)]">Setup Mais Lucrativo</div>
+              <div class="font-semibold text-[var(--foreground)]">${ctx.bestSetup[0]}</div>
+              <div class="font-mono tabular-nums text-[var(--success)]">${fmtBRL(ctx.bestSetup[1], true)}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-0.5">
+              <div class="text-[var(--muted-foreground)]">Viés WINJ26 Agora</div>
+              <div class="font-semibold text-[var(--foreground)]">${ctx.winBias}</div>
+            </div>
+          `;
+        }
+      }
+
+      async function handleSendAI(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        aiMessages.push({ role: 'user', time: now, text: clean });
+        renderAIPanel();
+
+        const btn = document.getElementById('ai-send-btn');
+        if (btn) btn.disabled = true;
+        const reply = await askVerticeAI(clean);
+        if (btn) btn.disabled = false;
+
+        aiMessages.push({ role: 'assistant', time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), text: reply });
+        saveCommunityAndAI();
+        renderAIPanel();
+      }
+
+      // ==========================================================
+      // 13. COMUNIDADE VÉRTICE (FÓRUM + CHAT ONLINE)
+      // ==========================================================
+      function applyCommunityView() {
+        const fCol = document.getElementById('comm-forum-col');
+        const cCol = document.getElementById('comm-chat-col');
+        if (!fCol || !cCol) return;
+        document.querySelectorAll('.comm-view-btn').forEach((b) => {
+          b.dataset.active = String(b.dataset.commView === activeCommView);
+        });
+        if (activeCommView === 'forum') {
+          fCol.className = 'xl:col-span-12 space-y-3';
+          cCol.classList.add('hidden');
+        } else if (activeCommView === 'chat') {
+          fCol.classList.add('hidden');
+          cCol.className = 'xl:col-span-12 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col overflow-hidden';
+        } else {
+          fCol.className = 'xl:col-span-7 space-y-3';
+          cCol.className = 'xl:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col overflow-hidden';
+        }
+      }
+
+      function renderForum() {
+        const q = (document.getElementById('forum-search')?.value || '').toLowerCase();
+        const cat = document.getElementById('forum-cat-filter')?.value || 'ALL';
+        const list = commPosts.filter((p) => {
+          if (cat !== 'ALL' && p.category !== cat) return false;
+          if (q && !(p.title + ' ' + p.body + ' ' + p.tag + ' ' + p.author).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const container = document.getElementById('forum-posts-list');
+        if (!container) return;
+        if (!list.length) {
+          container.innerHTML = '<div class="p-6 text-center text-xs text-[var(--muted-foreground)] rounded-xl bg-[var(--card)] border border-[var(--border)]">Nenhum debate encontrado. Crie o primeiro tópico!</div>';
+          return;
+        }
+
+        container.innerHTML = list.map((p) => {
+          const isOpen = expandedPostIds.has(p.id);
+          return `
+            <article class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-[var(--foreground)]">${escapeHTML(p.author)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">${escapeHTML(p.role)}</span>
+                  <span class="text-[var(--muted-foreground)]">• ${escapeHTML(p.time)}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--primary)] font-medium">${escapeHTML(p.category)}</span>
+                  <span class="px-2 py-0.5 rounded bg-[var(--content)] font-mono text-[var(--muted-foreground)]">${escapeHTML(p.tag)}</span>
+                </div>
+              </div>
+
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">${escapeHTML(p.title)}</h3>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHTML(p.body)}</p>
+
+              <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <button type="button" data-like-post="${p.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer ${p.liked ? 'text-[var(--primary)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+                    ▲ <span>${p.likes}</span>
+                  </button>
+                  <button type="button" data-toggle-comments="${p.id}" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                    💬 ${p.comments.length} ${p.comments.length === 1 ? 'resposta' : 'respostas'}
+                  </button>
+                </div>
+                ${p.author === commProfile.handle ? `<button type="button" data-del-post="${p.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">Excluir</button>` : ''}
+              </div>
+
+              ${isOpen ? `
+                <div class="pt-2 space-y-2 border-t border-[var(--card-border)]">
+                  ${p.comments.map((cm) => `
+                    <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-1">
+                      <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-semibold">${escapeHTML(cm.author)} <span class="font-normal text-[var(--muted-foreground)]">(${escapeHTML(cm.role)})</span></span>
+                        <span class="text-[var(--muted-foreground)]">${escapeHTML(cm.time)}</span>
+                      </div>
+                      <p class="text-[var(--muted-foreground)]">${escapeHTML(cm.text)}</p>
+                    </div>
+                  `).join('')}
+                  <form data-reply-form="${p.id}" class="flex items-center gap-2 pt-1">
+                    <input type="text" required placeholder="Escreva sua contribuição no debate..." class="flex-1 px-3 py-1.5 rounded-lg text-xs" />
+                    <button type="submit" class="px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Responder</button>
+                  </form>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-like-post]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const post = commPosts.find((x) => x.id === btn.dataset.likePost);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            saveCommunityAndAI();
+            renderForum();
+          });
+        });
+
+        container.querySelectorAll('[data-toggle-comments]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleComments;
+            if (expandedPostIds.has(id)) expandedPostIds.delete(id); else expandedPostIds.add(id);
+            renderForum();
+          });
+        });
+
+        container.querySelectorAll('[data-del-post]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            commPosts = commPosts.filter((x) => x.id !== btn.dataset.delPost);
+            saveCommunityAndAI();
+            renderForum();
+          });
+        });
+
+        container.querySelectorAll('[data-reply-form]').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = form.querySelector('input');
+            const val = inp.value.trim();
+            if (!val) return;
+            const post = commPosts.find((x) => x.id === form.dataset.replyForm);
+            if (post) {
+              post.comments.push({
+                author: commProfile.handle,
+                role: commProfile.role,
+                time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+                text: val
+              });
+              saveCommunityAndAI();
+              renderForum();
+            }
+          });
+        });
+      }
+
+      function renderChatRoom() {
+        document.querySelectorAll('.chat-room-btn').forEach((b) => {
+          b.dataset.active = String(b.dataset.chatRoom === activeChatRoom);
+        });
+        const desc = document.getElementById('chat-room-desc');
+        if (desc) desc.textContent = ROOM_DESCS[activeChatRoom] || '';
+
+        const list = document.getElementById('chat-messages-list');
+        if (!list) return;
+        const msgs = commChat[activeChatRoom] || [];
+        list.innerHTML = msgs.map((m) => {
+          const isMe = m.author === commProfile.handle;
+          const isAI = m.author === 'IA Vértice';
+          return `
+            <div class="p-2.5 rounded-lg ${isMe ? 'bg-[var(--primary)] text-[var(--primary-foreground)] ml-6' : (isAI ? 'bg-[var(--content)] border border-[var(--primary)]' : 'bg-[var(--content)] mr-4')} space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px] ${isMe ? 'opacity-85' : 'text-[var(--muted-foreground)]'}">
+                <span class="font-semibold ${isMe ? '' : (isAI ? 'text-[var(--primary)]' : 'text-[var(--foreground)]')}">${escapeHTML(m.author)} • ${escapeHTML(m.role)}</span>
+                <span class="font-mono">${escapeHTML(m.time)}</span>
+              </div>
+              <div class="leading-relaxed">${isAI ? formatRichText(m.text) : escapeHTML(m.text)}</div>
+            </div>
+          `;
+        }).join('');
+        list.scrollTop = list.scrollHeight;
+      }
+
+      const LIVE_CHAT_POOL = [
+        { room: 'geral', author: 'Thiago_Tape', role: 'Day Trader', text: 'Atenção à liquidez próxima da VWAP no Mini-Índice, defesa forte compradora.' },
+        { room: 'win', author: 'Rafael_Mendes', role: 'Day Trader', text: 'EMA 9 inclinando bem no 5m do WIN, aguardando pullback curto sem perseguir preço.' },
+        { room: 'wdo', author: 'Lucas_WDO', role: 'Day Trader', text: 'Fluxo estrangeiro vendendo contratos no WDO acompanhando queda do DXY.' },
+        { room: 'macro', author: 'Camila_Fluxo', role: 'Analista Macro', text: 'US10Y cedendo mais 2 bps agora, dando fôlego para bolsas emergentes.' },
+        { room: 'geral', author: 'Bruno_Risk', role: 'Gestão de Risco', text: 'Meta diária batida por aqui! Protegendo lucro e encerrando o pregão.' }
+      ];
+      let liveChatIdx = 0;
+
+      function simulateCommunityChatTick() {
+        const chk = document.getElementById('chat-live-sim');
+        if (!state.simRunning || (chk && !chk.checked)) return;
+        const item = LIVE_CHAT_POOL[liveChatIdx % LIVE_CHAT_POOL.length];
+        liveChatIdx++;
+        if (!commChat[item.room]) commChat[item.room] = [];
+        commChat[item.room].push({
+          author: item.author,
+          role: item.role,
+          time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          text: item.text
+        });
+        if (commChat[item.room].length > 50) commChat[item.room].shift();
+        if (state.activeTab === 'community' && activeChatRoom === item.room) {
+          renderChatRoom();
+        }
+      }
+
+      function bindAIAndCommunityEvents() {
+        // AI panel events
+        document.getElementById('btn-ai-config-toggle')?.addEventListener('click', () => {
+          document.getElementById('ai-config-panel').classList.toggle('hidden');
+        });
+        document.getElementById('btn-save-ai-key')?.addEventListener('click', () => {
+          const val = document.getElementById('ai-api-key-input').value.trim();
+          if (val) {
+            localStorage.setItem(AI_KEY_STORAGE, val);
+            document.getElementById('ai-api-key-input').value = '';
+            renderAIPanel();
+          }
+        });
+        document.getElementById('btn-clear-ai-key')?.addEventListener('click', () => {
+          localStorage.removeItem(AI_KEY_STORAGE);
+          renderAIPanel();
+        });
+        document.getElementById('btn-ai-clear')?.addEventListener('click', () => {
+          aiMessages = JSON.parse(JSON.stringify(DEFAULT_AI_MSGS));
+          saveCommunityAndAI();
+          renderAIPanel();
+        });
+        document.querySelectorAll('[data-ai-prompt]').forEach((btn) => {
+          btn.addEventListener('click', () => handleSendAI(btn.dataset.aiPrompt));
+        });
+        document.getElementById('ai-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('ai-input');
+          const txt = inp.value;
+          inp.value = '';
+          handleSendAI(txt);
+        });
+
+        // Community profile
+        const hInp = document.getElementById('comm-handle-input');
+        const rInp = document.getElementById('comm-role-input');
+        if (hInp) {
+          hInp.value = commProfile.handle;
+          hInp.addEventListener('input', () => {
+            commProfile.handle = hInp.value.trim() || 'Você (Trader)';
+            saveCommunityAndAI();
+          });
+        }
+        if (rInp) {
+          rInp.value = commProfile.role;
+          rInp.addEventListener('change', () => {
+            commProfile.role = rInp.value;
+            saveCommunityAndAI();
+          });
+        }
+
+        // Community view switcher
+        document.querySelectorAll('.comm-view-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCommView = btn.dataset.commView;
+            applyCommunityView();
+          });
+        });
+
+        // Forum filters & New Post modal
+        document.getElementById('forum-search')?.addEventListener('input', renderForum);
+        document.getElementById('forum-cat-filter')?.addEventListener('change', renderForum);
+        const postModal = document.getElementById('post-modal');
+        const closePostModal = () => { postModal.classList.add('hidden'); postModal.classList.remove('flex'); };
+        document.getElementById('btn-new-post')?.addEventListener('click', () => {
+          postModal.classList.remove('hidden'); postModal.classList.add('flex');
+        });
+        document.getElementById('btn-close-post-modal')?.addEventListener('click', closePostModal);
+        document.getElementById('btn-cancel-post-modal')?.addEventListener('click', closePostModal);
+        document.getElementById('post-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newPost = {
+            id: 'p_' + Date.now(),
+            author: commProfile.handle,
+            role: commProfile.role,
+            time: 'Agora ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+            category: document.getElementById('p-cat').value,
+            tag: document.getElementById('p-tag').value.trim() || 'Geral',
+            likes: 1,
+            liked: true,
+            title: document.getElementById('p-title').value.trim(),
+            body: document.getElementById('p-body').value.trim(),
+            comments: []
+          };
+          commPosts.unshift(newPost);
+          expandedPostIds.add(newPost.id);
+          saveCommunityAndAI();
+          document.getElementById('p-title').value = '';
+          document.getElementById('p-body').value = '';
+          closePostModal();
+          renderForum();
+        });
+
+        // Chat rooms & send message
+        document.querySelectorAll('.chat-room-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeChatRoom = btn.dataset.chatRoom;
+            renderChatRoom();
+          });
+        });
+        document.getElementById('chat-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('chat-input');
+          const txt = inp.value.trim();
+          if (!txt) return;
+          inp.value = '';
+          const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          if (!commChat[activeChatRoom]) commChat[activeChatRoom] = [];
+          commChat[activeChatRoom].push({ author: commProfile.handle, role: commProfile.role, time: now, text: txt });
+          saveCommunityAndAI();
+          renderChatRoom();
+
+          if (txt.toLowerCase().includes('@ia')) {
+            const aiReply = await askVerticeAI(txt.replace(/@ia/gi, '').trim() || 'Resumo do mercado agora');
+            commChat[activeChatRoom].push({
+              author: 'IA Vértice',
+              role: 'Copiloto IA',
+              time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+              text: aiReply
+            });
+            saveCommunityAndAI();
+            renderChatRoom();
+          }
+        });
+
+        setInterval(simulateCommunityChatTick, 24000);
+      }
+
       // Boot
       initMarketData();
       bindEvents();
+      bindAIAndCommunityEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
