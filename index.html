@@ -175,6 +175,7 @@
       <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="analytics" data-active="false">Performance & Guia</button>
       <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="ai" data-active="false">IA Investimentos</button>
       <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="community" data-active="false">Comunidade & Chat</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="pro" data-active="false">Mentoria & Cursos PRO</button>
     </nav>
   </header>
 
@@ -215,6 +216,13 @@
         <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="community" data-active="false">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>Comunidade & Chat</span>
+        </button>
+        <button class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="pro" data-active="false">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span class="truncate">Mentoria & Cursos</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--warning)] text-[var(--primary-foreground)] shrink-0">PRO</span>
         </button>
       </div>
 
@@ -1040,6 +1048,164 @@
         </div>
       </section>
 
+
+      <!-- ========================================================= -->
+      <!-- TAB 9: MENTORIA & CURSOS (VERSÃO PRO — ASSINATURA MENSAL) -->
+      <!-- ========================================================= -->
+      <section id="tab-pro" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-semibold tracking-tight">Mentoria & Cursos</h2>
+              <span id="pro-header-badge" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[var(--primary-foreground)]">PRO</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Formação contínua, revisão de operações e mentorias ao vivo exclusivas para assinantes mensais.</p>
+          </div>
+          <div id="pro-header-actions" class="flex items-center gap-2"></div>
+        </div>
+
+        <!-- PAYWALL VIEW (VISIBLE WHEN NOT SUBSCRIBED) -->
+        <div id="pro-paywall-view" class="space-y-5">
+          <!-- HERO SUBSCRIPTION CARD -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--content)] text-xs font-semibold text-[var(--warning)]">
+                Acesso Exclusivo para Assinantes Vértice PRO
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Acelere sua consistência com Mentoria ao Vivo e Cursos Profissionais</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                Desbloqueie todas as trilhas gravadas de Mini-Índice, Mini-Dólar, Macroeconomia e Gestão de Risco, participe das salas semanais de revisão de pregão e agende mentorias individuais 1:1 com análise do seu Diário de Trades.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
+                <div class="flex items-center gap-2"><span class="text-[var(--success)] font-bold">✓</span><span>4 Trilhas completas (14 aulas práticas)</span></div>
+                <div class="flex items-center gap-2"><span class="text-[var(--success)] font-bold">✓</span><span>3 Mentorias ao vivo toda semana</span></div>
+                <div class="flex items-center gap-2"><span class="text-[var(--success)] font-bold">✓</span><span>1 Sessão 1:1 mensal de revisão de diário</span></div>
+                <div class="flex items-center gap-2"><span class="text-[var(--success)] font-bold">✓</span><span>Playbooks e planilhas institucionais</span></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Escolha seu plano</span>
+                <div class="inline-flex bg-[var(--card)] border border-[var(--border)] rounded-lg p-0.5">
+                  <button type="button" data-billing="monthly" data-active="true" class="billing-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer">Mensal</button>
+                  <button type="button" data-billing="annual" data-active="false" class="billing-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer">Anual (-20%)</button>
+                </div>
+              </div>
+
+              <div class="space-y-0.5">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="pro-price-display" class="text-3xl font-bold tabular-nums tracking-tight">R$ 149,90</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">/ mês</span>
+                </div>
+                <p id="pro-price-note" class="text-xs text-[var(--muted-foreground)]">Renovação mensal • Cancele quando quiser, sem fidelidade.</p>
+              </div>
+
+              <button id="btn-open-checkout" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                Assinar Vértice PRO Agora
+              </button>
+
+              <div class="text-center text-xs text-[var(--muted-foreground)]">
+                Já tem código de assinante? <button id="btn-open-coupon" type="button" class="text-[var(--link)] hover:underline cursor-pointer">Ativar acesso</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOCKED PREVIEW CATALOG -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Prévia da Grade de Cursos & Mentorias</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">1 aula gratuita liberada para degustação</span>
+            </div>
+            <div id="pro-locked-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+        </div>
+
+        <!-- SUBSCRIBER VIEW (VISIBLE ONLY WHEN PRO SUBSCRIPTION IS ACTIVE) -->
+        <div id="pro-member-view" class="hidden space-y-5">
+          <!-- MEMBER PROGRESS BANNER -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+                <span class="font-semibold text-sm">Assinatura Vértice PRO Ativa</span>
+                <span id="pro-plan-pill" class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">Plano Mensal</span>
+              </div>
+              <p id="pro-renewal-text" class="text-[var(--muted-foreground)]">Acesso total liberado a cursos, gravações, mentorias ao vivo e sessões 1:1.</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="space-y-1 min-w-[160px]">
+                <div class="flex justify-between">
+                  <span class="text-[var(--muted-foreground)]">Progresso nos Cursos</span>
+                  <span id="pro-progress-pct" class="font-mono font-semibold tabular-nums">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div id="pro-progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-NAVIGATION: CURSOS vs MENTORIAS -->
+          <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] p-1 rounded-lg w-fit text-xs">
+            <button type="button" data-pro-sub="courses" data-active="true" class="pro-sub-btn pill-btn px-3 py-1.5 rounded-md border border-transparent cursor-pointer">Cursos & Trilhas</button>
+            <button type="button" data-pro-sub="mentorship" data-active="false" class="pro-sub-btn pill-btn px-3 py-1.5 rounded-md border border-transparent cursor-pointer">Mentorias ao Vivo & 1:1</button>
+          </div>
+
+          <!-- COURSES AREA -->
+          <div id="pro-sub-courses" class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <div id="pro-courses-list" class="xl:col-span-5 space-y-3"></div>
+            <div id="pro-lesson-player" class="xl:col-span-7 p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4"></div>
+          </div>
+
+          <!-- MENTORSHIP AREA -->
+          <div id="pro-sub-mentorship" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <h3 class="text-sm font-semibold">Agenda Semanal de Mentorias ao Vivo</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Confirme sua vaga nas salas ao vivo com nossos mentores institucionais.</p>
+              <div id="pro-live-sessions" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="lg:col-span-5 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <h3 class="text-sm font-semibold">Agendar Mentoria Individual 1:1</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Sua assinatura PRO inclui 1 sessão mensal individual de 45 min com revisão do seu Diário.</p>
+              <form id="pro-booking-form" class="space-y-3 text-xs">
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Foco da Mentoria</span>
+                  <select id="b-topic" class="w-full px-3 py-2 rounded-lg">
+                    <option value="Revisão do Diário de Operações">Revisão do Diário de Operações</option>
+                    <option value="Calibração de Setup (WIN / WDO)">Calibração de Setup (WIN / WDO)</option>
+                    <option value="Gestão de Risco & Position Sizing">Gestão de Risco & Position Sizing</option>
+                    <option value="Psicologia & Controle Emocional">Psicologia & Controle Emocional</option>
+                  </select>
+                </label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="space-y-1 block">
+                    <span class="text-[var(--muted-foreground)]">Data Preferida</span>
+                    <input id="b-date" type="date" required class="w-full px-3 py-2 rounded-lg" />
+                  </label>
+                  <label class="space-y-1 block">
+                    <span class="text-[var(--muted-foreground)]">Horário</span>
+                    <select id="b-slot" class="w-full px-3 py-2 rounded-lg">
+                      <option value="18:30">18:30 (Pós-Pregão)</option>
+                      <option value="19:30">19:30</option>
+                      <option value="20:30">20:30</option>
+                      <option value="08:00">08:00 (Pré-Pregão)</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Objetivo / Dúvida Principal</span>
+                  <textarea id="b-notes" rows="2" placeholder="Ex: Quero revisar minhas entradas de rompimento entre 10h e 11h..." class="w-full px-3 py-2 rounded-lg"></textarea>
+                </label>
+                <button type="submit" class="w-full py-2 px-4 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Confirmar Agendamento 1:1</button>
+              </form>
+              <div id="pro-bookings-list" class="pt-3 border-t border-[var(--card-border)] space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -1186,6 +1352,58 @@
         <div class="flex justify-end gap-2 pt-1">
           <button id="btn-cancel-post-modal" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">Cancelar</button>
           <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Publicar Debate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL: CHECKOUT ASSINATURA VÉRTICE PRO -->
+  <div id="pro-checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/50">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h3 class="text-base font-semibold">Assinatura Vértice PRO</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Liberação imediata de cursos e mentorias.</p>
+        </div>
+        <button id="btn-close-pro-modal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="pro-checkout-form" class="space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-[var(--content)] flex items-center justify-between">
+          <div>
+            <div id="chk-plan-name" class="font-semibold">Vértice PRO — Assinatura Mensal</div>
+            <div class="text-[var(--muted-foreground)]">Cursos + Mentorias ao Vivo + 1:1</div>
+          </div>
+          <div id="chk-plan-price" class="text-base font-bold font-mono tabular-nums">R$ 149,90/mês</div>
+        </div>
+
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">E-mail do Assinante</span>
+          <input id="chk-email" type="email" required placeholder="seuemail@exemplo.com" class="w-full px-3 py-2 rounded-lg" />
+        </label>
+
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Forma de Pagamento</span>
+          <select id="chk-payment" class="w-full px-3 py-2 rounded-lg">
+            <option value="Cartão de Crédito (Recorrente)">Cartão de Crédito (Recorrente Mensal)</option>
+            <option value="Pix Automático">Pix Automático</option>
+            <option value="Chave / Cupom de Assinante">Chave / Cupom de Assinante (ex: VERTICEPRO)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Cupom / Código de Acesso (opcional)</span>
+          <input id="chk-coupon" type="text" placeholder="Ex: VERTICEPRO" class="w-full px-3 py-2 rounded-lg uppercase" />
+        </label>
+
+        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+          Ambiente demonstrativo de checkout: ao confirmar, sua assinatura mensal PRO é ativada imediatamente neste navegador. Para cobrança real em produção, basta conectar este formulário à Stripe, Mercado Pago ou Hotmart.
+        </p>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="btn-cancel-pro-modal" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Ativar Assinatura PRO</button>
         </div>
       </form>
     </div>
@@ -2397,6 +2615,7 @@
           if (tabId === 'analytics') renderAnalytics();
           if (tabId === 'ai') renderAIPanel();
           if (tabId === 'community') { applyCommunityView(); renderForum(); renderChatRoom(); }
+          if (tabId === 'pro') renderProModule();
         });
       }
 
@@ -3263,10 +3482,411 @@
         setInterval(simulateCommunityChatTick, 24000);
       }
 
+
+      // ==========================================================
+      // 14. MENTORIA & CURSOS (VERSÃO PRO — ASSINATURA MENSAL)
+      // ==========================================================
+      const PRO_SUB_KEY = 'vertice_desk_pro_sub_v1';
+      const PRO_PROGRESS_KEY = 'vertice_desk_pro_progress_v1';
+      const PRO_RSVP_KEY = 'vertice_desk_pro_rsvp_v1';
+      const PRO_BOOKINGS_KEY = 'vertice_desk_pro_bookings_v1';
+
+      const PRO_COURSES = [
+        {
+          id: 'course_win',
+          title: 'Dominando Mini-Índice (WIN) & VWAP na Prática',
+          level: 'Intermediário',
+          mentor: 'Rafael Mendes',
+          duration: '2h 40m',
+          lessons: [
+            { id: 'l1', free: true, title: '1. Estrutura do Pregão e Leitura da VWAP', dur: '28 min', summary: 'Entenda como instituições utilizam a VWAP como referência de preço justo e como identificar dias tendenciais vs. dias laterais logo na primeira hora.', points: ['Diferença entre abertura com gap de fuga e gap de exaustão', 'Como usar VWAP + EMA 9 + EMA 21 sem poluir o gráfico', 'Regra dos 3 testes antes de entrar em pullback'] },
+            { id: 'l2', free: false, title: '2. Setup Pullback VWAP com Filtro de Juros (DI)', dur: '42 min', summary: 'Combine a leitura gráfica do WIN com a inclinação do DI1F27 para filtrar entradas falsas e aumentar o payoff.', points: ['Correlação inversa DI × WIN passo a passo', 'Onde posicionar stop técnico curto sem ser violinado', 'Gestão de parcial e condução até máxima/mínima'] },
+            { id: 'l3', free: false, title: '3. Rompimentos de Alta Probabilidade na Abertura de NY', dur: '45 min', summary: 'Como operar o aumento de liquidez das 10h30/11h30 acompanhando o S&P 500 futuro.', points: ['Leitura de volume confirmador no rompimento', 'Evitando armadilhas (bull traps e bear traps)', 'Checklist de entrada em 15 segundos'] },
+            { id: 'l4', free: false, title: '4. Estudo de Replay: 5 Pregões Comentados', dur: '45 min', summary: 'Revisão prática de operações reais vencedoras e perdedoras, destacando erros comuns de execução.', points: ['Análise de trades dentro e fora do plano', 'Como encerrar o dia protegendo lucro'] }
+          ]
+        },
+        {
+          id: 'course_wdo',
+          title: 'Fluxo, DXY e Mini-Dólar (WDO) Profissional',
+          level: 'Avançado',
+          mentor: 'Lucas Ferreira',
+          duration: '2h 20m',
+          lessons: [
+            { id: 'l5', free: false, title: '1. Formação de Preço do Dólar no Brasil (PTAX & DXY)', dur: '35 min', summary: 'Domine os drivers externos e internos que movimentam o Mini-Dólar durante o pregão.', points: ['Leitura simultânea de DXY e moedas emergentes (MXN/ZAR)', 'Horários das janelas de PTAX e impacto no fluxo'] },
+            { id: 'l6', free: false, title: '2. Absorção e Agressão em Regiões de Liquidez', dur: '40 min', summary: 'Identifique defesa institucional em números redondos e regiões de ajuste anterior.', points: ['Como diferenciar absorção real de lote falso', 'Stop de 3 a 5 pontos com alvo de 12 a 20 pontos'] },
+            { id: 'l7', free: false, title: '3. Operando Volatilidade sem Cair em Overtrading', dur: '35 min', summary: 'Protocolos objetivos para dias de amplitude esticada no câmbio.', points: ['Redução proporcional de contratos conforme ATR', 'Limite rígido de 3 operações por manhã'] },
+            { id: 'l8', free: false, title: '4. Playbook Completo de Abertura do WDO', dur: '30 min', summary: 'Passo a passo dos primeiros 30 minutos de negociação.', points: ['Mapeamento de ajuste, fechamento e máxima/mínima anterior'] }
+          ]
+        },
+        {
+          id: 'course_macro',
+          title: 'Macroeconomia Aplicada ao Day Trade',
+          level: 'Todos os níveis',
+          mentor: 'Camila Duarte',
+          duration: '1h 55m',
+          lessons: [
+            { id: 'l9', free: false, title: '1. Guia Prático de Payroll, CPI e FOMC', dur: '40 min', summary: 'Como interpretar surpresas econômicas nos EUA e traduzir em viés para Dólar, Juros e Bolsa.', points: ['Matriz de reação: dado acima vs. abaixo do consenso', 'Por que zerar 5 minutos antes de notícias 3/3'] },
+            { id: 'l10', free: false, title: '2. Curva de DI, Selic e IPCA-15 na Tela', dur: '38 min', summary: 'Leia o mercado de juros futuros como um gestor institucional.', points: ['Inclinação da curva (steepening vs. flattening)', 'Impacto imediato em bancos, varejo e construtoras'] },
+            { id: 'l11', free: false, title: '3. Commodities (Brent & Minério) e Peso no Ibovespa', dur: '37 min', summary: 'Como PETR4 e VALE3 puxam o Mini-Índice a partir do mercado asiático e europeu.', points: ['Rotina pré-mercado de 10 minutos antes das 09h'] }
+          ]
+        },
+        {
+          id: 'course_risk',
+          title: 'Gestão de Risco Institucional & Psicologia',
+          level: 'Essencial',
+          mentor: 'Bruno Castro',
+          duration: '1h 45m',
+          lessons: [
+            { id: 'l12', free: false, title: '1. Position Sizing e Expectativa Matemática', dur: '35 min', summary: 'A matemática real que separa traders consistentes de quem quebra conta.', points: ['Cálculo exato de contratos por risco fixo (0,5% a 1%)', 'Por que payoff e fator de lucro vencem taxa de acerto isolada'] },
+            { id: 'l13', free: false, title: '2. Blindagem contra FOMO e Dia de Fúria', dur: '35 min', summary: 'Travas automáticas na corretora e protocolo de pausa após 2 stops consecutivos.', points: ['Como o cérebro reage à perda financeira no curto prazo', 'Checklist de estado mental antes de clicar'] },
+            { id: 'l14', free: false, title: '3. Estratégia Barbell: Protegendo Patrimônio na Selic', dur: '35 min', summary: 'Alocação inteligente usando Tesouro Selic como garantia enquanto você opera com margem enxuta.', points: ['Separando patrimônio de longo prazo do capital de giro'] }
+          ]
+        }
+      ];
+
+      const PRO_LIVE_SESSIONS = [
+        { id: 's1', day: 'Terça-feira • 19:00', mentor: 'Rafael Mendes', title: 'Revisão de Trades da Comunidade & Ajuste de Setups', spots: 'Vagas abertas' },
+        { id: 's2', day: 'Quinta-feira • 08:30', mentor: 'Camila Duarte', title: 'Pré-Mercado Ao Vivo: Cenário Macro, DI e Pontos-Chave', spots: 'Vagas abertas' },
+        { id: 's3', day: 'Sábado • 10:00', mentor: 'Bruno Castro', title: 'Plantão de Gestão de Risco, Diário e Psicologia', spots: 'Vagas abertas' }
+      ];
+
+      let proSub = loadJSON(PRO_SUB_KEY, { active: false, plan: 'monthly', email: '', since: '' });
+      let proCompleted = loadJSON(PRO_PROGRESS_KEY, []);
+      let proRsvps = loadJSON(PRO_RSVP_KEY, []);
+      let proBookings = loadJSON(PRO_BOOKINGS_KEY, []);
+      let selectedBilling = 'monthly';
+      let activeProSubTab = 'courses';
+      let selectedLessonId = 'l1';
+
+      function saveProState() {
+        try {
+          localStorage.setItem(PRO_SUB_KEY, JSON.stringify(proSub));
+          localStorage.setItem(PRO_PROGRESS_KEY, JSON.stringify(proCompleted));
+          localStorage.setItem(PRO_RSVP_KEY, JSON.stringify(proRsvps));
+          localStorage.setItem(PRO_BOOKINGS_KEY, JSON.stringify(proBookings));
+        } catch {}
+      }
+
+      function findLesson(lessonId) {
+        for (const c of PRO_COURSES) {
+          const l = c.lessons.find((x) => x.id === lessonId);
+          if (l) return { course: c, lesson: l };
+        }
+        return { course: PRO_COURSES[0], lesson: PRO_COURSES[0].lessons[0] };
+      }
+
+      function renderProModule() {
+        const paywall = document.getElementById('pro-paywall-view');
+        const member = document.getElementById('pro-member-view');
+        const headerActions = document.getElementById('pro-header-actions');
+        const headerBadge = document.getElementById('pro-header-badge');
+        if (!paywall || !member) return;
+
+        if (proSub.active) {
+          paywall.classList.add('hidden');
+          member.classList.remove('hidden');
+          headerBadge.textContent = 'PRO ATIVO';
+          headerBadge.className = 'px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--success)] text-[var(--primary-foreground)]';
+          headerActions.innerHTML = `
+            <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">${escapeHTML(proSub.email || 'Assinante PRO')}</span>
+            <button id="btn-cancel-sub" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:text-[var(--error)] cursor-pointer">Gerenciar / Simular Free</button>
+          `;
+          document.getElementById('btn-cancel-sub').addEventListener('click', () => {
+            proSub.active = false;
+            saveProState();
+            renderProModule();
+          });
+
+          document.getElementById('pro-plan-pill').textContent = proSub.plan === 'annual' ? 'Plano Anual PRO' : 'Plano Mensal PRO';
+          document.getElementById('pro-renewal-text').textContent = `Assinante desde ${proSub.since || 'Hoje'} • Acesso irrestrito a todos os cursos, mentorias ao vivo e sessões 1:1.`;
+
+          const totalLessons = PRO_COURSES.reduce((acc, c) => acc + c.lessons.length, 0);
+          const pct = Math.round((proCompleted.length / totalLessons) * 100);
+          document.getElementById('pro-progress-pct').textContent = `${proCompleted.length}/${totalLessons} (${pct}%)`;
+          document.getElementById('pro-progress-bar').style.width = pct + '%';
+
+          renderProCourses();
+          renderProLessonPlayer();
+          renderProMentorships();
+        } else {
+          paywall.classList.remove('hidden');
+          member.classList.add('hidden');
+          headerBadge.textContent = 'PRO • PAGO';
+          headerBadge.className = 'px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[var(--primary-foreground)]';
+          headerActions.innerHTML = `
+            <button id="btn-top-subscribe" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Assinar Vértice PRO</button>
+          `;
+          document.getElementById('btn-top-subscribe').addEventListener('click', openProCheckout);
+
+          renderLockedCatalog();
+          updateBillingUI();
+        }
+      }
+
+      function updateBillingUI() {
+        document.querySelectorAll('.billing-btn').forEach((b) => {
+          b.dataset.active = String(b.dataset.billing === selectedBilling);
+        });
+        const priceEl = document.getElementById('pro-price-display');
+        const noteEl = document.getElementById('pro-price-note');
+        if (selectedBilling === 'annual') {
+          priceEl.textContent = 'R$ 119,90';
+          noteEl.textContent = 'Cobrança anual (R$ 1.438,80/ano) • Economia de R$ 360,00.';
+        } else {
+          priceEl.textContent = 'R$ 149,90';
+          noteEl.textContent = 'Renovação mensal • Cancele quando quiser, sem fidelidade.';
+        }
+      }
+
+      function renderLockedCatalog() {
+        const grid = document.getElementById('pro-locked-grid');
+        if (!grid) return;
+        grid.innerHTML = PRO_COURSES.map((c) => `
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-semibold text-sm text-[var(--foreground)]">${escapeHTML(c.title)}</div>
+                <div class="text-[var(--muted-foreground)]">Mentor: ${escapeHTML(c.mentor)} • ${c.lessons.length} aulas • ${c.duration}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] shrink-0">${escapeHTML(c.level)}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${c.lessons.map((l) => `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-[var(--content)]">
+                  <span class="truncate ${l.free ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]'}">${l.free ? '▶ ' : '🔒 '}${escapeHTML(l.title)}</span>
+                  ${l.free
+                    ? `<button type="button" data-preview-free="${l.id}" class="shrink-0 px-2 py-0.5 rounded bg-[var(--success)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Aula Grátis</button>`
+                    : `<button type="button" data-trigger-paywall="1" class="shrink-0 text-[var(--warning)] font-medium cursor-pointer hover:underline">PRO</button>`}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('[data-trigger-paywall]').forEach((b) => b.addEventListener('click', openProCheckout));
+        grid.querySelectorAll('[data-preview-free]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const { lesson } = findLesson(b.dataset.previewFree);
+            alert(`AULA DE DEGUSTAÇÃO GRATUITA:\n${lesson.title} (${lesson.dur})\n\n${lesson.summary}\n\nPrincipais pontos:\n• ${lesson.points.join('\n• ')}\n\nAssine o Vértice PRO para liberar todas as 14 aulas e mentorias ao vivo!`);
+          });
+        });
+      }
+
+      function renderProCourses() {
+        const listEl = document.getElementById('pro-courses-list');
+        if (!listEl) return;
+        listEl.innerHTML = PRO_COURSES.map((c) => {
+          const doneInCourse = c.lessons.filter((l) => proCompleted.includes(l.id)).length;
+          return `
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[var(--foreground)]">${escapeHTML(c.title)}</span>
+                <span class="font-mono text-[var(--muted-foreground)] shrink-0">${doneInCourse}/${c.lessons.length}</span>
+              </div>
+              <div class="space-y-1">
+                ${c.lessons.map((l) => {
+                  const isDone = proCompleted.includes(l.id);
+                  const isSel = l.id === selectedLessonId;
+                  return `
+                    <button type="button" data-pick-lesson="${l.id}" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left cursor-pointer ${isSel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-medium' : 'bg-[var(--content)] hover:opacity-90'}">
+                      <span class="truncate">${isDone ? '✓ ' : '▶ '}${escapeHTML(l.title)}</span>
+                      <span class="shrink-0 font-mono opacity-80">${l.dur}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-pick-lesson]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedLessonId = btn.dataset.pickLesson;
+            renderProCourses();
+            renderProLessonPlayer();
+          });
+        });
+      }
+
+      function renderProLessonPlayer() {
+        const player = document.getElementById('pro-lesson-player');
+        if (!player) return;
+        const { course, lesson } = findLesson(selectedLessonId);
+        const isDone = proCompleted.includes(lesson.id);
+
+        player.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+            <div>
+              <div class="text-xs text-[var(--primary)] font-semibold">${escapeHTML(course.title)} • Mentor: ${escapeHTML(course.mentor)}</div>
+              <h3 class="text-base font-bold mt-0.5">${escapeHTML(lesson.title)}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--content)] text-xs font-mono">${lesson.dur}</span>
+          </div>
+
+          <!-- SIMULATED VIDEO PLAYER STAGE -->
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-6 flex flex-col items-center justify-center text-center space-y-3" style="min-height: 210px;">
+            <div class="w-12 h-12 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-lg font-bold">▶</div>
+            <div class="space-y-1 max-w-md">
+              <div class="text-sm font-semibold">Aula PRO Liberada — Modo Estudo Interativo</div>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHTML(lesson.summary)}</p>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <h4 class="font-semibold">Pontos-Chave & Playbook da Aula</h4>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+              ${lesson.points.map((pt) => `<li class="p-2 rounded-lg bg-[var(--content)] flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span>${escapeHTML(pt)}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+            <button id="btn-toggle-lesson-done" type="button" class="px-4 py-2 rounded-lg font-semibold cursor-pointer ${isDone ? 'bg-[var(--content)] text-[var(--success)] border border-[var(--success)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+              ${isDone ? '✓ Aula Concluída (Desmarcar)' : 'Marcar Aula como Concluída'}
+            </button>
+            <button id="btn-ask-ai-lesson" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+              Tirar dúvida com a IA Vértice →
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-toggle-lesson-done').addEventListener('click', () => {
+          if (proCompleted.includes(lesson.id)) {
+            proCompleted = proCompleted.filter((x) => x !== lesson.id);
+          } else {
+            proCompleted.push(lesson.id);
+          }
+          saveProState();
+          renderProModule();
+        });
+
+        document.getElementById('btn-ask-ai-lesson').addEventListener('click', () => {
+          switchTab('ai');
+          handleSendAI(`Me explique de forma prática os pontos principais da aula: ${lesson.title}`);
+        });
+      }
+
+      function renderProMentorships() {
+        const sessEl = document.getElementById('pro-live-sessions');
+        if (sessEl) {
+          sessEl.innerHTML = PRO_LIVE_SESSIONS.map((s) => {
+            const joined = proRsvps.includes(s.id);
+            return `
+              <div class="p-3.5 rounded-xl bg-[var(--content)] flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="text-[var(--primary)] font-semibold">${escapeHTML(s.day)} • Mentor: ${escapeHTML(s.mentor)}</div>
+                  <div class="font-semibold text-[var(--foreground)]">${escapeHTML(s.title)}</div>
+                </div>
+                <button type="button" data-rsvp-session="${s.id}" class="px-3 py-1.5 rounded-lg font-semibold cursor-pointer ${joined ? 'bg-[var(--card)] text-[var(--success)] border border-[var(--success)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+                  ${joined ? '✓ Presença Confirmada' : 'Confirmar Vaga'}
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          sessEl.querySelectorAll('[data-rsvp-session]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.rsvpSession;
+              if (proRsvps.includes(id)) proRsvps = proRsvps.filter((x) => x !== id);
+              else proRsvps.push(id);
+              saveProState();
+              renderProMentorships();
+            });
+          });
+        }
+
+        const bookEl = document.getElementById('pro-bookings-list');
+        if (bookEl) {
+          if (!proBookings.length) {
+            bookEl.innerHTML = '<div class="text-[var(--muted-foreground)]">Nenhum agendamento 1:1 registrado ainda.</div>';
+          } else {
+            bookEl.innerHTML = '<div class="font-semibold mb-1">Seus Agendamentos 1:1</div>' + proBookings.map((b) => `
+              <div class="p-2.5 rounded-lg bg-[var(--content)] flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-semibold">${escapeHTML(b.topic)}</div>
+                  <div class="text-[var(--muted-foreground)]">${escapeHTML(b.date)} às ${escapeHTML(b.slot)}${b.notes ? ' • ' + escapeHTML(b.notes) : ''}</div>
+                </div>
+                <span class="text-[var(--success)] font-semibold shrink-0">Confirmado</span>
+              </div>
+            `).join('');
+          }
+        }
+      }
+
+      function openProCheckout() {
+        const m = document.getElementById('pro-checkout-modal');
+        document.getElementById('chk-plan-name').textContent = selectedBilling === 'annual' ? 'Vértice PRO — Assinatura Anual' : 'Vértice PRO — Assinatura Mensal';
+        document.getElementById('chk-plan-price').textContent = selectedBilling === 'annual' ? 'R$ 119,90/mês' : 'R$ 149,90/mês';
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeProCheckout() {
+        const m = document.getElementById('pro-checkout-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function bindProEvents() {
+        document.querySelectorAll('.billing-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedBilling = btn.dataset.billing;
+            updateBillingUI();
+          });
+        });
+
+        document.getElementById('btn-open-checkout')?.addEventListener('click', openProCheckout);
+        document.getElementById('btn-open-coupon')?.addEventListener('click', () => {
+          openProCheckout();
+          document.getElementById('chk-payment').value = 'Chave / Cupom de Assinante';
+          document.getElementById('chk-coupon').focus();
+        });
+        document.getElementById('btn-close-pro-modal')?.addEventListener('click', closeProCheckout);
+        document.getElementById('btn-cancel-pro-modal')?.addEventListener('click', closeProCheckout);
+
+        document.getElementById('pro-checkout-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          proSub = {
+            active: true,
+            plan: selectedBilling,
+            email: document.getElementById('chk-email').value.trim(),
+            since: new Date().toLocaleDateString('pt-BR')
+          };
+          saveProState();
+          closeProCheckout();
+          renderProModule();
+        });
+
+        document.querySelectorAll('.pro-sub-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeProSubTab = btn.dataset.proSub;
+            document.querySelectorAll('.pro-sub-btn').forEach((b) => {
+              b.dataset.active = String(b.dataset.proSub === activeProSubTab);
+            });
+            document.getElementById('pro-sub-courses').classList.toggle('hidden', activeProSubTab !== 'courses');
+            document.getElementById('pro-sub-mentorship').classList.toggle('hidden', activeProSubTab !== 'mentorship');
+          });
+        });
+
+        document.getElementById('pro-booking-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          proBookings.unshift({
+            id: 'bk_' + Date.now(),
+            topic: document.getElementById('b-topic').value,
+            date: document.getElementById('b-date').value,
+            slot: document.getElementById('b-slot').value,
+            notes: document.getElementById('b-notes').value.trim()
+          });
+          saveProState();
+          document.getElementById('b-notes').value = '';
+          renderProMentorships();
+        });
+      }
+
       // Boot
       initMarketData();
       bindEvents();
       bindAIAndCommunityEvents();
+      bindProEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();

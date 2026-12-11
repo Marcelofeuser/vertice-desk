@@ -16,6 +16,7 @@ Aplicativo web completo, didático e intuitivo para acompanhamento de day trader
 - **Performance & Playbook:** Gráficos de P&L por Setup e Faixa Horária, impacto de erros comportamentais e glossário didático pesquisável.
 - **IA Vértice (Copiloto de Investimentos):** Assistente inteligente conectado em tempo real ao seu diário de trades, gráficos (VWAP/EMAs), calendário macro e gestão de risco, com simulador de perfis (Conservador, Moderado e Arrojado) e suporte opcional a Gemini API Key.
 - **Comunidade & Chat Online:** Fórum de debates com categorias, curtidas, comentários e criação de tópicos + Chat Online dividido em salas (`#geral-pregao`, `#mini-indice`, `#mini-dolar`, `#macro-acoes`) com perfil editável e menção `@IA` para análises ao vivo na sala.
+- **Mentoria & Cursos (Versão PRO — Assinatura Mensal):** Paywall exclusivo para assinantes com planos Mensal e Anual, 1 aula gratuita de degustação, 4 trilhas completas (14 aulas com player interativo e barra de progresso), confirmação em mentorias semanais ao vivo e agendamento de sessão individual 1:1.
 - **Modo Didático (ON/OFF) & Tema Claro/Escuro:** Explicações contextuais ativáveis no topo da interface.
 
 ## Como Executar Localmente
