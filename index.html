@@ -449,6 +449,26 @@
           </div>
         </div>
 
+        
+        <!-- LIVE DATA STATUS & CHART MODE BAR -->
+        <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-semibold text-[var(--foreground)]">Fontes Reais:</span>
+            <span id="feed-status-btc" class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">BTC: Conectando...</span>
+            <span id="feed-status-fx" class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">FX (USD/EUR): Conectando...</span>
+            <span id="feed-status-b3" class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">B3: Conectando...</span>
+            <span id="feed-status-intl" class="px-2 py-0.5 rounded bg-[var(--content)] text-[var(--success)] font-medium">Global: TradingView</span>
+            <span id="feed-last-sync" class="text-[var(--muted-foreground)] font-mono tabular-nums"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex bg-[var(--content)] border border-[var(--border)] rounded-lg p-0.5">
+              <button type="button" data-chart-engine="tv" data-active="true" class="chart-engine-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer">TradingView Real</button>
+              <button type="button" data-chart-engine="canvas" data-active="false" class="chart-engine-btn pill-btn px-2.5 py-1 rounded-md border border-transparent cursor-pointer">Gráfico Vértice (VWAP)</button>
+            </div>
+            <button id="btn-sync-feeds" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Atualizar</button>
+          </div>
+        </div>
+
         <!-- MAIN CHART + ORDER FLOW -->
         <div class="grid grid-cols-1 xl:grid-cols-4 gap-4">
           <div class="xl:col-span-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
@@ -482,7 +502,10 @@
               <span>Passe o mouse sobre os candles para ler Abertura, Máxima, Mínima, Fechamento e Volume.</span>
             </div>
 
-            <div class="relative w-full h-[340px]">
+            <div id="tv-chart-wrap" class="relative w-full h-[380px] rounded-lg overflow-hidden border border-[var(--card-border)]">
+              <div id="tv-widget-container" class="w-full h-full"></div>
+            </div>
+            <div id="canvas-chart-wrap" class="hidden relative w-full h-[340px]">
               <canvas id="canvas-candles" class="h-full cursor-crosshair"></canvas>
             </div>
 
@@ -1466,6 +1489,38 @@
         </div>
       </div>
 
+      
+      <!-- INTERNATIONAL EXCHANGES & BROKERS -->
+      <div class="space-y-2 text-xs">
+        <div class="font-semibold text-[var(--primary)]">Mercado Internacional (EUA & Global)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="https://www.nyse.com/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">NYSE (Nova York) ↗</div>
+            <p class="text-[var(--muted-foreground)]">Maior bolsa de valores do mundo (S&P 500, Dow Jones).</p>
+          </a>
+          <a href="https://www.nasdaq.com/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">NASDAQ ↗</div>
+            <p class="text-[var(--muted-foreground)]">Bolsa americana de tecnologia (NVDA, AAPL, MSFT, QQQ).</p>
+          </a>
+          <a href="https://www.interactivebrokers.com/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">Interactive Brokers ↗</div>
+            <p class="text-[var(--muted-foreground)]">Corretora global profissional (EUA, Europa, Ásia, Futuros).</p>
+          </a>
+          <a href="https://avenue.us/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">Avenue (EUA p/ BR) ↗</div>
+            <p class="text-[var(--muted-foreground)]">Conta americana para brasileiros investirem em ações e ETFs.</p>
+          </a>
+          <a href="https://www.nomadglobal.com/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">Nomad Global ↗</div>
+            <p class="text-[var(--muted-foreground)]">Investimentos em dólar, ETFs e renda fixa americana.</p>
+          </a>
+          <a href="https://br.tradingview.com/markets/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">TradingView Global ↗</div>
+            <p class="text-[var(--muted-foreground)]">Índices mundiais, Forex, Ouro, Petróleo e Cripto ao vivo.</p>
+          </a>
+        </div>
+      </div>
+
       <!-- REGULATED BROKERS LIST -->
       <div class="space-y-2 text-xs">
         <div class="font-semibold text-[var(--foreground)]">Corretoras Brasileiras Reguladas (Selecione sua Favorita)</div>
@@ -1498,6 +1553,10 @@
         PETR4:  { name: 'Petrobras PN', tickValue: 1.0, feePerUnit: 0.02, decimals: 2, base: 38.42, vol: 0.14 },
         VALE3:  { name: 'Vale ON', tickValue: 1.0, feePerUnit: 0.02, decimals: 2, base: 61.85, vol: 0.22 },
         SPX500: { name: 'S&P 500 Fut', tickValue: 5.0, feePerUnit: 1.20, decimals: 1, base: 6042.5, vol: 4.5 },
+        NAS100: { name: 'Nasdaq 100 (EUA)', tickValue: 2.0, feePerUnit: 1.20, decimals: 1, base: 21480.0, vol: 18.0 },
+        EURUSD: { name: 'Euro / Dólar (FX)', tickValue: 100.0, feePerUnit: 0.50, decimals: 4, base: 1.0580, vol: 0.0012 },
+        XAUUSD: { name: 'Ouro Spot (Gold)', tickValue: 1.0, feePerUnit: 0.80, decimals: 2, base: 2665.40, vol: 3.2 },
+        NVDA:   { name: 'Nvidia (NASDAQ)', tickValue: 1.0, feePerUnit: 0.05, decimals: 2, base: 142.50, vol: 0.85 },
         BTCUSD: { name: 'Bitcoin USD', tickValue: 0.10, feePerUnit: 0.80, decimals: 0, base: 98420, vol: 140 }
       };
 
@@ -1677,6 +1736,7 @@
       function tickMarket() {
         if (!state.simRunning) return;
         Object.keys(ASSET_SPECS).forEach((sym) => {
+          if (FEED_LABELS[sym] && FEED_LABELS[sym].live) return;
           const spec = ASSET_SPECS[sym];
           const m = state.market[sym];
           const last = m.candles[m.candles.length - 1];
@@ -1693,7 +1753,8 @@
         });
         renderTicker();
         if (state.activeTab === 'market') {
-          renderMarketPanel();
+          if (chartEngine === 'canvas') renderMarketPanel();
+          else updateMarketHeaderOnly();
         }
       }
 
@@ -2172,7 +2233,7 @@
           });
         });
 
-        drawCandlesChart();
+        applyChartEngineUI();
       }
 
       function drawCandlesChart() {
@@ -4016,12 +4077,319 @@
         updateFavBrokerUI();
       }
 
+
+      // ==========================================================
+      // 16. DADOS REAIS (BRASIL + INTERNACIONAL) + TRADINGVIEW
+      // ==========================================================
+      const TV_SYMBOLS = {
+        WINJ26: 'BMFBOVESPA:IBOV',
+        WDOJ26: 'FX_IDC:USDBRL',
+        PETR4:  'BMFBOVESPA:PETR4',
+        VALE3:  'BMFBOVESPA:VALE3',
+        SPX500: 'FOREXCOM:SPX500',
+        NAS100: 'FOREXCOM:NSXUSD',
+        EURUSD: 'FX:EURUSD',
+        XAUUSD: 'OANDA:XAUUSD',
+        NVDA:   'NASDAQ:NVDA',
+        BTCUSD: 'BINANCE:BTCUSDT'
+      };
+
+      const FEED_LABELS = {
+        WINJ26: { live: false, tag: 'Ref. IBOV / TV' },
+        WDOJ26: { live: false, tag: 'Ref. USD/BRL' },
+        PETR4:  { live: false, tag: 'Delay ~15m' },
+        VALE3:  { live: false, tag: 'Delay ~15m' },
+        SPX500: { live: false, tag: 'Global / TV' },
+        NAS100: { live: false, tag: 'Global / TV' },
+        EURUSD: { live: false, tag: 'Forex Ao Vivo' },
+        XAUUSD: { live: false, tag: 'Ouro / TV' },
+        NVDA:   { live: false, tag: 'NASDAQ / TV' },
+        BTCUSD: { live: false, tag: 'Tempo Real (0s)' }
+      };
+
+      let chartEngine = 'tv';
+      let tvScriptLoaded = false;
+      let btcSocket = null;
+
+      function setFeedBadge(id, text, ok) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = 'px-2 py-0.5 rounded bg-[var(--content)] font-medium ' +
+          (ok ? 'text-[var(--success)]' : 'text-[var(--warning)]');
+      }
+
+      function updateSyncTime() {
+        const el = document.getElementById('feed-last-sync');
+        if (el) el.textContent = 'Sync: ' + new Date().toLocaleTimeString('pt-BR', { hour12: false });
+      }
+
+      function applyRealPriceToAsset(sym, price, openPrice, highPrice, lowPrice) {
+        const m = state.market[sym];
+        if (!m || !price || isNaN(price)) return;
+        const last = m.candles[m.candles.length - 1];
+        if (openPrice && !isNaN(openPrice)) m.openDay = openPrice;
+        last.close = price;
+        if (highPrice && highPrice > last.high) last.high = highPrice;
+        else if (price > last.high) last.high = price;
+        if (lowPrice && lowPrice < last.low) last.low = lowPrice;
+        else if (price < last.low) last.low = price;
+        renderTicker();
+        if (state.activeTab === 'market') {
+          if (chartEngine === 'canvas') renderMarketPanel();
+          else updateMarketHeaderOnly();
+        }
+      }
+
+      function updateMarketHeaderOnly() {
+        const sym = state.selectedAsset;
+        const m = state.market[sym];
+        const spec = ASSET_SPECS[sym];
+        if (!m || !spec) return;
+        const last = m.candles[m.candles.length - 1];
+        const pct = ((last.close - m.openDay) / m.openDay) * 100;
+        const pEl = document.getElementById('chart-asset-price');
+        const cEl = document.getElementById('chart-asset-change');
+        if (pEl) pEl.textContent = fmtPrice(last.close, spec.decimals);
+        if (cEl) {
+          cEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+          cEl.className = 'text-xs font-mono font-semibold tabular-nums px-2 py-0.5 rounded-md ' +
+            (pct >= 0 ? 'bg-[var(--content)] text-[var(--success)]' : 'bg-[var(--content)] text-[var(--error)]');
+        }
+      }
+
+      // 1) Binance Real-Time BTC/USDT (Klines 5m + WebSocket 0s)
+      async function syncBinanceBTC() {
+        try {
+          const [kRes, tRes] = await Promise.all([
+            fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=48'),
+            fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT')
+          ]);
+          if (kRes.ok) {
+            const klines = await kRes.json();
+            let cumPV = 0, cumV = 0;
+            const realCandles = klines.map((k) => {
+              const dt = new Date(k[0]);
+              const open = parseFloat(k[1]), high = parseFloat(k[2]), low = parseFloat(k[3]), close = parseFloat(k[4]), vol = Math.round(parseFloat(k[5]) * 100);
+              cumPV += ((high + low + close) / 3) * Math.max(1, vol);
+              cumV += Math.max(1, vol);
+              return {
+                time: dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+                open, high, low, close, volume: vol, vwap: cumPV / cumV
+              };
+            });
+            state.market.BTCUSD.candles = realCandles;
+            state.market.BTCUSD.cumPV = cumPV;
+            state.market.BTCUSD.cumV = cumV;
+            state.market.BTCUSD.openDay = realCandles[0].open;
+          }
+          if (tRes.ok) {
+            const tk = await tRes.json();
+            const open24 = parseFloat(tk.openPrice);
+            const lastP = parseFloat(tk.lastPrice);
+            if (!isNaN(open24)) state.market.BTCUSD.openDay = open24;
+            if (!isNaN(lastP)) applyRealPriceToAsset('BTCUSD', lastP, open24);
+          }
+          FEED_LABELS.BTCUSD.live = true;
+          setFeedBadge('feed-status-btc', 'BTC: Tempo Real (0s • Binance)', true);
+          updateSyncTime();
+
+          if (!btcSocket || btcSocket.readyState > 1) {
+            btcSocket = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@miniTicker');
+            btcSocket.onmessage = (ev) => {
+              try {
+                const d = JSON.parse(ev.data);
+                const p = parseFloat(d.c);
+                const o = parseFloat(d.o);
+                if (!isNaN(p)) applyRealPriceToAsset('BTCUSD', p, isNaN(o) ? undefined : o);
+              } catch {}
+            };
+          }
+        } catch {
+          setFeedBadge('feed-status-btc', 'BTC: Modo Simulado', false);
+        }
+      }
+
+      // 2) AwesomeAPI Real FX: USD/BRL (WDO) + EUR/USD (Forex Internacional)
+      async function syncAwesomeFX() {
+        try {
+          const res = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD');
+          if (!res.ok) throw new Error('FX error');
+          const data = await res.json();
+          const usd = data.USDBRL;
+          const eur = data.EURUSD;
+          let labelParts = [];
+
+          if (usd && usd.bid) {
+            const bidPts = parseFloat(usd.bid) * 1000;
+            const pct = parseFloat(usd.pctChange || '0');
+            const openPts = bidPts / (1 + pct / 100);
+            const hiPts = parseFloat(usd.high || usd.bid) * 1000;
+            const loPts = parseFloat(usd.low || usd.bid) * 1000;
+            const m = state.market.WDOJ26;
+            const curLast = m.candles[m.candles.length - 1].close;
+            const shift = bidPts - curLast;
+            if (Math.abs(shift) > 5) {
+              m.candles.forEach((c) => { c.open += shift; c.high += shift; c.low += shift; c.close += shift; c.vwap += shift; });
+            }
+            applyRealPriceToAsset('WDOJ26', bidPts, openPts, hiPts, loPts);
+            FEED_LABELS.WDOJ26.live = true;
+            labelParts.push('USD R$ ' + parseFloat(usd.bid).toFixed(3));
+          }
+
+          if (eur && eur.bid && state.market.EURUSD) {
+            const bid = parseFloat(eur.bid);
+            const pct = parseFloat(eur.pctChange || '0');
+            const open = bid / (1 + pct / 100);
+            const hi = parseFloat(eur.high || eur.bid);
+            const lo = parseFloat(eur.low || eur.bid);
+            const m = state.market.EURUSD;
+            const curLast = m.candles[m.candles.length - 1].close;
+            const shift = bid - curLast;
+            if (Math.abs(shift) > 0.002) {
+              m.candles.forEach((c) => { c.open += shift; c.high += shift; c.low += shift; c.close += shift; c.vwap += shift; });
+            }
+            applyRealPriceToAsset('EURUSD', bid, open, hi, lo);
+            FEED_LABELS.EURUSD.live = true;
+            labelParts.push('EUR/USD ' + bid.toFixed(4));
+          }
+
+          if (labelParts.length) {
+            setFeedBadge('feed-status-fx', 'FX Ao Vivo: ' + labelParts.join(' • '), true);
+            updateSyncTime();
+          }
+        } catch {
+          setFeedBadge('feed-status-fx', 'FX: Modo Simulado', false);
+        }
+      }
+
+      // 3) Brapi Public B3 Quotes (PETR4, VALE3 — ~15m B3 standard delay)
+      async function syncBrapiB3() {
+        try {
+          const res = await fetch('https://brapi.dev/api/quote/PETR4,VALE3');
+          if (!res.ok) throw new Error('Brapi status ' + res.status);
+          const data = await res.json();
+          const results = data.results || [];
+          let updated = 0;
+          results.forEach((q) => {
+            const sym = q.symbol;
+            if (state.market[sym] && q.regularMarketPrice) {
+              const p = Number(q.regularMarketPrice);
+              const open = Number(q.regularMarketOpen || q.regularMarketPreviousClose || p);
+              const hi = Number(q.regularMarketDayHigh || p);
+              const lo = Number(q.regularMarketDayLow || p);
+              const m = state.market[sym];
+              const curLast = m.candles[m.candles.length - 1].close;
+              const shift = p - curLast;
+              if (Math.abs(shift) > 0.25) {
+                m.candles.forEach((c) => { c.open += shift; c.high += shift; c.low += shift; c.close += shift; c.vwap += shift; });
+              }
+              applyRealPriceToAsset(sym, p, open, hi, lo);
+              FEED_LABELS[sym].live = true;
+              updated++;
+            }
+          });
+          if (updated > 0) {
+            setFeedBadge('feed-status-b3', 'B3 (PETR4/VALE3): Real (~15m delay)', true);
+            updateSyncTime();
+          } else {
+            throw new Error('Empty results');
+          }
+        } catch {
+          setFeedBadge('feed-status-b3', 'B3: Gráfico TradingView / Simulado', false);
+        }
+      }
+
+      async function syncAllRealFeeds() {
+        await Promise.allSettled([syncBinanceBTC(), syncAwesomeFX(), syncBrapiB3()]);
+      }
+
+      // 4) TradingView Real-Time Widget Loader (Brasil + Internacional)
+      function loadTradingViewScript(cb) {
+        if (tvScriptLoaded && window.TradingView) { cb(); return; }
+        const s = document.createElement('script');
+        s.src = 'https://s3.tradingview.com/tv.js';
+        s.async = true;
+        s.onload = () => { tvScriptLoaded = true; cb(); };
+        document.head.appendChild(s);
+      }
+
+      function renderTradingViewWidget() {
+        const wrap = document.getElementById('tv-widget-container');
+        if (!wrap || chartEngine !== 'tv') return;
+        const symbol = TV_SYMBOLS[state.selectedAsset] || 'BMFBOVESPA:IBOV';
+        const isLight = document.documentElement.classList.contains('light');
+        wrap.innerHTML = '';
+        const innerId = 'tv_inner_' + Date.now();
+        const div = document.createElement('div');
+        div.id = innerId;
+        div.style.width = '100%';
+        div.style.height = '100%';
+        wrap.appendChild(div);
+
+        loadTradingViewScript(() => {
+          if (!window.TradingView) return;
+          new window.TradingView.widget({
+            autosize: true,
+            symbol: symbol,
+            interval: '5',
+            timezone: 'America/Sao_Paulo',
+            theme: isLight ? 'light' : 'dark',
+            style: '1',
+            locale: 'br',
+            enable_publishing: false,
+            hide_top_toolbar: false,
+            allow_symbol_change: true,
+            studies: ['VWAP@tv-basicstudies'],
+            container_id: innerId
+          });
+        });
+      }
+
+      function applyChartEngineUI() {
+        document.querySelectorAll('.chart-engine-btn').forEach((b) => {
+          b.dataset.active = String(b.dataset.chartEngine === chartEngine);
+        });
+        const tvWrap = document.getElementById('tv-chart-wrap');
+        const cvWrap = document.getElementById('canvas-chart-wrap');
+        if (!tvWrap || !cvWrap) return;
+        if (chartEngine === 'tv') {
+          tvWrap.classList.remove('hidden');
+          cvWrap.classList.add('hidden');
+          renderTradingViewWidget();
+        } else {
+          tvWrap.classList.add('hidden');
+          cvWrap.classList.remove('hidden');
+          drawCandlesChart();
+        }
+      }
+
+      function bindLiveDataEvents() {
+        document.querySelectorAll('.chart-engine-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            chartEngine = btn.dataset.chartEngine;
+            applyChartEngineUI();
+          });
+        });
+        document.getElementById('btn-sync-feeds')?.addEventListener('click', syncAllRealFeeds);
+        window.addEventListener('themechange', () => {
+          if (state.activeTab === 'market' && chartEngine === 'tv') {
+            renderTradingViewWidget();
+          }
+        });
+
+        syncAllRealFeeds();
+        setInterval(syncAwesomeFX, 20000);
+        setInterval(syncBrapiB3, 60000);
+      }
+
       // Boot
       initMarketData();
       bindEvents();
       bindAIAndCommunityEvents();
       bindProEvents();
       bindBrokerEvents();
+      bindLiveDataEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
