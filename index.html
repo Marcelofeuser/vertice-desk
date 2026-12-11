@@ -147,6 +147,13 @@
           <span id="theme-icon">☀️</span>
           <span class="hidden md:inline" id="theme-label">Claro</span>
         </button>
+        
+        <button id="btn-brokers-modal" type="button" title="Acessar B3 e Corretoras Reguladas"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span class="hidden sm:inline">B3 & Corretoras</span>
+          <span class="sm:hidden">B3</span>
+        </button>
         <button id="btn-new-trade" type="button"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -421,6 +428,25 @@
             <p class="text-xs text-[var(--muted-foreground)]">Gráfico intraday interativo com médias móveis, VWAP, volume e matriz de correlações.</p>
           </div>
           <div id="asset-selector" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        
+        <!-- DIRECT ACCESS BAR: B3 & REGULATED BROKERS -->
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-semibold text-[var(--foreground)]">Acesso Rápido Oficial:</span>
+            <a href="https://www.b3.com.br/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-medium">B3 Oficial ↗</a>
+            <a href="https://www.investidor.b3.com.br/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-medium">Área do Investidor B3 ↗</a>
+            <a href="https://br.tradingview.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-medium">TradingView ↗</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="btn-open-fav-broker" href="https://www.xpi.com.br/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Abrir XP Investimentos ↗
+            </a>
+            <button id="btn-change-fav-broker" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+              Trocar Corretora
+            </button>
+          </div>
         </div>
 
         <!-- MAIN CHART + ORDER FLOW -->
@@ -1406,6 +1432,49 @@
           <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Ativar Assinatura PRO</button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL: B3 & CORRETORAS REGULADAS (CVM / B3) -->
+  <div id="brokers-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/50">
+    <div class="w-full max-w-2xl rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h3 class="text-base font-semibold">B3 (Bolsa do Brasil) & Corretoras Reguladas</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Links oficiais verificados (CVM / B3). Escolha sua corretora favorita para acesso em 1 clique.</p>
+        </div>
+        <button id="btn-close-brokers-modal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Fechar">✕</button>
+      </div>
+
+      <!-- B3 OFFICIAL LINKS -->
+      <div class="space-y-2 text-xs">
+        <div class="font-semibold text-[var(--primary)]">Bolsa de Valores Oficial (B3) & Regulador</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="https://www.b3.com.br/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">B3 — Portal Oficial ↗</div>
+            <p class="text-[var(--muted-foreground)]">Cotações, vencimentos de contratos futuros e horários de pregão.</p>
+          </a>
+          <a href="https://www.investidor.b3.com.br/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">Área do Investidor B3 ↗</div>
+            <p class="text-[var(--muted-foreground)]">Consulte sua posição consolidada, proventos e movimentações.</p>
+          </a>
+          <a href="https://www.gov.br/cvm/pt-br" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] space-y-1 block">
+            <div class="font-semibold text-[var(--foreground)]">CVM — Regulador ↗</div>
+            <p class="text-[var(--muted-foreground)]">Verifique sempre se uma corretora ou analista é autorizado.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- REGULATED BROKERS LIST -->
+      <div class="space-y-2 text-xs">
+        <div class="font-semibold text-[var(--foreground)]">Corretoras Brasileiras Reguladas (Selecione sua Favorita)</div>
+        <div id="brokers-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[var(--content)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong class="text-[var(--foreground)]">Segurança:</strong> O Vértice Desk nunca solicita senhas ou tokens da sua corretora. Os links acima abrem diretamente os portais oficiais em uma nova aba do seu navegador.
+      </div>
     </div>
   </div>
 
@@ -3882,11 +3951,77 @@
         });
       }
 
+
+      // ==========================================================
+      // 15. B3 & CORRETORAS REGULADAS (ACESSO DIRETO)
+      // ==========================================================
+      const FAV_BROKER_KEY = 'vertice_desk_fav_broker_v1';
+      const REGULATED_BROKERS = [
+        { id: 'xp', name: 'XP Investimentos', url: 'https://www.xpi.com.br/', desc: 'Maior corretora independente do Brasil • Profit Pro e Renda Variável.' },
+        { id: 'btg', name: 'BTG Pactual', url: 'https://investimentos.btgpactual.com/', desc: 'Banco de investimentos institucional • Home Broker e mesa ágil.' },
+        { id: 'clear', name: 'Clear Corretora', url: 'https://www.clear.com.br/', desc: 'Focada em Day Trade e Renda Variável (Grupo XP).' },
+        { id: 'genial', name: 'Genial Investimentos', url: 'https://www.genialinvestimentos.com.br/', desc: 'Ampla oferta de plataformas para Mini-Índice e Mini-Dólar.' },
+        { id: 'agora', name: 'Ágora (Bradesco)', url: 'https://www.agorainvestimentos.com.br/', desc: 'Solidez bancária, relatórios de research e Home Broker B3.' },
+        { id: 'rico', name: 'Rico Investimentos', url: 'https://www.rico.com.vc/', desc: 'Interface intuitiva para investidores e traders iniciantes.' }
+      ];
+
+      let favBrokerId = localStorage.getItem(FAV_BROKER_KEY) || 'xp';
+
+      function updateFavBrokerUI() {
+        const b = REGULATED_BROKERS.find((x) => x.id === favBrokerId) || REGULATED_BROKERS[0];
+        const btn = document.getElementById('btn-open-fav-broker');
+        if (btn) {
+          btn.href = b.url;
+          btn.textContent = `Abrir ${b.name} ↗`;
+        }
+        const grid = document.getElementById('brokers-list-grid');
+        if (grid) {
+          grid.innerHTML = REGULATED_BROKERS.map((br) => {
+            const isFav = br.id === favBrokerId;
+            return `
+              <div class="p-3 rounded-xl bg-[var(--content)] border ${isFav ? 'border-[var(--primary)]' : 'border-[var(--border)]'} flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-[var(--foreground)]">${br.name}</span>
+                    ${isFav ? '<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-semibold">Favorita</span>' : ''}
+                  </div>
+                  <p class="text-[var(--muted-foreground)]">${br.desc}</p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <a href="${br.url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] font-semibold hover:underline">Acessar site oficial ↗</a>
+                  ${!isFav ? `<button type="button" data-set-fav-broker="${br.id}" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Definir favorita</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('[data-set-fav-broker]').forEach((el) => {
+            el.addEventListener('click', () => {
+              favBrokerId = el.dataset.setFavBroker;
+              localStorage.setItem(FAV_BROKER_KEY, favBrokerId);
+              updateFavBrokerUI();
+            });
+          });
+        }
+      }
+
+      function bindBrokerEvents() {
+        const modal = document.getElementById('brokers-modal');
+        const openModal = () => { updateFavBrokerUI(); modal.classList.remove('hidden'); modal.classList.add('flex'); };
+        const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+
+        document.getElementById('btn-brokers-modal')?.addEventListener('click', openModal);
+        document.getElementById('btn-change-fav-broker')?.addEventListener('click', openModal);
+        document.getElementById('btn-close-brokers-modal')?.addEventListener('click', closeModal);
+        updateFavBrokerUI();
+      }
+
       // Boot
       initMarketData();
       bindEvents();
       bindAIAndCommunityEvents();
       bindProEvents();
+      bindBrokerEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
