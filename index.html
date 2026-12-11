@@ -148,6 +148,12 @@
           <span class="hidden md:inline" id="theme-label">Claro</span>
         </button>
         
+        
+        <button id="btn-users-modal" type="button" title="Gerenciar ou criar novo usuário"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
+          <span id="header-user-avatar" class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px] font-bold">DM</span>
+          <span id="header-user-name" class="hidden md:inline max-w-[110px] truncate">Conta Demo</span>
+        </button>
         <button id="btn-brokers-modal" type="button" title="Acessar B3 e Corretoras Reguladas"
           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -1529,6 +1535,77 @@
 
       <div class="p-3 rounded-xl bg-[var(--content)] text-xs text-[var(--muted-foreground)] leading-relaxed">
         <strong class="text-[var(--foreground)]">Segurança:</strong> O Vértice Desk nunca solicita senhas ou tokens da sua corretora. Os links acima abrem diretamente os portais oficiais em uma nova aba do seu navegador.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: GERENCIAR E CRIAR USUÁRIOS -->
+  <div id="users-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/50">
+    <div class="w-full max-w-2xl rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h3 class="text-base font-semibold">Contas & Perfis de Usuário</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Cada usuário possui diário, limites de risco, capital, progresso e histórico da IA isolados.</p>
+        </div>
+        <button id="btn-close-users-modal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <!-- EXISTING USERS LIST -->
+        <div class="space-y-2.5">
+          <div class="font-semibold text-[var(--foreground)]">Usuários Cadastrados</div>
+          <div id="users-list-container" class="space-y-2"></div>
+        </div>
+
+        <!-- CREATE NEW USER FORM -->
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+          <div class="font-semibold text-[var(--primary)]">+ Criar Novo Usuário</div>
+          <form id="create-user-form" class="space-y-2.5">
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">Nome / Apelido do Trader</span>
+              <input id="u-name" type="text" required placeholder="Ex: Marcelo Silva" class="w-full px-3 py-1.5 rounded-lg" />
+            </label>
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">E-mail</span>
+              <input id="u-email" type="email" required placeholder="marcelo@exemplo.com" class="w-full px-3 py-1.5 rounded-lg" />
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Capital Inicial (R$)</span>
+                <input id="u-capital" type="number" value="15000" min="500" step="500" required class="w-full px-3 py-1.5 rounded-lg tabular-nums" />
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Perfil de Risco</span>
+                <select id="u-profile" class="w-full px-2.5 py-1.5 rounded-lg">
+                  <option value="Conservador">Conservador (0,5%)</option>
+                  <option value="Moderado" selected>Moderado (1,0%)</option>
+                  <option value="Arrojado">Arrojado (1,5%)</option>
+                </select>
+              </label>
+            </div>
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">Mercado Principal</span>
+              <select id="u-market" class="w-full px-2.5 py-1.5 rounded-lg">
+                <option value="WINJ26">Mini-Índice (WIN)</option>
+                <option value="WDOJ26">Mini-Dólar (WDO)</option>
+                <option value="PETR4">Ações B3</option>
+                <option value="BTCUSD">Cripto / Internacional</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-2 pt-1 cursor-pointer select-none">
+              <input id="u-start-empty" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span class="text-[var(--muted-foreground)]">Começar conta zerada (sem trades demo)</span>
+            </label>
+            <button type="submit" class="w-full py-2 px-3 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Criar e Entrar na Conta
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[var(--content)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong class="text-[var(--foreground)]">Como os resultados são gerados:</strong> Ao criar o usuário, o sistema calibra automaticamente o Stop Diário, Meta Diária e Calculadora de Risco a partir do Capital + Perfil. Conforme você registra operações em <strong>+ Nova Operação</strong>, todos os KPIs (Win Rate, Payoff, Fator de Lucro, Curva de Capital e diagnósticos da IA) são calculados exclusivamente com seus dados.
       </div>
     </div>
   </div>
@@ -4383,6 +4460,204 @@
         setInterval(syncBrapiB3, 60000);
       }
 
+
+      // ==========================================================
+      // 17. SISTEMA MULTI-USUÁRIO (CADASTRO, TROCA E ISOLAMENTO)
+      // ==========================================================
+      const USERS_REGISTRY_KEY = 'vertice_desk_users_registry_v1';
+      const ACTIVE_USER_KEY = 'vertice_desk_active_user_v1';
+
+      const DEFAULT_USERS = [
+        {
+          id: 'demo',
+          name: 'Conta Demo',
+          email: 'demo@verticedesk.com',
+          capital: 25000,
+          profile: 'Moderado',
+          market: 'WINJ26',
+          createdAt: 'Padrão'
+        }
+      ];
+
+      let usersRegistry = loadJSON(USERS_REGISTRY_KEY, DEFAULT_USERS);
+      let activeUserId = localStorage.getItem(ACTIVE_USER_KEY) || 'demo';
+      if (!usersRegistry.find((u) => u.id === activeUserId)) {
+        activeUserId = usersRegistry[0].id;
+      }
+
+      function userKey(suffix) {
+        return activeUserId === 'demo' ? suffix : `vertice_u_${activeUserId}_${suffix}`;
+      }
+
+      function getInitials(name) {
+        const parts = (name || 'TR').trim().split(/\s+/);
+        return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase();
+      }
+
+      function getActiveUser() {
+        return usersRegistry.find((u) => u.id === activeUserId) || usersRegistry[0];
+      }
+
+      function saveUsersRegistry() {
+        try {
+          localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(usersRegistry));
+          localStorage.setItem(ACTIVE_USER_KEY, activeUserId);
+        } catch {}
+      }
+
+      function loadUserWorkspace(userId) {
+        activeUserId = userId;
+        saveUsersRegistry();
+        const user = getActiveUser();
+
+        // Update storage keys dynamically for current user
+        STORAGE_KEYS.trades = userKey('vertice_desk_trades_v1');
+        STORAGE_KEYS.limits = userKey('vertice_desk_limits_v1');
+        STORAGE_KEYS.checklist = userKey('vertice_desk_checklist_v1');
+        STORAGE_KEYS.mood = userKey('vertice_desk_mood_v1');
+
+        const isDemo = userId === 'demo';
+        state.trades = loadJSON(STORAGE_KEYS.trades, isDemo ? DEFAULT_TRADES : []);
+        const defaultLimits = calcDefaultLimits(user.capital, user.profile);
+        state.limits = loadJSON(STORAGE_KEYS.limits, defaultLimits);
+        state.checklist = loadJSON(STORAGE_KEYS.checklist, DEFAULT_CHECKLIST.map((c) => ({ ...c, done: isDemo ? c.done : false })));
+        state.mood = localStorage.getItem(STORAGE_KEYS.mood) || 'Focado';
+
+        // Sync calculator & limits inputs
+        const capInp = document.getElementById('calc-capital');
+        const riskInp = document.getElementById('calc-risk-pct');
+        if (capInp) capInp.value = user.capital || 15000;
+        if (riskInp) riskInp.value = user.profile === 'Conservador' ? 0.5 : (user.profile === 'Arrojado' ? 1.5 : 1.0);
+        const gInp = document.getElementById('cfg-daily-goal');
+        const sInp = document.getElementById('cfg-daily-stop');
+        const mInp = document.getElementById('cfg-max-trades');
+        if (gInp) gInp.value = state.limits.goal;
+        if (sInp) sInp.value = state.limits.stop;
+        if (mInp) mInp.value = state.limits.maxTrades;
+
+        // Sync community profile handle
+        commProfile.handle = user.name;
+        const hInp = document.getElementById('comm-handle-input');
+        if (hInp) hInp.value = user.name;
+
+        // Update header badge
+        const av = document.getElementById('header-user-avatar');
+        const nm = document.getElementById('header-user-name');
+        if (av) av.textContent = getInitials(user.name);
+        if (nm) nm.textContent = user.name;
+
+        // Refresh all active panels
+        updateRiskCalc();
+        renderSidebarRisk();
+        renderOverview();
+        if (state.activeTab === 'journal') renderJournal();
+        if (state.activeTab === 'analytics') renderAnalytics();
+        if (state.activeTab === 'ai') renderAIPanel();
+        if (state.activeTab === 'community') { renderForum(); renderChatRoom(); }
+        renderUsersList();
+      }
+
+      function calcDefaultLimits(capital, profile) {
+        const cap = Number(capital) || 15000;
+        if (profile === 'Conservador') {
+          return { goal: Math.round(cap * 0.03), stop: Math.round(cap * 0.015), maxTrades: 4 };
+        }
+        if (profile === 'Arrojado') {
+          return { goal: Math.round(cap * 0.07), stop: Math.round(cap * 0.035), maxTrades: 8 };
+        }
+        return { goal: Math.round(cap * 0.05), stop: Math.round(cap * 0.025), maxTrades: 6 };
+      }
+
+      function renderUsersList() {
+        const box = document.getElementById('users-list-container');
+        if (!box) return;
+        box.innerHTML = usersRegistry.map((u) => {
+          const isCur = u.id === activeUserId;
+          return `
+            <div class="p-3 rounded-xl bg-[var(--content)] border ${isCur ? 'border-[var(--primary)]' : 'border-[var(--border)]'} flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold shrink-0">${getInitials(u.name)}</div>
+                <div class="min-w-0">
+                  <div class="font-semibold truncate">${escapeHTML(u.name)} ${isCur ? '<span class="text-[var(--success)] font-normal">(Ativo)</span>' : ''}</div>
+                  <div class="text-[var(--muted-foreground)] truncate">${escapeHTML(u.profile)} • R$ ${Number(u.capital).toLocaleString('pt-BR')}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${!isCur ? `<button type="button" data-switch-user="${u.id}" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Entrar</button>` : ''}
+                ${u.id !== 'demo' ? `<button type="button" data-del-user="${u.id}" class="px-2 py-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" title="Remover conta">✕</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        box.querySelectorAll('[data-switch-user]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            loadUserWorkspace(btn.dataset.switchUser);
+            closeUsersModal();
+          });
+        });
+
+        box.querySelectorAll('[data-del-user]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delUser;
+            usersRegistry = usersRegistry.filter((u) => u.id !== id);
+            if (activeUserId === id) activeUserId = 'demo';
+            saveUsersRegistry();
+            loadUserWorkspace(activeUserId);
+          });
+        });
+      }
+
+      function openUsersModal() {
+        renderUsersList();
+        const m = document.getElementById('users-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeUsersModal() {
+        const m = document.getElementById('users-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function bindUserEvents() {
+        document.getElementById('btn-users-modal')?.addEventListener('click', openUsersModal);
+        document.getElementById('btn-close-users-modal')?.addEventListener('click', closeUsersModal);
+
+        document.getElementById('create-user-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('u-name').value.trim();
+          const email = document.getElementById('u-email').value.trim();
+          const capital = Math.max(500, Number(document.getElementById('u-capital').value) || 15000);
+          const profile = document.getElementById('u-profile').value;
+          const market = document.getElementById('u-market').value;
+          const startEmpty = document.getElementById('u-start-empty').checked;
+
+          const newUser = {
+            id: 'u_' + Date.now(),
+            name, email, capital, profile, market,
+            createdAt: new Date().toLocaleDateString('pt-BR')
+          };
+          usersRegistry.push(newUser);
+          saveUsersRegistry();
+
+          // Initialize workspace storage for this new user
+          const limits = calcDefaultLimits(capital, profile);
+          localStorage.setItem(`vertice_u_${newUser.id}_vertice_desk_limits_v1`, JSON.stringify(limits));
+          localStorage.setItem(`vertice_u_${newUser.id}_vertice_desk_trades_v1`, JSON.stringify(startEmpty ? [] : DEFAULT_TRADES));
+
+          document.getElementById('u-name').value = '';
+          document.getElementById('u-email').value = '';
+
+          loadUserWorkspace(newUser.id);
+          closeUsersModal();
+        });
+
+        // Apply active user workspace on startup
+        loadUserWorkspace(activeUserId);
+      }
+
       // Boot
       initMarketData();
       bindEvents();
@@ -4390,6 +4665,7 @@
       bindProEvents();
       bindBrokerEvents();
       bindLiveDataEvents();
+      bindUserEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
