@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vértice Desk — Plataforma Profissional de Acompanhamento para Day Traders</title>
+  <meta name="description" content="Aplicativo completo, didático e profissional para day traders: mercado ao vivo, diário de operações, macroeconomia, gestão de risco e analytics." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0f14;
+      --sidebar: #0e141c;
+      --card: #121a24;
+      --content: #192330;
+      --border: #243244;
+      --card-border: #1e2a3a;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #06b6d4;
+    }
+    html.light {
+      --background: #f8fafc;
+      --sidebar: #ffffff;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --link: #2563eb;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #0891b2;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .ticker-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .nav-btn {
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 600;
+    }
+    .nav-btn[data-active="false"]:hover {
+      background-color: var(--content);
+    }
+    .pill-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .didactic-box {
+      display: none;
+    }
+    body.didactic-on .didactic-box {
+      display: block;
+    }
+    body.didactic-on .didactic-inline {
+      display: inline-flex;
+    }
+    .didactic-inline {
+      display: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+    }
+    input, select, textarea {
+      background-color: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+    .fade-in {
+      animation: fadeIn 180ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <!-- TOP TICKER BAR -->
+  <header class="sticky top-0 z-30 bg-[var(--sidebar)] border-b border-[var(--border)]">
+    <div class="px-3 sm:px-5 py-2 flex items-center justify-between gap-3 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 font-bold text-sm tracking-tight">
+          VD
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight leading-tight truncate">Vértice Desk</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">Acompanhamento Profissional de Day Trading</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-sim-toggle" type="button" title="Pausar ou retomar simulação de preços"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">
+          <span id="sim-dot" class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span id="sim-label" class="hidden sm:inline">Mercado Ao Vivo</span>
+          <span class="sm:hidden">Live</span>
+        </button>
+
+        <button id="btn-didactic-toggle" type="button" title="Ativar ou desativar explicações didáticas"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Modo Didático: <strong id="didactic-state">ON</strong></span>
+        </button>
+
+        
+        <button id="btn-theme-toggle" type="button" title="Alternar tema claro/escuro"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
+          <span id="theme-icon">☀️</span>
+          <span class="hidden md:inline" id="theme-label">Claro</span>
+        </button>
+        <button id="btn-new-trade" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="hidden sm:inline">Nova Operação</span>
+          <span class="sm:hidden">Trade</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LIVE MARKET TAPE -->
+    <div class="px-3 sm:px-5 py-1.5 flex items-center justify-between gap-3 bg-[var(--background)]">
+      <div id="ticker-strip" class="ticker-track no-scrollbar text-xs flex-1 items-center"></div>
+      <div class="hidden md:flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0 pl-3 border-l border-[var(--border)]">
+        <span>B3 Pregão Regular</span>
+        <span id="clock-brt" class="font-mono tabular-nums text-[var(--foreground)]">--:--:--</span>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION TABS -->
+    <nav class="lg:hidden px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-[var(--card-border)] bg-[var(--sidebar)]" aria-label="Navegação principal mobile">
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="overview" data-active="true">Visão Geral</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="market" data-active="false">Mercado & Gráfico</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="journal" data-active="false">Diário de Trades</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="macro" data-active="false">Macroeconomia</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="risk" data-active="false">Gestão de Risco</button>
+      <button class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-tab="analytics" data-active="false">Performance & Guia</button>
+    </nav>
+  </header>
+
+  <!-- MAIN SHELL -->
+  <div class="flex min-h-[calc(100vh-96px)]">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] p-3 justify-between">
+      <div class="space-y-1">
+        <p class="px-3 pt-1 pb-2 text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Mesa Operacional</p>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="overview" data-active="true">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Visão Geral (Cockpit)</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="market" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>Mercado & Gráfico</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="journal" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Diário de Operações</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="macro" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Macroeconomia</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="risk" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Gestão de Risco</span>
+        </button>
+        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="analytics" data-active="false">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Performance & Playbook</span>
+        </button>
+      </div>
+
+      <!-- SIDEBAR RISK STATUS CARD -->
+      <div class="mt-6 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold">Semáforo de Risco</span>
+          <span id="sidebar-risk-badge" class="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--content)]">Ativo</span>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-[var(--muted-foreground)]">Meta Diária</span>
+            <span id="sidebar-goal-val" class="font-mono tabular-nums font-medium">R$ 1.500</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="sidebar-goal-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-[var(--muted-foreground)]">Limite de Perda</span>
+            <span id="sidebar-stop-val" class="font-mono tabular-nums font-medium">-R$ 600</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="sidebar-stop-bar" class="h-full bg-[var(--error)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="pt-1 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Trades hoje</span>
+          <span id="sidebar-trades-count" class="font-mono tabular-nums text-[var(--foreground)] font-medium">0 / 8</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 max-w-[1440px] mx-auto w-full space-y-5">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: VISÃO GERAL (COCKPIT)                              -->
+      <!-- ========================================================= -->
+      <section id="tab-overview" class="tab-panel space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight">Cockpit do Pregão</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Acompanhamento consolidado de resultado, disciplina e risco em tempo real.</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] p-1 rounded-lg">
+            <button class="pill-btn px-2.5 py-1 rounded-md text-xs border border-transparent cursor-pointer" data-period="day" data-active="true">Hoje</button>
+            <button class="pill-btn px-2.5 py-1 rounded-md text-xs border border-transparent cursor-pointer" data-period="week" data-active="false">Semana</button>
+            <button class="pill-btn px-2.5 py-1 rounded-md text-xs border border-transparent cursor-pointer" data-period="all" data-active="false">Todos</button>
+          </div>
+        </div>
+
+        <!-- DIDACTIC BANNER -->
+        <div class="didactic-box p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs space-y-1">
+          <div class="flex items-center gap-2 font-semibold text-[var(--primary)]">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Dica Didática do Cockpit</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            No day trade, o resultado de um único pregão não define a qualidade do seu operacional. Observe sempre o trio
+            <strong class="text-[var(--foreground)]">Taxa de Acerto + Payoff + Fator de Lucro</strong>: um trader com 45% de acerto e payoff 2,0x é consistentemente lucrativo, enquanto 75% de acerto com perdas descontroladas quebra a conta.
+          </p>
+        </div>
+
+        <!-- 4 KPI CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Resultado Líquido</span>
+              <span id="kpi-pnl-badge" class="px-2 py-0.5 rounded-md font-medium bg-[var(--content)]">--</span>
+            </div>
+            <div id="kpi-pnl" class="text-2xl font-bold tabular-nums tracking-tight">R$ 0,00</div>
+            <div id="kpi-pnl-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">Bruto: R$ 0,00 • Taxas: R$ 0,00</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Taxa de Acerto & Payoff</span>
+              <span id="kpi-win-count" class="font-mono tabular-nums">0W / 0L</span>
+            </div>
+            <div class="flex items-baseline gap-2.5">
+              <span id="kpi-winrate" class="text-2xl font-bold tabular-nums tracking-tight">0%</span>
+              <span id="kpi-payoff" class="text-sm font-semibold tabular-nums text-[var(--muted-foreground)]">Payoff 0,00x</span>
+            </div>
+            <div id="kpi-payoff-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">Média Gain: R$ 0 • Média Loss: R$ 0</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Fator de Lucro</span>
+              <span class="didactic-inline px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]" title="Total de ganhos dividido pelo total de perdas. Acima de 1,50 indica boa vantagem estatística.">Ideal &gt; 1,50</span>
+            </div>
+            <div id="kpi-pf" class="text-2xl font-bold tabular-nums tracking-tight">0,00</div>
+            <div id="kpi-ev" class="text-xs text-[var(--muted-foreground)] tabular-nums">Expectativa: R$ 0,00 / trade</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Drawdown Máximo</span>
+              <span id="kpi-discipline-badge" class="px-2 py-0.5 rounded-md font-medium bg-[var(--content)]">--</span>
+            </div>
+            <div id="kpi-dd" class="text-2xl font-bold tabular-nums tracking-tight">R$ 0,00</div>
+            <div id="kpi-discipline-sub" class="text-xs text-[var(--muted-foreground)]">Aderência ao plano: --%</div>
+          </div>
+        </div>
+
+        <!-- EQUITY CURVE + PRE-MARKET CHECKLIST -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <!-- EQUITY CURVE CARD -->
+          <div class="xl:col-span-2 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold">Curva de Capital (Equity Curve)</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Evolução acumulada operação a operação — passe o mouse para inspecionar.</p>
+              </div>
+              <div id="equity-hover-readout" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)] bg-[var(--content)] px-2.5 py-1 rounded-md">
+                Passe o cursor no gráfico
+              </div>
+            </div>
+            <div class="relative w-full h-[250px]">
+              <canvas id="canvas-equity" class="h-full"></canvas>
+            </div>
+            <div class="didactic-box pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">Como ler:</strong> Uma curva ascendente com quedas rasas indica controle emocional e stop bem calibrado. Quedas abruptas após sequência de ganhos costumam sinalizar excesso de confiança ou devolução por <em>overtrading</em>.
+            </div>
+          </div>
+
+          <!-- CHECKLIST & EMOTIONAL STATE -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Checklist Pré-Mercado</h3>
+                <span id="checklist-progress" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">0/5</span>
+              </div>
+              <div id="checklist-items" class="space-y-2 text-xs"></div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--card-border)] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold">Estado Mental Atual</span>
+                <span id="mood-feedback" class="text-xs text-[var(--muted-foreground)]">Selecione</span>
+              </div>
+              <div id="mood-buttons" class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-mood="Focado" class="mood-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer text-left">Focado</button>
+                <button type="button" data-mood="Confiante" class="mood-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer text-left">Confiante</button>
+                <button type="button" data-mood="Ansioso" class="mood-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer text-left">Ansioso</button>
+                <button type="button" data-mood="Cansado" class="mood-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer text-left">Cansado</button>
+              </div>
+              <p id="mood-advice" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: RECENT TRADES + UPCOMING MACRO -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <div class="xl:col-span-2 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Últimas Operações</h3>
+              <button type="button" data-jump-tab="journal" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Ver diário completo →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3 font-medium">Hora</th>
+                    <th class="py-2 pr-3 font-medium">Ativo</th>
+                    <th class="py-2 pr-3 font-medium">Lado</th>
+                    <th class="py-2 pr-3 font-medium">Setup</th>
+                    <th class="py-2 pr-3 font-medium text-right">Pts</th>
+                    <th class="py-2 font-medium text-right">Líquido</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-recent-trades" class="divide-y divide-[var(--card-border)] tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Alertas Macro Hoje</h3>
+              <button type="button" data-jump-tab="macro" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Calendário →</button>
+            </div>
+            <div id="overview-macro-list" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: MERCADO AO VIVO & GRÁFICO                          -->
+      <!-- ========================================================= -->
+      <section id="tab-market" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight">Acompanhamento de Mercado</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Gráfico intraday interativo com médias móveis, VWAP, volume e matriz de correlações.</p>
+          </div>
+          <div id="asset-selector" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <!-- MAIN CHART + ORDER FLOW -->
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-4">
+          <div class="xl:col-span-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <div class="flex flex-wrap items-baseline gap-3">
+                <span id="chart-asset-name" class="text-base font-bold">WINJ26 — Mini-Índice</span>
+                <span id="chart-asset-price" class="text-lg font-mono font-bold tabular-nums">129.450</span>
+                <span id="chart-asset-change" class="text-xs font-mono font-semibold tabular-nums px-2 py-0.5 rounded-md">+0,84%</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="ind-vwap" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>VWAP</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="ind-ema9" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>EMA 9</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="ind-ema21" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>EMA 21</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="ind-hl" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>Máx/Mín</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="chart-ohlc-bar" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular-nums text-[var(--muted-foreground)]">
+              <span>Passe o mouse sobre os candles para ler Abertura, Máxima, Mínima, Fechamento e Volume.</span>
+            </div>
+
+            <div class="relative w-full h-[340px]">
+              <canvas id="canvas-candles" class="h-full cursor-crosshair"></canvas>
+            </div>
+
+            <!-- DYNAMIC DIDACTIC READING -->
+            <div class="didactic-box p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">Leitura Didática em Tempo Real</div>
+              <p id="chart-didactic-reading" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- SIDE PANEL: CONTEXTO & PRESSÃO -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h3 class="text-sm font-semibold">Resumo Intraday</h3>
+              <div id="asset-stats-grid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Pressão de Fluxo (Agressão)</span>
+                <span id="flow-ratio-label" class="font-mono tabular-nums">54% Compra</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden flex">
+                <div id="flow-buy-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 54%"></div>
+                <div id="flow-sell-bar" class="h-full bg-[var(--error)] transition-all duration-300" style="width: 46%"></div>
+              </div>
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>Compradores</span>
+                <span>Vendedores</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+              <h4 class="text-xs font-semibold">Níveis-Chave (Suporte / Resistência)</h4>
+              <div id="key-levels-list" class="space-y-1.5 text-xs font-mono tabular-nums"></div>
+            </div>
+
+            <div class="didactic-box pt-3 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">VWAP</strong> é o preço médio ponderado pelo volume do dia. Institucionais usam a VWAP como referência de preço justo: acima dela, compradores têm vantagem; abaixo, vendedores dominam.
+            </div>
+          </div>
+        </div>
+
+        <!-- WATCHLIST & CORRELATION MATRIX -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <div class="xl:col-span-2 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold">Grade de Ativos Monitorados</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3 font-medium">Ativo</th>
+                    <th class="py-2 pr-3 font-medium text-right">Último</th>
+                    <th class="py-2 pr-3 font-medium text-right">Var %</th>
+                    <th class="py-2 pr-3 font-medium text-right">Máxima</th>
+                    <th class="py-2 pr-3 font-medium text-right">Mínima</th>
+                    <th class="py-2 pr-3 font-medium">Viés (EMA/VWAP)</th>
+                    <th class="py-2 font-medium text-right">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="watchlist-table" class="divide-y divide-[var(--card-border)] tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold">Mapa de Correlações (Guia Rápido)</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-1">
+                <div class="flex items-center justify-between font-semibold">
+                  <span>Juros Futuros (DI) × Mini-Índice (WIN)</span>
+                  <span class="text-[var(--error)]">Inversa</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">DI abrindo forte (alta nos juros) costuma pressionar ações e puxar o WIN para baixo.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-1">
+                <div class="flex items-center justify-between font-semibold">
+                  <span>DXY (Dólar Global) × Mini-Dólar (WDO)</span>
+                  <span class="text-[var(--success)]">Direta</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">Dólar se fortalecendo lá fora (DXY subindo) tende a impulsionar o WDO no Brasil.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-1">
+                <div class="flex items-center justify-between font-semibold">
+                  <span>S&P 500 Fut × Ibovespa / WIN</span>
+                  <span class="text-[var(--success)]">Direta</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">Apetite ao risco em Nova York costuma trazer fluxo estrangeiro comprador para a B3.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: DIÁRIO DE OPERAÇÕES                                -->
+      <!-- ========================================================= -->
+      <section id="tab-journal" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight">Diário de Operações (Trade Log)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Registre cada operação com setup, emoção e notas para evoluir sua consistência.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">Exportar CSV</button>
+            <button id="btn-journal-new" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ Registrar Trade</button>
+          </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+          <input id="filter-search" type="text" placeholder="Buscar por nota, ativo ou tag..." class="px-3 py-2 rounded-lg w-full" />
+          <select id="filter-asset" class="px-3 py-2 rounded-lg w-full">
+            <option value="ALL">Todos os ativos</option>
+            <option value="WINJ26">WINJ26 (Mini-Índice)</option>
+            <option value="WDOJ26">WDOJ26 (Mini-Dólar)</option>
+            <option value="PETR4">PETR4</option>
+            <option value="VALE3">VALE3</option>
+            <option value="BTCUSD">BTC/USD</option>
+          </select>
+          <select id="filter-side" class="px-3 py-2 rounded-lg w-full">
+            <option value="ALL">Compra e Venda</option>
+            <option value="Compra">Apenas Compra</option>
+            <option value="Venda">Apenas Venda</option>
+          </select>
+          <select id="filter-result" class="px-3 py-2 rounded-lg w-full">
+            <option value="ALL">Todos os resultados</option>
+            <option value="GAIN">Apenas Gain</option>
+            <option value="LOSS">Apenas Loss</option>
+          </select>
+          <select id="filter-setup" class="px-3 py-2 rounded-lg w-full">
+            <option value="ALL">Todos os setups</option>
+            <option value="Pullback VWAP">Pullback VWAP</option>
+            <option value="Rompimento">Rompimento</option>
+            <option value="Reversão">Reversão</option>
+            <option value="Fluxo / Tape">Fluxo / Tape</option>
+            <option value="Abertura">Abertura</option>
+          </select>
+        </div>
+
+        <!-- SUMMARY STRIP OF FILTERED TRADES -->
+        <div id="journal-summary-bar" class="flex flex-wrap items-center gap-4 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs tabular-nums"></div>
+
+        <!-- TRADES TABLE -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--card-border)] bg-[var(--content)] text-[var(--muted-foreground)]">
+                  <th class="py-2.5 px-3 font-medium">Data / Hora</th>
+                  <th class="py-2.5 px-3 font-medium">Ativo</th>
+                  <th class="py-2.5 px-3 font-medium">Lado</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Qtd</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Entrada → Saída</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Pts</th>
+                  <th class="py-2.5 px-3 font-medium">Setup</th>
+                  <th class="py-2.5 px-3 font-medium">Disciplina / Emoção</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Líquido</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="journal-table-body" class="divide-y divide-[var(--card-border)] tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: MACROECONOMIA & CALENDÁRIO                         -->
+      <!-- ========================================================= -->
+      <section id="tab-macro" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight">Painel Macroeconômico & Calendário</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Indicadores de juros, inflação, câmbio e agenda de eventos que geram volatilidade no pregão.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-medium">Regime Global: <strong class="text-[var(--success)]">Risk-On Moderado</strong></span>
+          </div>
+        </div>
+
+        <div class="didactic-box p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs space-y-1">
+          <div class="font-semibold text-[var(--primary)]">Por que o Day Trader precisa acompanhar Macroeconomia?</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            Dados como <strong class="text-[var(--foreground)]">Payroll (EUA)</strong>, <strong class="text-[var(--foreground)]">CPI/IPCA</strong> e decisões do <strong class="text-[var(--foreground)]">Fed/Copom</strong> provocam saltos de liquidez (slippage) e mudança brusca de tendência em segundos. Clique em qualquer evento do calendário abaixo para ver o guia de interpretação.
+          </p>
+        </div>
+
+        <!-- MACRO INDICATORS GRID -->
+        <div id="macro-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- CALENDAR + YIELD CURVE -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <div class="xl:col-span-2 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">Calendário Econômico</h3>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <select id="macro-filter-country" class="px-2.5 py-1 rounded-lg">
+                  <option value="ALL">Todos os países</option>
+                  <option value="BR">Brasil (BR)</option>
+                  <option value="US">Estados Unidos (EUA)</option>
+                  <option value="EU">Zona do Euro (EU)</option>
+                </select>
+                <select id="macro-filter-impact" class="px-2.5 py-1 rounded-lg">
+                  <option value="ALL">Todos impactos</option>
+                  <option value="3">Alto Impacto (3/3)</option>
+                  <option value="2">Médio Impacto (2/3)</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-2 font-medium">Hora</th>
+                    <th class="py-2 pr-2 font-medium">País</th>
+                    <th class="py-2 pr-2 font-medium">Evento</th>
+                    <th class="py-2 pr-2 font-medium">Impacto</th>
+                    <th class="py-2 pr-2 font-medium text-right">Projeção</th>
+                    <th class="py-2 pr-2 font-medium text-right">Anterior</th>
+                    <th class="py-2 font-medium text-right">Atual</th>
+                  </tr>
+                </thead>
+                <tbody id="macro-calendar-body" class="divide-y divide-[var(--card-border)] tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SELECTED EVENT GUIDE + DI CURVE -->
+          <div class="space-y-4">
+            <div id="macro-event-detail" class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm">Guia de Impacto do Evento</span>
+                <span id="macro-detail-tag" class="px-2 py-0.5 rounded bg-[var(--content)] font-medium">EUA</span>
+              </div>
+              <h4 id="macro-detail-title" class="font-semibold text-[var(--primary)]">Selecione um evento na tabela</h4>
+              <p id="macro-detail-what" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+              <div class="p-2.5 rounded-lg bg-[var(--content)] space-y-1.5">
+                <div><strong class="text-[var(--foreground)]">Acima do esperado:</strong> <span id="macro-detail-above" class="text-[var(--muted-foreground)]"></span></div>
+                <div><strong class="text-[var(--foreground)]">Abaixo do esperado:</strong> <span id="macro-detail-below" class="text-[var(--muted-foreground)]"></span></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Curva de Juros Futuros (DI)</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Taxa % a.a.</span>
+              </div>
+              <div class="h-[160px] w-full">
+                <canvas id="canvas-di" class="h-full"></canvas>
+              </div>
+              <p class="didactic-box text-xs text-[var(--muted-foreground)]">
+                Quando os vencimentos longos (DI29/DI31) sobem mais que os curtos, dizemos que a curva está <em>inclinando</em> (prêmio de risco fiscal/inflacionário maior).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: GESTÃO DE RISCO & CALCULADORAS                     -->
+      <!-- ========================================================= -->
+      <section id="tab-risk" class="tab-panel hidden space-y-5 fade-in">
+        <div>
+          <h2 class="text-lg font-semibold tracking-tight">Gestão de Risco & Position Sizing</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Calcule o tamanho exato da sua mão antes de clicar e configure seus limites diários.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- POSITION SIZE CALCULATOR -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <h3 class="text-sm font-semibold">Calculadora de Tamanho de Posição</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Capital Alocado (R$)</span>
+                <input id="calc-capital" type="number" value="25000" min="500" step="500" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Risco por Trade (%)</span>
+                <input id="calc-risk-pct" type="number" value="1.0" min="0.1" max="10" step="0.1" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Ativo Operado</span>
+                <select id="calc-asset" class="w-full px-3 py-2 rounded-lg">
+                  <option value="WIN">Mini-Índice (WIN — R$ 0,20 / pt)</option>
+                  <option value="WDO">Mini-Dólar (WDO — R$ 10,00 / pt)</option>
+                  <option value="STOCK">Ações B3 (R$ 1,00 / R$ 1,00)</option>
+                </select>
+              </label>
+              <label class="space-y-1 block">
+                <span id="calc-stop-label" class="text-[var(--muted-foreground)]">Stop Loss (pontos)</span>
+                <input id="calc-stop" type="number" value="150" min="1" step="5" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+              </label>
+              <label class="space-y-1 block sm:col-span-2">
+                <span id="calc-target-label" class="text-[var(--muted-foreground)]">Alvo / Take Profit (pontos)</span>
+                <input id="calc-target" type="number" value="300" min="1" step="5" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+              </label>
+            </div>
+
+            <!-- RESULTS -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-[var(--card-border)]">
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="text-xs text-[var(--muted-foreground)]">Qtd Ideal</div>
+                <div id="res-qty" class="text-lg font-bold tabular-nums text-[var(--primary)]">8 cts</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="text-xs text-[var(--muted-foreground)]">Risco Máximo</div>
+                <div id="res-loss" class="text-lg font-bold tabular-nums text-[var(--error)]">-R$ 240</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="text-xs text-[var(--muted-foreground)]">Ganho Potencial</div>
+                <div id="res-gain" class="text-lg font-bold tabular-nums text-[var(--success)]">+R$ 480</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="text-xs text-[var(--muted-foreground)]">Relação R:R</div>
+                <div id="res-rr" class="text-lg font-bold tabular-nums">1 : 2,0</div>
+              </div>
+            </div>
+
+            <div id="res-breakeven" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] p-3 rounded-lg"></div>
+          </div>
+
+          <!-- DAILY LIMITS + DRAWDOWN RECOVERY TABLE -->
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <h3 class="text-sm font-semibold">Configurar Regras de Ouro Diárias</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Meta Diária (R$)</span>
+                  <input id="cfg-daily-goal" type="number" value="1500" min="100" step="100" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+                </label>
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Stop Diário (R$)</span>
+                  <input id="cfg-daily-stop" type="number" value="600" min="50" step="50" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+                </label>
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Máx. Trades/Dia</span>
+                  <input id="cfg-max-trades" type="number" value="8" min="1" max="50" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+                </label>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span id="cfg-saved-msg" class="text-xs text-[var(--success)]"></span>
+                <button id="btn-save-limits" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Salvar Limites</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <h3 class="text-sm font-semibold">Matemática do Drawdown (Por que proteger o capital)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">As perdas são assimétricas: quanto maior o tombo, exponencialmente maior o ganho necessário apenas para voltar ao zero a zero.</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse tabular-nums">
+                  <thead>
+                    <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                      <th class="py-1.5 font-medium">Perda na Conta</th>
+                      <th class="py-1.5 font-medium text-right">Ganho p/ Recuperar</th>
+                      <th class="py-1.5 font-medium text-right">Nível de Alerta</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    <tr><td class="py-1.5">-5%</td><td class="py-1.5 text-right font-mono">+5,3%</td><td class="py-1.5 text-right text-[var(--success)]">Normal</td></tr>
+                    <tr><td class="py-1.5">-10%</td><td class="py-1.5 text-right font-mono">+11,1%</td><td class="py-1.5 text-right text-[var(--success)]">Controlável</td></tr>
+                    <tr><td class="py-1.5">-20%</td><td class="py-1.5 text-right font-mono">+25,0%</td><td class="py-1.5 text-right text-[var(--warning)]">Reduzir mão</td></tr>
+                    <tr><td class="py-1.5">-35%</td><td class="py-1.5 text-right font-mono">+53,8%</td><td class="py-1.5 text-right text-[var(--error)]">Crítico</td></tr>
+                    <tr><td class="py-1.5">-50%</td><td class="py-1.5 text-right font-mono">+100,0%</td><td class="py-1.5 text-right text-[var(--error)]">Sobrevivência</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 6: PERFORMANCE & PLAYBOOK DIDÁTICO                    -->
+      <!-- ========================================================= -->
+      <section id="tab-analytics" class="tab-panel hidden space-y-5 fade-in">
+        <div>
+          <h2 class="text-lg font-semibold tracking-tight">Performance Estatística & Playbook</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Descubra quais setups e horários geram lucro e consulte o glossário prático do day trader.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold">Resultado Líquido por Setup</h3>
+            <div class="h-[220px] w-full">
+              <canvas id="canvas-setup-pnl" class="h-full"></canvas>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold">Resultado por Faixa Horária</h3>
+            <div class="h-[220px] w-full">
+              <canvas id="canvas-hour-pnl" class="h-full"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEHAVIORAL COST -->
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="text-sm font-semibold">Impacto da Disciplina no Resultado</h3>
+          <div id="behavior-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+
+        <!-- PLAYBOOK & GLOSSARY -->
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Playbook & Glossário Didático</h3>
+            <input id="glossary-search" type="text" placeholder="Pesquisar conceito (ex: VWAP, Payoff, FOMC)..." class="px-3 py-1.5 rounded-lg text-xs w-full sm:w-72" />
+          </div>
+          <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: NOVA OPERAÇÃO -->
+  <div id="trade-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/50">
+    <div class="w-full max-w-lg rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h3 class="text-base font-semibold">Registrar Nova Operação</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">O resultado líquido e taxas B3 são estimados automaticamente.</p>
+        </div>
+        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Fechar modal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="trade-form" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Ativo</span>
+            <select id="f-asset" class="w-full px-3 py-2 rounded-lg" required>
+              <option value="WINJ26">WINJ26 (Mini-Índice)</option>
+              <option value="WDOJ26">WDOJ26 (Mini-Dólar)</option>
+              <option value="PETR4">PETR4</option>
+              <option value="VALE3">VALE3</option>
+              <option value="BTCUSD">BTC/USD</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Direção</span>
+            <select id="f-side" class="w-full px-3 py-2 rounded-lg" required>
+              <option value="Compra">Compra (Long)</option>
+              <option value="Venda">Venda (Short)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Qtd (Cts/Ações)</span>
+            <input id="f-qty" type="number" value="5" min="1" step="1" class="w-full px-3 py-2 rounded-lg tabular-nums" required />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Preço Entrada</span>
+            <input id="f-entry" type="number" value="129200" step="any" class="w-full px-3 py-2 rounded-lg tabular-nums" required />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Preço Saída</span>
+            <input id="f-exit" type="number" value="129450" step="any" class="w-full px-3 py-2 rounded-lg tabular-nums" required />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Setup Operacional</span>
+            <select id="f-setup" class="w-full px-3 py-2 rounded-lg">
+              <option value="Pullback VWAP">Pullback VWAP</option>
+              <option value="Rompimento">Rompimento</option>
+              <option value="Reversão">Reversão</option>
+              <option value="Fluxo / Tape">Fluxo / Tape</option>
+              <option value="Abertura">Abertura</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Disciplina / Execução</span>
+            <select id="f-discipline" class="w-full px-3 py-2 rounded-lg">
+              <option value="Seguiu o plano">Seguiu o plano</option>
+              <option value="Saída precoce">Saída precoce</option>
+              <option value="FOMO / Ansiedade">FOMO / Ansiedade</option>
+              <option value="Moveu stop">Moveu stop</option>
+              <option value="Fora de horário">Fora de horário</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Horário</span>
+            <input id="f-time" type="time" value="10:15" class="w-full px-3 py-2 rounded-lg tabular-nums" required />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Emoção</span>
+            <select id="f-emotion" class="w-full px-3 py-2 rounded-lg">
+              <option value="Focado">Focado</option>
+              <option value="Confiante">Confiante</option>
+              <option value="Ansioso">Ansioso</option>
+              <option value="Cansado">Cansado</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Observações / Aprendizado</span>
+          <textarea id="f-notes" rows="2" placeholder="Ex: Entrou após rejeição na VWAP com fluxo comprador no WDO caindo..." class="w-full px-3 py-2 rounded-lg"></textarea>
+        </label>
+
+        <!-- PREVIEW -->
+        <div id="f-preview" class="p-3 rounded-lg bg-[var(--content)] flex items-center justify-between font-mono tabular-nums"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btn-cancel-modal" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Salvar Operação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================================
+      // 1. INITIAL DATA & STATE
+      // ==========================================================
+      const STORAGE_KEYS = {
+        trades: 'vertice_desk_trades_v1',
+        limits: 'vertice_desk_limits_v1',
+        checklist: 'vertice_desk_checklist_v1',
+        mood: 'vertice_desk_mood_v1'
+      };
+
+      const ASSET_SPECS = {
+        WINJ26: { name: 'Mini-Índice', tickValue: 0.20, feePerUnit: 0.50, decimals: 0, base: 129450, vol: 95 },
+        WDOJ26: { name: 'Mini-Dólar', tickValue: 10.0, feePerUnit: 1.80, decimals: 1, base: 5764.5, vol: 6.5 },
+        PETR4:  { name: 'Petrobras PN', tickValue: 1.0, feePerUnit: 0.02, decimals: 2, base: 38.42, vol: 0.14 },
+        VALE3:  { name: 'Vale ON', tickValue: 1.0, feePerUnit: 0.02, decimals: 2, base: 61.85, vol: 0.22 },
+        SPX500: { name: 'S&P 500 Fut', tickValue: 5.0, feePerUnit: 1.20, decimals: 1, base: 6042.5, vol: 4.5 },
+        BTCUSD: { name: 'Bitcoin USD', tickValue: 0.10, feePerUnit: 0.80, decimals: 0, base: 98420, vol: 140 }
+      };
+
+      const DEFAULT_TRADES = [
+        { id: 't1', date: 'Hoje', time: '09:18', asset: 'WINJ26', side: 'Compra', qty: 5, entry: 128920, exit: 129180, setup: 'Abertura', discipline: 'Seguiu o plano', emotion: 'Focado', notes: 'Gap de alta sustentado acima da VWAP com DI cedendo.' },
+        { id: 't2', date: 'Hoje', time: '09:52', asset: 'WDOJ26', side: 'Venda', qty: 2, entry: 5778.0, exit: 5766.5, setup: 'Pullback VWAP', discipline: 'Seguiu o plano', emotion: 'Focado', notes: 'Teste de VWAP com rejeição e fluxo vendedor claro.' },
+        { id: 't3', date: 'Hoje', time: '10:34', asset: 'WINJ26', side: 'Compra', qty: 5, entry: 129310, exit: 129190, setup: 'Rompimento', discipline: 'FOMO / Ansiedade', emotion: 'Ansioso', notes: 'Entrou esticado no topo da manhã antes do dado dos EUA.' },
+        { id: 't4', date: 'Hoje', time: '11:12', asset: 'WINJ26', side: 'Compra', qty: 6, entry: 129140, exit: 129410, setup: 'Pullback VWAP', discipline: 'Seguiu o plano', emotion: 'Confiante', notes: 'Respeitou EMA 21 + VWAP, saída parcial e alvo técnico.' },
+        { id: 't5', date: 'Hoje', time: '11:48', asset: 'PETR4', side: 'Compra', qty: 300, entry: 38.10, exit: 38.48, setup: 'Rompimento', discipline: 'Seguiu o plano', emotion: 'Focado', notes: 'Rompimento de máxima intraday acompanhando Brent.' },
+        { id: 't6', date: 'Ontem', time: '09:30', asset: 'WDOJ26', side: 'Compra', qty: 2, entry: 5742.0, exit: 5755.0, setup: 'Fluxo / Tape', discipline: 'Seguiu o plano', emotion: 'Focado', notes: 'Absorção forte no 5740 seguida de agressão compradora.' },
+        { id: 't7', date: 'Ontem', time: '10:45', asset: 'WINJ26', side: 'Venda', qty: 5, entry: 128650, exit: 128420, setup: 'Reversão', discipline: 'Seguiu o plano', emotion: 'Focado', notes: 'Perda de mínima da primeira hora com NY pesando.' },
+        { id: 't8', date: 'Ontem', time: '14:20', asset: 'WINJ26', side: 'Venda', qty: 5, entry: 128300, exit: 128460, setup: 'Reversão', discipline: 'Fora de horário', emotion: 'Cansado', notes: 'Mercado lateral à tarde, stopado por ruído.' },
+        { id: 't9', date: 'Semana', time: '09:42', asset: 'VALE3', side: 'Compra', qty: 200, entry: 61.10, exit: 61.75, setup: 'Pullback VWAP', discipline: 'Seguiu o plano', emotion: 'Confiante', notes: 'Minério de ferro em Dalian +2,1%.' },
+        { id: 't10', date: 'Semana', time: '10:18', asset: 'WDOJ26', side: 'Venda', qty: 3, entry: 5790.0, exit: 5796.0, setup: 'Rompimento', discipline: 'Moveu stop', emotion: 'Ansioso', notes: 'Aumentou stop em 2 pontos, erro anotado.' }
+      ];
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', label: 'Verifiquei o calendário macroeconômico (BR e EUA)', done: true },
+        { id: 'c2', label: 'Tracei VWAP, máximas/mínimas e regiões de liquidez', done: true },
+        { id: 'c3', label: 'Configurei Stop Loss Diário automático na corretora', done: true },
+        { id: 'c4', label: 'Defini tamanho de mão compatível com o risco (≤ 1%)', done: false },
+        { id: 'c5', label: 'Avaliei sono, foco e estado emocional antes de operar', done: false }
+      ];
+
+      const MACRO_INDICATORS = [
+        { name: 'Taxa Selic', value: '12,25% a.a.', delta: 'Estável', trend: 'neutral', note: 'Juro real elevado atrai carry trade' },
+        { name: 'IPCA (12m)', value: '4,62%', delta: '+0,08 p.p.', trend: 'down', note: 'Acima do centro da meta (3,0%)' },
+        { name: 'Fed Funds (EUA)', value: '4,25–4,50%', delta: '-25 bps', trend: 'up', note: 'Ciclo gradual de cortes nos EUA' },
+        { name: 'CPI EUA (YoY)', value: '2,6%', delta: 'Em linha', trend: 'up', note: 'Inflação sob controle favorece bolsas' },
+        { name: 'DXY (Dólar Index)', value: '105,84', delta: '-0,32%', trend: 'up', note: 'Alívio global favorece moedas emergentes' },
+        { name: 'US10Y (Treasury)', value: '4,18%', delta: '-4 bps', trend: 'up', note: 'Queda nos juros longos ajuda ações' },
+        { name: 'Petróleo Brent', value: 'US$ 74,60', delta: '+1,15%', trend: 'up', note: 'Positivo para PETR4 e setor óleo/gás' },
+        { name: 'Minério (Dalian)', value: 'US$ 104,20', delta: '+1,40%', trend: 'up', note: 'Suporte direto para VALE3 e siderurgia' }
+      ];
+
+      const MACRO_EVENTS = [
+        {
+          id: 'e1', time: '09:00', country: 'BR', title: 'IPCA-15 (Prévia da Inflação)', impact: 3,
+          forecast: '0,42%', previous: '0,54%', actual: '0,39%',
+          what: 'Mede a variação de preços ao consumidor no Brasil na primeira quinzena. É o principal termômetro para as decisões do Banco Central (Copom).',
+          above: 'Aumenta expectativa de juros mais altos → DI sobe, Bolsa (WIN) tende a cair e Dólar oscila.',
+          below: 'Alivia a curva de juros (DI cai) → tende a impulsionar o Mini-Índice (WIN) e varejo.'
+        },
+        {
+          id: 'e2', time: '10:30', country: 'US', title: 'Payroll (Relatório de Emprego EUA)', impact: 3,
+          forecast: '195K', previous: '212K', actual: 'Aguardando',
+          what: 'Número de vagas criadas fora do setor agrícola nos EUA. É o indicador que mais gera volatilidade instantânea nos mercados globais.',
+          above: 'Economia aquecida reduz chance de corte de juros pelo Fed → US10Y e DXY sobem, WDO tende a subir e WIN sofre pressão.',
+          below: 'Sinal de desaceleração reforça cortes de juros → DXY e juros caem, impulsionando S&P 500 e WIN.'
+        },
+        {
+          id: 'e3', time: '10:30', country: 'US', title: 'Pedidos Iniciais de Seguro-Desemprego', impact: 2,
+          forecast: '218K', previous: '215K', actual: 'Aguardando',
+          what: 'Acompanha semanalmente novas solicitações de seguro-desemprego nos EUA, servindo de pulso rápido do mercado de trabalho.',
+          above: 'Mercado de trabalho esfriando → alívio nos juros americanos e viés positivo para ativos de risco.',
+          below: 'Emprego resiliente → pode manter pressão de alta nos rendimentos das Treasuries.'
+        },
+        {
+          id: 'e4', time: '11:45', country: 'US', title: 'PMI Industrial & Serviços (S&P Global)', impact: 2,
+          forecast: '51,4', previous: '50,9', actual: 'Aguardando',
+          what: 'Índice de gerentes de compras. Leituras acima de 50 indicam expansão econômica; abaixo de 50 indicam contração.',
+          above: 'Atividade forte favorece ações cíclicas, mas se muito quente pode pressionar juros.',
+          below: 'Sinal de desaceleração; abaixo de 50 gera cautela (Risk-Off) no curto prazo.'
+        },
+        {
+          id: 'e5', time: '15:00', country: 'US', title: 'Ata do FOMC / Discurso Dirigente Fed', impact: 3,
+          forecast: '--', previous: '--', actual: 'Aguardando',
+          what: 'Detalha a visão dos membros do Federal Reserve sobre inflação e trajetória dos juros nos EUA.',
+          above: 'Tom mais duro ("hawkish") fortalece o Dólar (WDO) e pressiona bolsas.',
+          below: 'Tom mais brando ("dovish") derruba juros longos e anima o apetite ao risco.'
+        },
+        {
+          id: 'e6', time: '06:00', country: 'EU', title: 'IPC Zona do Euro (Anual)', impact: 2,
+          forecast: '2,2%', previous: '2,0%', actual: '2,2%',
+          what: 'Inflação ao consumidor na Zona do Euro, guia central para o Banco Central Europeu (BCE).',
+          above: 'Fortalece o Euro frente ao Dólar e pode reduzir ritmo de cortes do BCE.',
+          below: 'Favorece bolsas europeias e reforça ciclo de afrouxamento monetário.'
+        }
+      ];
+
+      const DI_CURVE = [
+        { label: 'DI1F26', rate: 13.15 },
+        { label: 'DI1F27', rate: 13.48 },
+        { label: 'DI1F28', rate: 13.32 },
+        { label: 'DI1F29', rate: 13.18 },
+        { label: 'DI1F31', rate: 13.05 }
+      ];
+
+      const GLOSSARY = [
+        { term: 'VWAP', tag: 'Indicador', desc: 'Volume Weighted Average Price. Preço médio ponderado pelo volume negociado no dia. Serve de ímã e divisor de águas entre controle comprador e vendedor.' },
+        { term: 'Payoff (Risco/Retorno)', tag: 'Estatística', desc: 'Razão entre o ganho médio nos trades positivos e a perda média nos negativos. Payoff 1,8x significa que quando você ganha, ganha 80% mais do que quando perde.' },
+        { term: 'Profit Factor (Fator de Lucro)', tag: 'Estatística', desc: 'Soma de todos os lucros brutos dividida pela soma de todas as perdas brutas. Acima de 1,0 é lucrativo; acima de 1,50 demonstra vantagem sólida.' },
+        { term: 'Drawdown Máximo', tag: 'Risco', desc: 'Maior queda percentual ou financeira medida de um pico da curva de capital até o fundo seguinte. Mede o estresse real da estratégia.' },
+        { term: 'Expectativa Matemática', tag: 'Estatística', desc: 'Valor médio esperado por operação: (WinRate × Ganho Médio) - (LossRate × Perda Média). Precisa ser positiva para escalar contratos.' },
+        { term: 'Curva de DI (Juros Futuros)', tag: 'Macro', desc: 'Reflete o que o mercado precifica para a Selic nos próximos anos. Alta forte no DI costuma drenar liquidez da Bolsa (WIN).' },
+        { term: 'DXY (Índice Dólar)', tag: 'Macro', desc: 'Mede a força do dólar contra uma cesta de 6 moedas fortes (Euro, Iene, Libra...). Influencia diretamente a direção do Mini-Dólar (WDO).' },
+        { term: 'Overtrading', tag: 'Psicologia', desc: 'Operar em excesso fora do plano, geralmente após uma perda (tentando recuperar) ou em mercado lateral. Principal causa de devolução de lucros.' },
+        { term: 'Position Sizing', tag: 'Risco', desc: 'Definição matemática da quantidade de contratos baseada no tamanho do stop e no risco máximo em reais, mantendo o risco constante por trade.' }
+      ];
+
+      let state = {
+        activeTab: 'overview',
+        period: 'day',
+        didactic: true,
+        simRunning: true,
+        selectedAsset: 'WINJ26',
+        selectedMacroId: 'e2',
+        trades: loadJSON(STORAGE_KEYS.trades, DEFAULT_TRADES),
+        limits: loadJSON(STORAGE_KEYS.limits, { goal: 1500, stop: 600, maxTrades: 8 }),
+        checklist: loadJSON(STORAGE_KEYS.checklist, DEFAULT_CHECKLIST),
+        mood: localStorage.getItem(STORAGE_KEYS.mood) || 'Focado',
+        market: {}
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+        } catch {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.trades, JSON.stringify(state.trades));
+          localStorage.setItem(STORAGE_KEYS.limits, JSON.stringify(state.limits));
+          localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(state.checklist));
+          localStorage.setItem(STORAGE_KEYS.mood, state.mood);
+        } catch {}
+      }
+
+      // ==========================================================
+      // 2. MARKET DATA GENERATOR (CANDLES + INDICATORS)
+      // ==========================================================
+      function initMarketData() {
+        Object.keys(ASSET_SPECS).forEach((sym) => {
+          const spec = ASSET_SPECS[sym];
+          const candles = [];
+          let price = spec.base * (0.994 + Math.random() * 0.008);
+          let cumPV = 0;
+          let cumV = 0;
+          const startMin = 9 * 60;
+          for (let i = 0; i < 48; i++) {
+            const open = price;
+            const drift = (Math.random() - 0.485) * spec.vol;
+            const close = open + drift;
+            const high = Math.max(open, close) + Math.random() * spec.vol * 0.65;
+            const low = Math.min(open, close) - Math.random() * spec.vol * 0.65;
+            const volume = Math.round(1200 + Math.random() * 4800);
+            const typical = (high + low + close) / 3;
+            cumPV += typical * volume;
+            cumV += volume;
+            const totalMin = startMin + i * 5;
+            const hh = String(Math.floor(totalMin / 60)).padStart(2, '0');
+            const mm = String(totalMin % 60).padStart(2, '0');
+            candles.push({
+              time: hh + ':' + mm,
+              open, high, low, close, volume,
+              vwap: cumPV / cumV
+            });
+            price = close;
+          }
+          const openDay = candles[0].open;
+          state.market[sym] = {
+            symbol: sym,
+            name: spec.name,
+            openDay,
+            candles,
+            buyPressure: 52 + Math.round((Math.random() - 0.5) * 20),
+            cumPV,
+            cumV
+          };
+        });
+      }
+
+      function tickMarket() {
+        if (!state.simRunning) return;
+        Object.keys(ASSET_SPECS).forEach((sym) => {
+          const spec = ASSET_SPECS[sym];
+          const m = state.market[sym];
+          const last = m.candles[m.candles.length - 1];
+          const delta = (Math.random() - 0.495) * spec.vol * 0.35;
+          last.close = Math.max(spec.base * 0.85, last.close + delta);
+          if (last.close > last.high) last.high = last.close;
+          if (last.close < last.low) last.low = last.close;
+          const addVol = Math.round(40 + Math.random() * 140);
+          last.volume += addVol;
+          m.cumPV += last.close * addVol;
+          m.cumV += addVol;
+          last.vwap = m.cumPV / m.cumV;
+          m.buyPressure = Math.max(22, Math.min(78, m.buyPressure + (delta >= 0 ? 1 : -1)));
+        });
+        renderTicker();
+        if (state.activeTab === 'market') {
+          renderMarketPanel();
+        }
+      }
+
+      // ==========================================================
+      // 3. FINANCIAL CALCULATIONS
+      // ==========================================================
+      function computeTradeMetrics(t) {
+        const spec = ASSET_SPECS[t.asset] || { tickValue: 1, feePerUnit: 0.1, decimals: 2 };
+        const diff = t.side === 'Compra' ? (t.exit - t.entry) : (t.entry - t.exit);
+        const gross = diff * spec.tickValue * t.qty;
+        const fees = spec.feePerUnit * t.qty * 2;
+        const net = gross - fees;
+        return { points: diff, gross, fees, net, decimals: spec.decimals };
+      }
+
+      function getFilteredOverviewTrades() {
+        if (state.period === 'day') return state.trades.filter((t) => t.date === 'Hoje');
+        if (state.period === 'week') return state.trades.filter((t) => t.date === 'Hoje' || t.date === 'Ontem' || t.date === 'Semana');
+        return state.trades;
+      }
+
+      function fmtBRL(val, showSign = false) {
+        const abs = Math.abs(val);
+        const str = abs.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (val < 0) return '-R$ ' + str;
+        if (showSign && val > 0) return '+R$ ' + str;
+        return 'R$ ' + str;
+      }
+
+      function fmtPrice(val, decimals) {
+        return Number(val).toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      }
+
+      function getThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const get = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+        return {
+          fg: get('--foreground', '#e5e7eb'),
+          muted: get('--muted-foreground', '#9ca3af'),
+          border: get('--card-border', '#374151'),
+          card: get('--card', '#111827'),
+          content: get('--content', '#1f2937'),
+          primary: get('--primary', '#3b82f6'),
+          success: get('--success', '#22c55e'),
+          error: get('--error', '#ef4444'),
+          warning: get('--warning', '#f59e0b'),
+          chart1: get('--chart-1', '#3b82f6'),
+          chart2: get('--chart-2', '#22c55e'),
+          chart3: get('--chart-3', '#f59e0b'),
+          chart4: get('--chart-4', '#06b6d4')
+        };
+      }
+
+      // ==========================================================
+      // 4. RENDERERS: HEADER, TICKER & SIDEBAR
+      // ==========================================================
+      function renderTicker() {
+        const el = document.getElementById('ticker-strip');
+        el.innerHTML = Object.keys(ASSET_SPECS).map((sym) => {
+          const m = state.market[sym];
+          const spec = ASSET_SPECS[sym];
+          const last = m.candles[m.candles.length - 1].close;
+          const pct = ((last - m.openDay) / m.openDay) * 100;
+          const colorClass = pct >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          return `
+            <button type="button" data-pick-asset="${sym}" class="inline-flex items-center gap-1.5 hover:opacity-80 cursor-pointer shrink-0">
+              <span class="font-semibold text-[var(--foreground)]">${sym}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${fmtPrice(last, spec.decimals)}</span>
+              <span class="font-mono tabular-nums font-medium ${colorClass}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
+            </button>
+          `;
+        }).join('<span class="text-[var(--border)] select-none">|</span>');
+
+        el.querySelectorAll('[data-pick-asset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedAsset = btn.dataset.pickAsset;
+            switchTab('market');
+          });
+        });
+      }
+
+      function renderSidebarRisk() {
+        const todayTrades = state.trades.filter((t) => t.date === 'Hoje');
+        const netToday = todayTrades.reduce((acc, t) => acc + computeTradeMetrics(t).net, 0);
+        const goalPct = Math.max(0, Math.min(100, (netToday / state.limits.goal) * 100));
+        const stopPct = netToday < 0 ? Math.max(0, Math.min(100, (Math.abs(netToday) / state.limits.stop) * 100)) : 0;
+
+        document.getElementById('sidebar-goal-val').textContent = fmtBRL(state.limits.goal);
+        document.getElementById('sidebar-stop-val').textContent = '-' + fmtBRL(state.limits.stop);
+        document.getElementById('sidebar-goal-bar').style.width = goalPct.toFixed(1) + '%';
+        document.getElementById('sidebar-stop-bar').style.width = stopPct.toFixed(1) + '%';
+        document.getElementById('sidebar-trades-count').textContent = `${todayTrades.length} / ${state.limits.maxTrades}`;
+
+        const badge = document.getElementById('sidebar-risk-badge');
+        if (netToday <= -state.limits.stop) {
+          badge.textContent = 'Stop Atingido';
+          badge.className = 'px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--error)] text-[var(--primary-foreground)]';
+        } else if (netToday >= state.limits.goal) {
+          badge.textContent = 'Meta Batida';
+          badge.className = 'px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--success)] text-[var(--primary-foreground)]';
+        } else if (todayTrades.length >= state.limits.maxTrades) {
+          badge.textContent = 'Limite Trades';
+          badge.className = 'px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[var(--primary-foreground)]';
+        } else {
+          badge.textContent = 'Dentro do Plano';
+          badge.className = 'px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--content)] text-[var(--success)]';
+        }
+      }
+
+      // ==========================================================
+      // 5. RENDERER: OVERVIEW (COCKPIT)
+      // ==========================================================
+      let equityPointsCache = [];
+
+      function renderOverview() {
+        const list = getFilteredOverviewTrades();
+        let grossSum = 0, feeSum = 0, netSum = 0;
+        let wins = [], losses = [];
+        let peak = 0, cur = 0, maxDD = 0;
+        let disciplined = 0;
+
+        equityPointsCache = [{ label: 'Início', value: 0, trade: null }];
+
+        list.forEach((t, idx) => {
+          const m = computeTradeMetrics(t);
+          grossSum += m.gross;
+          feeSum += m.fees;
+          netSum += m.net;
+          if (m.net >= 0) wins.push(m.net); else losses.push(Math.abs(m.net));
+          if (t.discipline === 'Seguiu o plano') disciplined++;
+          cur += m.net;
+          if (cur > peak) peak = cur;
+          const dd = peak - cur;
+          if (dd > maxDD) maxDD = dd;
+          equityPointsCache.push({ label: `#${idx + 1} ${t.asset}`, value: cur, delta: m.net, trade: t });
+        });
+
+        const total = list.length;
+        const winRate = total ? (wins.length / total) * 100 : 0;
+        const avgWin = wins.length ? wins.reduce((a, b) => a + b, 0) / wins.length : 0;
+        const avgLoss = losses.length ? losses.reduce((a, b) => a + b, 0) / losses.length : 0;
+        const payoff = avgLoss > 0 ? avgWin / avgLoss : (avgWin > 0 ? 3.0 : 0);
+        const sumWins = wins.reduce((a, b) => a + b, 0);
+        const sumLosses = losses.reduce((a, b) => a + b, 0);
+        const pf = sumLosses > 0 ? sumWins / sumLosses : (sumWins > 0 ? 9.99 : 0);
+        const ev = total ? netSum / total : 0;
+        const discPct = total ? Math.round((disciplined / total) * 100) : 100;
+
+        const pnlEl = document.getElementById('kpi-pnl');
+        pnlEl.textContent = fmtBRL(netSum, true);
+        pnlEl.className = 'text-2xl font-bold tabular-nums tracking-tight ' + (netSum >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+        document.getElementById('kpi-pnl-badge').textContent = total + (total === 1 ? ' trade' : ' trades');
+        document.getElementById('kpi-pnl-sub').textContent = `Bruto: ${fmtBRL(grossSum, true)} • Taxas: ${fmtBRL(feeSum)}`;
+
+        document.getElementById('kpi-winrate').textContent = winRate.toFixed(1) + '%';
+        document.getElementById('kpi-win-count').textContent = `${wins.length}W / ${losses.length}L`;
+        document.getElementById('kpi-payoff').textContent = `Payoff ${payoff.toFixed(2).replace('.', ',')}x`;
+        document.getElementById('kpi-payoff-sub').textContent = `Média Gain: ${fmtBRL(avgWin)} • Loss: -${fmtBRL(avgLoss)}`;
+
+        document.getElementById('kpi-pf').textContent = pf.toFixed(2).replace('.', ',');
+        document.getElementById('kpi-ev').textContent = `Expectativa: ${fmtBRL(ev, true)} / trade`;
+
+        document.getElementById('kpi-dd').textContent = maxDD > 0 ? '-' + fmtBRL(maxDD) : 'R$ 0,00';
+        document.getElementById('kpi-discipline-badge').textContent = discPct >= 80 ? 'Alta' : (discPct >= 60 ? 'Moderada' : 'Atenção');
+        document.getElementById('kpi-discipline-sub').textContent = `Aderência ao plano: ${discPct}%`;
+
+        // Recent trades table
+        const tbody = document.getElementById('overview-recent-trades');
+        const recent = [...state.trades].slice(0, 6);
+        tbody.innerHTML = recent.map((t) => {
+          const m = computeTradeMetrics(t);
+          const color = m.net >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          const sideColor = t.side === 'Compra' ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          return `
+            <tr class="hover:bg-[var(--content)]">
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">${t.date} ${t.time}</td>
+              <td class="py-2 pr-3 font-semibold">${t.asset}</td>
+              <td class="py-2 pr-3 font-medium ${sideColor}">${t.side}</td>
+              <td class="py-2 pr-3">${t.setup}</td>
+              <td class="py-2 pr-3 text-right font-mono">${m.points >= 0 ? '+' : ''}${fmtPrice(m.points, m.decimals)}</td>
+              <td class="py-2 text-right font-mono font-semibold ${color}">${fmtBRL(m.net, true)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // Macro alerts preview
+        const macroBox = document.getElementById('overview-macro-list');
+        macroBox.innerHTML = MACRO_EVENTS.filter((e) => e.impact === 3).map((e) => `
+          <div class="p-2.5 rounded-lg bg-[var(--content)] flex items-start justify-between gap-2">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono font-semibold text-[var(--foreground)]">${e.time}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--card)] text-[var(--muted-foreground)]">${e.country}</span>
+              </div>
+              <div class="font-medium truncate">${e.title}</div>
+            </div>
+            <span class="shrink-0 text-[var(--error)] font-semibold">Alto</span>
+          </div>
+        `).join('');
+
+        renderChecklist();
+        renderMood();
+        drawEquityChart();
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById('checklist-items');
+        const doneCount = state.checklist.filter((c) => c.done).length;
+        document.getElementById('checklist-progress').textContent = `${doneCount}/${state.checklist.length}`;
+        container.innerHTML = state.checklist.map((item) => `
+          <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-[var(--content)] cursor-pointer select-none">
+            <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)]" />
+            <span class="${item.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${item.label}</span>
+          </label>
+        `).join('');
+        container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const it = state.checklist.find((x) => x.id === cb.dataset.checkId);
+            if (it) it.done = cb.checked;
+            saveState();
+            renderChecklist();
+          });
+        });
+      }
+
+      function renderMood() {
+        const adviceMap = {
+          Focado: 'Estado ideal para executar seu plano operacional com disciplina e tamanho de mão padrão.',
+          Confiante: 'Ótima energia — apenas evite aumentar contratos além do limite após uma sequência de ganhos.',
+          Ansioso: 'Atenção: reduza o tamanho da mão em 50% e aguarde apenas seu setup A+ bem confirmado.',
+          Cansado: 'Fadiga reduz o tempo de reação e aumenta o impulso. Considere encerrar o pregão mais cedo.'
+        };
+        document.getElementById('mood-feedback').textContent = state.mood;
+        document.getElementById('mood-advice').textContent = adviceMap[state.mood] || '';
+        document.querySelectorAll('.mood-btn').forEach((btn) => {
+          const active = btn.dataset.mood === state.mood;
+          btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+          btn.style.fontWeight = active ? '600' : '400';
+        });
+      }
+
+      function drawEquityChart(hoverIdx = -1) {
+        const canvas = document.getElementById('canvas-equity');
+        if (!canvas || canvas.offsetWidth === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.offsetWidth;
+        const h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        const pts = equityPointsCache;
+        if (pts.length < 2) {
+          ctx.fillStyle = c.muted;
+          ctx.font = '12px sans-serif';
+          ctx.fillText('Registre operações para visualizar a curva de capital.', 16, h / 2);
+          return;
+        }
+
+        const padL = 68, padR = 16, padT = 18, padB = 28;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+
+        const vals = pts.map((p) => p.value);
+        let minV = Math.min(0, ...vals);
+        let maxV = Math.max(0, ...vals);
+        const span = Math.max(100, maxV - minV);
+        minV -= span * 0.1;
+        maxV += span * 0.1;
+
+        const xAt = (i) => padL + (i / (pts.length - 1)) * cw;
+        const yAt = (v) => padT + ((maxV - v) / (maxV - minV)) * ch;
+
+        // Horizontal grid
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillStyle = c.muted;
+        ctx.font = '12px monospace';
+        for (let g = 0; g <= 4; g++) {
+          const v = minV + ((maxV - minV) * g) / 4;
+          const y = yAt(v);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtBRL(v).replace(',00', ''), padL - 8, y + 4);
+        }
+
+        // Zero baseline
+        const y0 = yAt(0);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = c.muted;
+        ctx.beginPath();
+        ctx.moveTo(padL, y0);
+        ctx.lineTo(w - padR, y0);
+        ctx.stroke();
+        ctx.restore();
+
+        // Area fill
+        const lastVal = pts[pts.length - 1].value;
+        const lineColor = lastVal >= 0 ? c.success : c.error;
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          const x = xAt(i), y = yAt(p.value);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(xAt(pts.length - 1), y0);
+        ctx.lineTo(xAt(0), y0);
+        ctx.closePath();
+        ctx.fillStyle = lastVal >= 0 ? 'rgba(34, 197, 94, 0.12)' : 'rgba(239, 68, 68, 0.12)';
+        ctx.fill();
+
+        // Main line
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          const x = xAt(i), y = yAt(p.value);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Points
+        pts.forEach((p, i) => {
+          const x = xAt(i), y = yAt(p.value);
+          ctx.beginPath();
+          ctx.arc(x, y, i === hoverIdx ? 5 : 3, 0, Math.PI * 2);
+          ctx.fillStyle = i === hoverIdx ? c.primary : lineColor;
+          ctx.fill();
+        });
+
+        // X labels
+        ctx.fillStyle = c.muted;
+        ctx.textAlign = 'center';
+        const step = Math.max(1, Math.ceil(pts.length / 6));
+        pts.forEach((p, i) => {
+          if (i === 0 || i === pts.length - 1 || i % step === 0) {
+            ctx.fillText(p.label.split(' ')[0], xAt(i), h - 8);
+          }
+        });
+
+        // Hover vertical line
+        if (hoverIdx >= 0 && hoverIdx < pts.length) {
+          const x = xAt(hoverIdx);
+          ctx.strokeStyle = c.primary;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, padT);
+          ctx.lineTo(x, h - padB);
+          ctx.stroke();
+        }
+      }
+
+      // ==========================================================
+      // 6. RENDERER: MARKET & CANDLESTICK CHART
+      // ==========================================================
+      let candleHoverIdx = -1;
+
+      function calcEMA(values, period) {
+        const k = 2 / (period + 1);
+        const out = [];
+        values.forEach((v, i) => {
+          out.push(i === 0 ? v : v * k + out[i - 1] * (1 - k));
+        });
+        return out;
+      }
+
+      function renderMarketPanel() {
+        // Asset selector buttons
+        const sel = document.getElementById('asset-selector');
+        sel.innerHTML = Object.keys(ASSET_SPECS).map((sym) => {
+          const active = sym === state.selectedAsset;
+          return `<button type="button" data-sel-asset="${sym}" class="pill-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] cursor-pointer" data-active="${active}">${sym}</button>`;
+        }).join('');
+        sel.querySelectorAll('[data-sel-asset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedAsset = btn.dataset.selAsset;
+            candleHoverIdx = -1;
+            renderMarketPanel();
+          });
+        });
+
+        const sym = state.selectedAsset;
+        const m = state.market[sym];
+        const spec = ASSET_SPECS[sym];
+        const candles = m.candles;
+        const last = candles[candles.length - 1];
+        const pct = ((last.close - m.openDay) / m.openDay) * 100;
+        const dayHigh = Math.max(...candles.map((c) => c.high));
+        const dayLow = Math.min(...candles.map((c) => c.low));
+        const totalVol = candles.reduce((a, b) => a + b.volume, 0);
+
+        document.getElementById('chart-asset-name').textContent = `${sym} — ${spec.name}`;
+        document.getElementById('chart-asset-price').textContent = fmtPrice(last.close, spec.decimals);
+        const chEl = document.getElementById('chart-asset-change');
+        chEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+        chEl.className = 'text-xs font-mono font-semibold tabular-nums px-2 py-0.5 rounded-md ' +
+          (pct >= 0 ? 'bg-[var(--content)] text-[var(--success)]' : 'bg-[var(--content)] text-[var(--error)]');
+
+        // Stats grid
+        document.getElementById('asset-stats-grid').innerHTML = `
+          <div class="p-2.5 rounded-lg bg-[var(--content)]"><div class="text-[var(--muted-foreground)]">Abertura</div><div class="font-mono font-semibold tabular-nums">${fmtPrice(m.openDay, spec.decimals)}</div></div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)]"><div class="text-[var(--muted-foreground)]">VWAP</div><div class="font-mono font-semibold tabular-nums">${fmtPrice(last.vwap, spec.decimals)}</div></div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)]"><div class="text-[var(--muted-foreground)]">Máxima</div><div class="font-mono font-semibold tabular-nums text-[var(--success)]">${fmtPrice(dayHigh, spec.decimals)}</div></div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)]"><div class="text-[var(--muted-foreground)]">Mínima</div><div class="font-mono font-semibold tabular-nums text-[var(--error)]">${fmtPrice(dayLow, spec.decimals)}</div></div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] col-span-2 flex justify-between items-center"><span class="text-[var(--muted-foreground)]">Amplitude / Vol.</span><span class="font-mono font-semibold tabular-nums">${fmtPrice(dayHigh - dayLow, spec.decimals)} pts • ${(totalVol / 1000).toFixed(1)}k</span></div>
+        `;
+
+        // Pressure bar
+        const bp = m.buyPressure;
+        document.getElementById('flow-ratio-label').textContent = bp >= 50 ? `${bp}% Compra` : `${100 - bp}% Venda`;
+        document.getElementById('flow-buy-bar').style.width = bp + '%';
+        document.getElementById('flow-sell-bar').style.width = (100 - bp) + '%';
+
+        // Key levels
+        const mid = (dayHigh + dayLow) / 2;
+        document.getElementById('key-levels-list').innerHTML = `
+          <div class="flex justify-between p-1.5 rounded bg-[var(--content)]"><span class="text-[var(--error)]">Resistência (Máx)</span><span>${fmtPrice(dayHigh, spec.decimals)}</span></div>
+          <div class="flex justify-between p-1.5 rounded bg-[var(--content)]"><span class="text-[var(--warning)]">VWAP Intraday</span><span>${fmtPrice(last.vwap, spec.decimals)}</span></div>
+          <div class="flex justify-between p-1.5 rounded bg-[var(--content)]"><span class="text-[var(--muted-foreground)]">Meio do Range</span><span>${fmtPrice(mid, spec.decimals)}</span></div>
+          <div class="flex justify-between p-1.5 rounded bg-[var(--content)]"><span class="text-[var(--success)]">Suporte (Mín)</span><span>${fmtPrice(dayLow, spec.decimals)}</span></div>
+        `;
+
+        // Dynamic didactic reading
+        const closes = candles.map((c) => c.close);
+        const ema9 = calcEMA(closes, 9);
+        const ema21 = calcEMA(closes, 21);
+        const lastE9 = ema9[ema9.length - 1];
+        const lastE21 = ema21[ema21.length - 1];
+        const aboveVwap = last.close >= last.vwap;
+        const bullCross = lastE9 >= lastE21;
+        let reading = '';
+        if (aboveVwap && bullCross) {
+          reading = `O ${sym} negocia acima da VWAP (${fmtPrice(last.vwap, spec.decimals)}) com EMA 9 acima da EMA 21 — estrutura compradora ativa. Em dias assim, pullbacks até a VWAP ou EMA 9 costumam oferecer melhor relação risco/retorno do que comprar rompimentos esticados.`;
+        } else if (!aboveVwap && !bullCross) {
+          reading = `O ${sym} negocia abaixo da VWAP (${fmtPrice(last.vwap, spec.decimals)}) com EMA 9 abaixo da EMA 21 — estrutura vendedora predominante. Evite tentar "adivinhar fundo" sem confirmação de absorção de fluxo.`;
+        } else {
+          reading = `Sinal misto no ${sym}: preço e médias estão em região de equilíbrio próxima à VWAP (${fmtPrice(last.vwap, spec.decimals)}). Em mercados laterais, reduza a frequência de trades e priorize extremos (máxima/mínima do dia).`;
+        }
+        document.getElementById('chart-didactic-reading').textContent = reading;
+
+        // Watchlist table
+        const wt = document.getElementById('watchlist-table');
+        wt.innerHTML = Object.keys(ASSET_SPECS).map((s) => {
+          const item = state.market[s];
+          const sp = ASSET_SPECS[s];
+          const l = item.candles[item.candles.length - 1];
+          const p = ((l.close - item.openDay) / item.openDay) * 100;
+          const hi = Math.max(...item.candles.map((c) => c.high));
+          const lo = Math.min(...item.candles.map((c) => c.low));
+          const bias = l.close >= l.vwap ? 'Comprador' : 'Vendedor';
+          const biasCol = l.close >= l.vwap ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          return `
+            <tr class="hover:bg-[var(--content)]">
+              <td class="py-2 pr-3"><div class="font-semibold">${s}</div><div class="text-[var(--muted-foreground)]">${sp.name}</div></td>
+              <td class="py-2 pr-3 text-right font-mono font-semibold">${fmtPrice(l.close, sp.decimals)}</td>
+              <td class="py-2 pr-3 text-right font-mono ${p >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</td>
+              <td class="py-2 pr-3 text-right font-mono">${fmtPrice(hi, sp.decimals)}</td>
+              <td class="py-2 pr-3 text-right font-mono">${fmtPrice(lo, sp.decimals)}</td>
+              <td class="py-2 pr-3 font-medium ${biasCol}">${bias}</td>
+              <td class="py-2 text-right"><button type="button" data-open-sym="${s}" class="text-[var(--link)] hover:underline cursor-pointer">Gráfico</button></td>
+            </tr>
+          `;
+        }).join('');
+        wt.querySelectorAll('[data-open-sym]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.selectedAsset = b.dataset.openSym;
+            candleHoverIdx = -1;
+            renderMarketPanel();
+          });
+        });
+
+        drawCandlesChart();
+      }
+
+      function drawCandlesChart() {
+        const canvas = document.getElementById('canvas-candles');
+        if (!canvas || canvas.offsetWidth === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.offsetWidth;
+        const h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const c = getThemeColors();
+        const sym = state.selectedAsset;
+        const m = state.market[sym];
+        const spec = ASSET_SPECS[sym];
+        const candles = m.candles;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 10, padR = 72, padT = 14, padB = 26;
+        const volH = 54;
+        const chartH = h - padT - padB - volH - 8;
+        const cw = w - padL - padR;
+
+        const minP = Math.min(...candles.map((d) => d.low));
+        const maxP = Math.max(...candles.map((d) => d.high));
+        const range = Math.max(0.01, maxP - minP);
+        const pMin = minP - range * 0.08;
+        const pMax = maxP + range * 0.08;
+        const maxVol = Math.max(...candles.map((d) => d.volume));
+
+        const stepX = cw / candles.length;
+        const barW = Math.max(3, Math.floor(stepX * 0.62));
+        const xAt = (i) => padL + i * stepX + stepX / 2;
+        const yAt = (p) => padT + ((pMax - p) / (pMax - pMin)) * chartH;
+
+        // Price grid
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.fillStyle = c.muted;
+        ctx.font = '12px monospace';
+        for (let g = 0; g <= 4; g++) {
+          const p = pMin + ((pMax - pMin) * g) / 4;
+          const y = yAt(p);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.textAlign = 'left';
+          ctx.fillText(fmtPrice(p, spec.decimals), w - padR + 6, y + 4);
+        }
+
+        // High/Low dashed lines
+        if (document.getElementById('ind-hl').checked) {
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = c.success;
+          ctx.beginPath();
+          ctx.moveTo(padL, yAt(maxP));
+          ctx.lineTo(w - padR, yAt(maxP));
+          ctx.stroke();
+          ctx.strokeStyle = c.error;
+          ctx.beginPath();
+          ctx.moveTo(padL, yAt(minP));
+          ctx.lineTo(w - padR, yAt(minP));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Volume bars
+        const volBase = h - padB;
+        candles.forEach((d, i) => {
+          const vh = (d.volume / maxVol) * volH;
+          const x = xAt(i) - barW / 2;
+          ctx.fillStyle = d.close >= d.open ? 'rgba(34, 197, 94, 0.28)' : 'rgba(239, 68, 68, 0.28)';
+          ctx.fillRect(x, volBase - vh, barW, vh);
+        });
+
+        // Candles
+        candles.forEach((d, i) => {
+          const x = xAt(i);
+          const up = d.close >= d.open;
+          const col = up ? c.success : c.error;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x, yAt(d.high));
+          ctx.lineTo(x, yAt(d.low));
+          ctx.stroke();
+
+          const yOpen = yAt(d.open);
+          const yClose = yAt(d.close);
+          const top = Math.min(yOpen, yClose);
+          const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
+          ctx.fillStyle = col;
+          ctx.fillRect(x - barW / 2, top, barW, bodyH);
+        });
+
+        // Indicators: VWAP, EMA9, EMA21
+        const closes = candles.map((d) => d.close);
+        const drawLine = (arr, color, width = 1.6) => {
+          ctx.beginPath();
+          arr.forEach((val, i) => {
+            const x = xAt(i), y = yAt(val);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        };
+
+        if (document.getElementById('ind-vwap').checked) {
+          drawLine(candles.map((d) => d.vwap), c.warning, 2);
+        }
+        if (document.getElementById('ind-ema9').checked) {
+          drawLine(calcEMA(closes, 9), c.chart1, 1.5);
+        }
+        if (document.getElementById('ind-ema21').checked) {
+          drawLine(calcEMA(closes, 21), c.chart4, 1.5);
+        }
+
+        // X-axis times
+        ctx.fillStyle = c.muted;
+        ctx.textAlign = 'center';
+        const stepLbl = Math.max(1, Math.floor(candles.length / 7));
+        candles.forEach((d, i) => {
+          if (i % stepLbl === 0) ctx.fillText(d.time, xAt(i), h - 7);
+        });
+
+        // Crosshair hover
+        if (candleHoverIdx >= 0 && candleHoverIdx < candles.length) {
+          const d = candles[candleHoverIdx];
+          const x = xAt(candleHoverIdx);
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = c.muted;
+          ctx.beginPath();
+          ctx.moveTo(x, padT);
+          ctx.lineTo(x, h - padB);
+          ctx.stroke();
+          ctx.restore();
+
+          document.getElementById('chart-ohlc-bar').innerHTML = `
+            <span class="text-[var(--foreground)] font-semibold">${d.time}</span>
+            <span>A: ${fmtPrice(d.open, spec.decimals)}</span>
+            <span class="text-[var(--success)]">Máx: ${fmtPrice(d.high, spec.decimals)}</span>
+            <span class="text-[var(--error)]">Mín: ${fmtPrice(d.low, spec.decimals)}</span>
+            <span class="text-[var(--foreground)]">F: ${fmtPrice(d.close, spec.decimals)}</span>
+            <span class="text-[var(--warning)]">VWAP: ${fmtPrice(d.vwap, spec.decimals)}</span>
+            <span>Vol: ${d.volume.toLocaleString('pt-BR')}</span>
+          `;
+        }
+      }
+
+      // ==========================================================
+      // 7. RENDERER: TRADE JOURNAL
+      // ==========================================================
+      function renderJournal() {
+        const q = (document.getElementById('filter-search').value || '').toLowerCase();
+        const fAsset = document.getElementById('filter-asset').value;
+        const fSide = document.getElementById('filter-side').value;
+        const fRes = document.getElementById('filter-result').value;
+        const fSetup = document.getElementById('filter-setup').value;
+
+        const filtered = state.trades.filter((t) => {
+          const m = computeTradeMetrics(t);
+          if (fAsset !== 'ALL' && t.asset !== fAsset) return false;
+          if (fSide !== 'ALL' && t.side !== fSide) return false;
+          if (fRes === 'GAIN' && m.net < 0) return false;
+          if (fRes === 'LOSS' && m.net >= 0) return false;
+          if (fSetup !== 'ALL' && t.setup !== fSetup) return false;
+          if (q && !(t.asset + ' ' + t.setup + ' ' + t.discipline + ' ' + t.notes).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const sumNet = filtered.reduce((acc, t) => acc + computeTradeMetrics(t).net, 0);
+        const wins = filtered.filter((t) => computeTradeMetrics(t).net >= 0).length;
+        const wr = filtered.length ? ((wins / filtered.length) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('journal-summary-bar').innerHTML = `
+          <span>Operações filtradas: <strong>${filtered.length}</strong></span>
+          <span>Win Rate: <strong>${wr}%</strong></span>
+          <span>Resultado Líquido: <strong class="${sumNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fmtBRL(sumNet, true)}</strong></span>
+        `;
+
+        const tbody = document.getElementById('journal-table-body');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-[var(--muted-foreground)]">Nenhuma operação encontrada com os filtros atuais.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((t) => {
+          const m = computeTradeMetrics(t);
+          const resCol = m.net >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          const sideCol = t.side === 'Compra' ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          const discCol = t.discipline === 'Seguiu o plano' ? 'text-[var(--success)]' : 'text-[var(--warning)]';
+          return `
+            <tr class="hover:bg-[var(--content)]">
+              <td class="py-2.5 px-3 text-[var(--muted-foreground)] whitespace-nowrap">${t.date} ${t.time}</td>
+              <td class="py-2.5 px-3 font-semibold">${t.asset}</td>
+              <td class="py-2.5 px-3 font-medium ${sideCol}">${t.side}</td>
+              <td class="py-2.5 px-3 text-right">${t.qty}</td>
+              <td class="py-2.5 px-3 text-right font-mono whitespace-nowrap">${fmtPrice(t.entry, m.decimals)} → ${fmtPrice(t.exit, m.decimals)}</td>
+              <td class="py-2.5 px-3 text-right font-mono">${m.points >= 0 ? '+' : ''}${fmtPrice(m.points, m.decimals)}</td>
+              <td class="py-2.5 px-3">${t.setup}</td>
+              <td class="py-2.5 px-3">
+                <div class="font-medium ${discCol}">${t.discipline}</div>
+                <div class="text-[var(--muted-foreground)] truncate max-w-[200px]" title="${t.notes}">${t.emotion}${t.notes ? ' • ' + t.notes : ''}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono font-semibold ${resCol} whitespace-nowrap">${fmtBRL(m.net, true)}</td>
+              <td class="py-2.5 px-3 text-right">
+                <button type="button" data-del-trade="${t.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" title="Excluir operação">Excluir</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-del-trade]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.trades = state.trades.filter((x) => x.id !== btn.dataset.delTrade);
+            saveState();
+            refreshAll();
+          });
+        });
+      }
+
+      // ==========================================================
+      // 8. RENDERER: MACROECONOMIA & DI CURVE
+      // ==========================================================
+      function renderMacro() {
+        document.getElementById('macro-cards-grid').innerHTML = MACRO_INDICATORS.map((ind) => {
+          const col = ind.trend === 'up' ? 'text-[var(--success)]' : (ind.trend === 'down' ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]');
+          return `
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">${ind.name}</div>
+              <div class="text-base font-bold font-mono tabular-nums">${ind.value}</div>
+              <div class="text-xs font-medium ${col}">${ind.delta}</div>
+              <div class="didactic-box text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">${ind.note}</div>
+            </div>
+          `;
+        }).join('');
+
+        const fCountry = document.getElementById('macro-filter-country').value;
+        const fImpact = document.getElementById('macro-filter-impact').value;
+        const rows = MACRO_EVENTS.filter((e) => {
+          if (fCountry !== 'ALL' && e.country !== fCountry) return false;
+          if (fImpact !== 'ALL' && String(e.impact) !== fImpact) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('macro-calendar-body');
+        tbody.innerHTML = rows.map((e) => {
+          const active = e.id === state.selectedMacroId;
+          const impLabel = e.impact === 3 ? 'Alto' : 'Médio';
+          const impCol = e.impact === 3 ? 'text-[var(--error)]' : 'text-[var(--warning)]';
+          return `
+            <tr data-macro-id="${e.id}" class="cursor-pointer ${active ? 'bg-[var(--content)]' : 'hover:bg-[var(--content)]'}">
+              <td class="py-2.5 pr-2 font-mono">${e.time}</td>
+              <td class="py-2.5 pr-2 font-semibold">${e.country}</td>
+              <td class="py-2.5 pr-2 font-medium">${e.title}</td>
+              <td class="py-2.5 pr-2 font-semibold ${impCol}">${impLabel}</td>
+              <td class="py-2.5 pr-2 text-right font-mono text-[var(--muted-foreground)]">${e.forecast}</td>
+              <td class="py-2.5 pr-2 text-right font-mono text-[var(--muted-foreground)]">${e.previous}</td>
+              <td class="py-2.5 text-right font-mono font-semibold">${e.actual}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-macro-id]').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            state.selectedMacroId = tr.dataset.macroId;
+            renderMacro();
+          });
+        });
+
+        const sel = MACRO_EVENTS.find((e) => e.id === state.selectedMacroId) || MACRO_EVENTS[0];
+        document.getElementById('macro-detail-tag').textContent = `${sel.country} • ${sel.time}`;
+        document.getElementById('macro-detail-title').textContent = sel.title;
+        document.getElementById('macro-detail-what').textContent = sel.what;
+        document.getElementById('macro-detail-above').textContent = sel.above;
+        document.getElementById('macro-detail-below').textContent = sel.below;
+
+        drawDICurve();
+      }
+
+      function drawDICurve() {
+        const canvas = document.getElementById('canvas-di');
+        if (!canvas || canvas.offsetWidth === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.offsetWidth;
+        const h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 46, padR = 16, padT = 16, padB = 26;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+        const minR = 12.8, maxR = 13.7;
+        const xAt = (i) => padL + (i / (DI_CURVE.length - 1)) * cw;
+        const yAt = (r) => padT + ((maxR - r) / (maxR - minR)) * ch;
+
+        ctx.strokeStyle = c.border;
+        ctx.fillStyle = c.muted;
+        ctx.font = '12px monospace';
+        [12.9, 13.2, 13.5].forEach((r) => {
+          const y = yAt(r);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.fillText(r.toFixed(1) + '%', padL - 6, y + 4);
+        });
+
+        ctx.beginPath();
+        DI_CURVE.forEach((d, i) => {
+          const x = xAt(i), y = yAt(d.rate);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        DI_CURVE.forEach((d, i) => {
+          const x = xAt(i), y = yAt(d.rate);
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = c.primary;
+          ctx.fill();
+          ctx.fillStyle = c.muted;
+          ctx.textAlign = 'center';
+          ctx.fillText(d.label.replace('DI1', ''), x, h - 6);
+        });
+      }
+
+      // ==========================================================
+      // 9. RENDERER: RISK CALCULATOR
+      // ==========================================================
+      function updateRiskCalc() {
+        const cap = Math.max(0, Number(document.getElementById('calc-capital').value) || 0);
+        const rPct = Math.max(0.05, Number(document.getElementById('calc-risk-pct').value) || 1);
+        const asset = document.getElementById('calc-asset').value;
+        const stop = Math.max(0.01, Number(document.getElementById('calc-stop').value) || 1);
+        const target = Math.max(0.01, Number(document.getElementById('calc-target').value) || 1);
+
+        const maxRiskBRL = cap * (rPct / 100);
+        const unitRisk = asset === 'WIN' ? stop * 0.20 : (asset === 'WDO' ? stop * 10.0 : stop);
+        const unitGain = asset === 'WIN' ? target * 0.20 : (asset === 'WDO' ? target * 10.0 : target);
+        const unitLabel = asset === 'STOCK' ? 'ações' : 'cts';
+
+        document.getElementById('calc-stop-label').textContent = asset === 'STOCK' ? 'Stop Loss (R$ por ação)' : 'Stop Loss (pontos)';
+        document.getElementById('calc-target-label').textContent = asset === 'STOCK' ? 'Alvo (R$ por ação)' : 'Alvo / Take Profit (pontos)';
+
+        const qty = Math.max(1, Math.floor(maxRiskBRL / unitRisk));
+        const realLoss = qty * unitRisk;
+        const realGain = qty * unitGain;
+        const rr = target / stop;
+        const breakEvenWR = (1 / (1 + rr)) * 100;
+
+        document.getElementById('res-qty').textContent = `${qty} ${unitLabel}`;
+        document.getElementById('res-loss').textContent = '-' + fmtBRL(realLoss);
+        document.getElementById('res-gain').textContent = '+' + fmtBRL(realGain);
+        document.getElementById('res-rr').textContent = `1 : ${rr.toFixed(1).replace('.', ',')}`;
+        document.getElementById('res-breakeven').innerHTML =
+          `Com relação Risco/Retorno de <strong>1 : ${rr.toFixed(1).replace('.', ',')}</strong>, você precisa acertar apenas <strong>${breakEvenWR.toFixed(1)}%</strong> das operações para empatar (break-even). Acima disso, sua estratégia tem expectativa matemática positiva.`;
+      }
+
+      // ==========================================================
+      // 10. RENDERER: ANALYTICS & PLAYBOOK
+      // ==========================================================
+      function renderAnalytics() {
+        // Group by Setup
+        const bySetup = {};
+        const byHour = { '09h–10h': 0, '10h–11h': 0, '11h–12h': 0, '12h–14h': 0, '14h–17h': 0 };
+        let planNet = 0, planCount = 0, errNet = 0, errCount = 0;
+
+        state.trades.forEach((t) => {
+          const net = computeTradeMetrics(t).net;
+          bySetup[t.setup] = (bySetup[t.setup] || 0) + net;
+
+          const hr = parseInt((t.time || '10:00').split(':')[0], 10);
+          if (hr < 10) byHour['09h–10h'] += net;
+          else if (hr < 11) byHour['10h–11h'] += net;
+          else if (hr < 12) byHour['11h–12h'] += net;
+          else if (hr < 14) byHour['12h–14h'] += net;
+          else byHour['14h–17h'] += net;
+
+          if (t.discipline === 'Seguiu o plano') { planNet += net; planCount++; }
+          else { errNet += net; errCount++; }
+        });
+
+        drawBarChart('canvas-setup-pnl', Object.keys(bySetup), Object.values(bySetup));
+        drawBarChart('canvas-hour-pnl', Object.keys(byHour), Object.values(byHour));
+
+        document.getElementById('behavior-cards').innerHTML = `
+          <div class="p-3.5 rounded-xl bg-[var(--content)] space-y-1">
+            <div class="text-[var(--muted-foreground)]">Operações Dentro do Plano (${planCount})</div>
+            <div class="text-lg font-bold font-mono tabular-nums ${planNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fmtBRL(planNet, true)}</div>
+            <div class="text-[var(--muted-foreground)]">Resultado gerado quando você seguiu as regras.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--content)] space-y-1">
+            <div class="text-[var(--muted-foreground)]">Erros Comportamentais (${errCount})</div>
+            <div class="text-lg font-bold font-mono tabular-nums ${errNet >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fmtBRL(errNet, true)}</div>
+            <div class="text-[var(--muted-foreground)]">Custo de FOMO, mover stop ou operar fora de hora.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--content)] space-y-1">
+            <div class="text-[var(--muted-foreground)]">Potencial sem Erros</div>
+            <div class="text-lg font-bold font-mono tabular-nums text-[var(--primary)]">${fmtBRL(planNet, true)}</div>
+            <div class="text-[var(--muted-foreground)]">Eliminar erros emocionais costuma dobrar a consistência.</div>
+          </div>
+        `;
+
+        renderGlossary();
+      }
+
+      function drawBarChart(canvasId, labels, values) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || canvas.offsetWidth === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.offsetWidth;
+        const h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        if (!labels.length) return;
+        const padL = 62, padR = 14, padT = 18, padB = 34;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+        const maxAbs = Math.max(100, ...values.map((v) => Math.abs(v)));
+        const minV = -maxAbs * 1.15;
+        const maxV = maxAbs * 1.15;
+        const yAt = (v) => padT + ((maxV - v) / (maxV - minV)) * ch;
+        const y0 = yAt(0);
+
+        // Zero line
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y0);
+        ctx.lineTo(w - padR, y0);
+        ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = '12px monospace';
+        ctx.textAlign = 'right';
+        [maxAbs, 0, -maxAbs].forEach((v) => {
+          ctx.fillText(fmtBRL(v).replace(',00', ''), padL - 6, yAt(v) + 4);
+        });
+
+        const step = cw / labels.length;
+        const bw = Math.min(44, step * 0.58);
+        labels.forEach((lbl, i) => {
+          const val = values[i];
+          const x = padL + i * step + (step - bw) / 2;
+          const y = yAt(val);
+          ctx.fillStyle = val >= 0 ? c.success : c.error;
+          ctx.fillRect(x, Math.min(y, y0), bw, Math.max(2, Math.abs(y - y0)));
+
+          ctx.fillStyle = c.muted;
+          ctx.textAlign = 'center';
+          const shortLbl = lbl.length > 11 ? lbl.slice(0, 10) + '…' : lbl;
+          ctx.fillText(shortLbl, x + bw / 2, h - 10);
+        });
+      }
+
+      function renderGlossary() {
+        const q = (document.getElementById('glossary-search').value || '').toLowerCase();
+        const items = GLOSSARY.filter((g) => (g.term + ' ' + g.tag + ' ' + g.desc).toLowerCase().includes(q));
+        document.getElementById('glossary-grid').innerHTML = items.map((g) => `
+          <div class="p-3.5 rounded-xl bg-[var(--content)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">${g.term}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] text-[var(--muted-foreground)]">${g.tag}</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${g.desc}</p>
+          </div>
+        `).join('');
+      }
+
+      // ==========================================================
+      // 11. NAVIGATION, MODAL & EVENTS
+      // ==========================================================
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== 'tab-' + tabId);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.dataset.active = String(btn.dataset.tab === tabId);
+        });
+        requestAnimationFrame(() => {
+          if (tabId === 'overview') renderOverview();
+          if (tabId === 'market') renderMarketPanel();
+          if (tabId === 'journal') renderJournal();
+          if (tabId === 'macro') renderMacro();
+          if (tabId === 'risk') updateRiskCalc();
+          if (tabId === 'analytics') renderAnalytics();
+        });
+      }
+
+      function openTradeModal() {
+        const modal = document.getElementById('trade-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const asset = state.selectedAsset;
+        if (ASSET_SPECS[asset] && document.querySelector(`#f-asset option[value="${asset}"]`)) {
+          document.getElementById('f-asset').value = asset;
+          const last = state.market[asset].candles[state.market[asset].candles.length - 1].close;
+          const dec = ASSET_SPECS[asset].decimals;
+          document.getElementById('f-entry').value = last.toFixed(dec);
+          document.getElementById('f-exit').value = (last + ASSET_SPECS[asset].vol * 1.5).toFixed(dec);
+        }
+        updateModalPreview();
+      }
+
+      function closeTradeModal() {
+        const modal = document.getElementById('trade-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function updateModalPreview() {
+        const t = {
+          asset: document.getElementById('f-asset').value,
+          side: document.getElementById('f-side').value,
+          qty: Number(document.getElementById('f-qty').value) || 0,
+          entry: Number(document.getElementById('f-entry').value) || 0,
+          exit: Number(document.getElementById('f-exit').value) || 0
+        };
+        const m = computeTradeMetrics(t);
+        const col = m.net >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]';
+        document.getElementById('f-preview').innerHTML = `
+          <span>Pontos: ${m.points >= 0 ? '+' : ''}${fmtPrice(m.points, m.decimals)} • Taxas est.: ${fmtBRL(m.fees)}</span>
+          <span class="font-bold ${col}">Líquido: ${fmtBRL(m.net, true)}</span>
+        `;
+      }
+
+      function exportCSV() {
+        const headers = ['Data', 'Hora', 'Ativo', 'Lado', 'Qtd', 'Entrada', 'Saida', 'Pontos', 'Setup', 'Disciplina', 'Emocao', 'Liquido_BRL', 'Notas'];
+        const rows = state.trades.map((t) => {
+          const m = computeTradeMetrics(t);
+          return [t.date, t.time, t.asset, t.side, t.qty, t.entry, t.exit, m.points.toFixed(m.decimals), t.setup, t.discipline, t.emotion, m.net.toFixed(2), `"${(t.notes || '').replace(/"/g, '""')}"`].join(',');
+        });
+        const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'vertice_desk_operacoes.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function refreshAll() {
+        renderSidebarRisk();
+        renderOverview();
+        if (state.activeTab === 'journal') renderJournal();
+        if (state.activeTab === 'analytics') renderAnalytics();
+      }
+
+      function bindEvents() {
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+        });
+
+        // Period switcher
+        document.querySelectorAll('[data-period]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.period = btn.dataset.period;
+            document.querySelectorAll('[data-period]').forEach((b) => {
+              b.dataset.active = String(b.dataset.period === state.period);
+            });
+            renderOverview();
+          });
+        });
+
+        
+        // Standalone Theme Toggle
+        const savedTheme = localStorage.getItem("vertice_desk_theme") || "dark";
+        const applyTheme = (mode) => {
+          const isLight = mode === "light";
+          document.documentElement.classList.toggle("light", isLight);
+          const icon = document.getElementById("theme-icon");
+          const lbl = document.getElementById("theme-label");
+          if (icon) icon.textContent = isLight ? "🌙" : "☀️";
+          if (lbl) lbl.textContent = isLight ? "Escuro" : "Claro";
+          window.dispatchEvent(new Event("themechange"));
+        };
+        applyTheme(savedTheme);
+        document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+          const next = document.documentElement.classList.contains("light") ? "dark" : "light";
+          localStorage.setItem("vertice_desk_theme", next);
+          applyTheme(next);
+        });
+
+        // Didactic mode toggle
+        const applyDidactic = () => {
+          document.body.classList.toggle('didactic-on', state.didactic);
+          document.getElementById('didactic-state').textContent = state.didactic ? 'ON' : 'OFF';
+        };
+        applyDidactic();
+        document.getElementById('btn-didactic-toggle').addEventListener('click', () => {
+          state.didactic = !state.didactic;
+          applyDidactic();
+        });
+
+        // Live simulation toggle
+        document.getElementById('btn-sim-toggle').addEventListener('click', () => {
+          state.simRunning = !state.simRunning;
+          document.getElementById('sim-dot').className = 'w-2 h-2 rounded-full ' + (state.simRunning ? 'bg-[var(--success)]' : 'bg-[var(--muted-foreground)]');
+          document.getElementById('sim-label').textContent = state.simRunning ? 'Mercado Ao Vivo' : 'Simulação Pausada';
+        });
+
+        // Mood selector
+        document.querySelectorAll('.mood-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mood = btn.dataset.mood;
+            saveState();
+            renderMood();
+          });
+        });
+
+        // Modal controls
+        document.getElementById('btn-new-trade').addEventListener('click', openTradeModal);
+        document.getElementById('btn-journal-new').addEventListener('click', openTradeModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeTradeModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', closeTradeModal);
+        ['f-asset', 'f-side', 'f-qty', 'f-entry', 'f-exit'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateModalPreview);
+        });
+        document.getElementById('trade-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newTrade = {
+            id: 't_' + Date.now(),
+            date: 'Hoje',
+            time: document.getElementById('f-time').value || '10:00',
+            asset: document.getElementById('f-asset').value,
+            side: document.getElementById('f-side').value,
+            qty: Number(document.getElementById('f-qty').value) || 1,
+            entry: Number(document.getElementById('f-entry').value) || 0,
+            exit: Number(document.getElementById('f-exit').value) || 0,
+            setup: document.getElementById('f-setup').value,
+            discipline: document.getElementById('f-discipline').value,
+            emotion: document.getElementById('f-emotion').value,
+            notes: document.getElementById('f-notes').value.trim()
+          };
+          state.trades.unshift(newTrade);
+          saveState();
+          closeTradeModal();
+          document.getElementById('f-notes').value = '';
+          refreshAll();
+        });
+
+        // Journal filters & export
+        ['filter-search', 'filter-asset', 'filter-side', 'filter-result', 'filter-setup'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', renderJournal);
+        });
+        document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+
+        // Chart indicator checkboxes
+        ['ind-vwap', 'ind-ema9', 'ind-ema21', 'ind-hl'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', drawCandlesChart);
+        });
+
+        // Macro filters
+        document.getElementById('macro-filter-country').addEventListener('change', renderMacro);
+        document.getElementById('macro-filter-impact').addEventListener('change', renderMacro);
+
+        // Risk calculator & limits
+        ['calc-capital', 'calc-risk-pct', 'calc-asset', 'calc-stop', 'calc-target'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateRiskCalc);
+        });
+        document.getElementById('cfg-daily-goal').value = state.limits.goal;
+        document.getElementById('cfg-daily-stop').value = state.limits.stop;
+        document.getElementById('cfg-max-trades').value = state.limits.maxTrades;
+        document.getElementById('btn-save-limits').addEventListener('click', () => {
+          state.limits.goal = Math.max(50, Number(document.getElementById('cfg-daily-goal').value) || 1500);
+          state.limits.stop = Math.max(50, Number(document.getElementById('cfg-daily-stop').value) || 600);
+          state.limits.maxTrades = Math.max(1, Number(document.getElementById('cfg-max-trades').value) || 8);
+          saveState();
+          renderSidebarRisk();
+          const msg = document.getElementById('cfg-saved-msg');
+          msg.textContent = 'Limites salvos e aplicados ao Cockpit.';
+          setTimeout(() => { msg.textContent = ''; }, 3000);
+        });
+
+        // Glossary search
+        document.getElementById('glossary-search').addEventListener('input', renderGlossary);
+
+        // Canvas hover: Equity Curve
+        const eqCanvas = document.getElementById('canvas-equity');
+        eqCanvas.addEventListener('mousemove', (e) => {
+          if (equityPointsCache.length < 2) return;
+          const rect = eqCanvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const padL = 68, padR = 16;
+          const ratio = Math.max(0, Math.min(1, (x - padL) / (rect.width - padL - padR)));
+          const idx = Math.round(ratio * (equityPointsCache.length - 1));
+          const p = equityPointsCache[idx];
+          document.getElementById('equity-hover-readout').textContent =
+            p.trade ? `${p.label} (${p.trade.side}) • Acum: ${fmtBRL(p.value, true)} (${fmtBRL(p.delta, true)})` : `Início • R$ 0,00`;
+          drawEquityChart(idx);
+        });
+        eqCanvas.addEventListener('mouseleave', () => {
+          document.getElementById('equity-hover-readout').textContent = 'Passe o cursor no gráfico';
+          drawEquityChart(-1);
+        });
+
+        // Canvas hover: Candles
+        const cCanvas = document.getElementById('canvas-candles');
+        cCanvas.addEventListener('mousemove', (e) => {
+          const rect = cCanvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const padL = 10, padR = 72;
+          const candles = state.market[state.selectedAsset].candles;
+          const ratio = Math.max(0, Math.min(0.999, (x - padL) / (rect.width - padL - padR)));
+          candleHoverIdx = Math.floor(ratio * candles.length);
+          drawCandlesChart();
+        });
+        cCanvas.addEventListener('mouseleave', () => {
+          candleHoverIdx = -1;
+          drawCandlesChart();
+        });
+
+        // Redraw on resize & theme change
+        const redrawActive = () => {
+          if (state.activeTab === 'overview') drawEquityChart();
+          if (state.activeTab === 'market') drawCandlesChart();
+          if (state.activeTab === 'macro') drawDICurve();
+          if (state.activeTab === 'analytics') renderAnalytics();
+        };
+        window.addEventListener('resize', redrawActive);
+        window.addEventListener('themechange', redrawActive);
+      }
+
+      // Clock
+      function updateClock() {
+        const now = new Date();
+        const el = document.getElementById('clock-brt');
+        if (el) el.textContent = now.toLocaleTimeString('pt-BR', { hour12: false });
+      }
+
+      // Boot
+      initMarketData();
+      bindEvents();
+      renderTicker();
+      renderSidebarRisk();
+      renderOverview();
+      updateRiskCalc();
+      updateClock();
+      setInterval(updateClock, 1000);
+      setInterval(tickMarket, 2200);
+    })();
+  </script>
+</body>
+</html>
