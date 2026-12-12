@@ -1023,6 +1023,14 @@
           </div>
         </div>
 
+        
+        <!-- SUB-ABAS DA IA: COPILOTO vs SIMULADOR HÍBRIDO -->
+        <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] p-1 rounded-lg w-fit text-xs">
+          <button type="button" data-ai-sub="chat" data-active="true" class="ai-sub-btn pill-btn px-3 py-1.5 rounded-md border border-transparent cursor-pointer">Chat Copiloto</button>
+          <button type="button" data-ai-sub="sim" data-active="false" class="ai-sub-btn pill-btn px-3 py-1.5 rounded-md border border-transparent cursor-pointer">Simulador Híbrido (Paper Trading)</button>
+        </div>
+
+        <div id="ai-sub-chat" class="space-y-4">
         <!-- OPTIONAL API KEY PANEL -->
         <div id="ai-config-panel" class="hidden p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
           <div class="flex items-center justify-between">
@@ -1093,6 +1101,141 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <!-- SUB-VIEW 2: SIMULADOR DE ESTRATÉGIA HÍBRIDA (MOTOR QUANT + FILTRO IA) -->
+        <div id="ai-sub-sim" class="hidden space-y-4 fade-in">
+          <!-- 3-LAYER ARCHITECTURE EXPLAINER -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--primary)]">Camada 1 • Motor Quantitativo (&lt;10ms)</div>
+              <p class="text-[var(--muted-foreground)]">Regras matemáticas determinísticas: VWAP + cruzamento EMA 9/21 + stop técnico e alvo fixos.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--success)]">Camada 2 • Filtro IA &amp; Macro</div>
+              <p class="text-[var(--muted-foreground)]">Bloqueia entradas em horários de notícias 3/3 (Payroll/FOMC), lateralidade extrema e após 2 stops seguidos (Kill Switch).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--warning)]">Camada 3 • Auditoria Realista</div>
+              <p class="text-[var(--muted-foreground)]">Desconta taxas B3/slippage e estima IR de 20% (day trade), comparando resultado com e sem o Filtro IA.</p>
+            </div>
+          </div>
+
+          <!-- PARAMETERS + ACTIONS -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">Parâmetros do Simulador (Paper Trading)</h3>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none font-medium">
+                <input id="sim-use-ai-filter" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Ativar Filtro IA (Macro + Anti-Lateralidade + Kill Switch)</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Ativo</span>
+                <select id="sim-asset" class="w-full px-2.5 py-2 rounded-lg">
+                  <option value="WINJ26">WINJ26 (Mini-Índice)</option>
+                  <option value="WDOJ26">WDOJ26 (Mini-Dólar)</option>
+                  <option value="PETR4">PETR4 (Ação B3)</option>
+                  <option value="BTCUSD">BTC/USD (Cripto)</option>
+                </select>
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Capital Simulado (R$)</span>
+                <input id="sim-capital" type="number" value="25000" min="1000" step="1000" class="w-full px-2.5 py-2 rounded-lg tabular-nums" />
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Risco / Trade (%)</span>
+                <input id="sim-risk-pct" type="number" value="1.0" min="0.2" max="3" step="0.1" class="w-full px-2.5 py-2 rounded-lg tabular-nums" />
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Relação Alvo (R:R)</span>
+                <select id="sim-rr" class="w-full px-2.5 py-2 rounded-lg">
+                  <option value="1.5">1 : 1,5</option>
+                  <option value="2.0" selected>1 : 2,0</option>
+                  <option value="2.5">1 : 2,5</option>
+                  <option value="3.0">1 : 3,0</option>
+                </select>
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Cenário de Mercado</span>
+                <select id="sim-regime" class="w-full px-2.5 py-2 rounded-lg">
+                  <option value="mixed" selected>Misto (Realista)</option>
+                  <option value="trend">Tendência Forte</option>
+                  <option value="chop">Lateral / Ruído</option>
+                </select>
+              </label>
+              <label class="space-y-1 block">
+                <span class="text-[var(--muted-foreground)]">Kill Switch (Stops/Dia)</span>
+                <input id="sim-kill-stops" type="number" value="2" min="1" max="5" class="w-full px-2.5 py-2 rounded-lg tabular-nums" />
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="btn-run-backtest" type="button" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                ▶ Rodar Backtest (200 Candles)
+              </button>
+              <button id="btn-run-paper-live" type="button" class="px-3.5 py-2 rounded-lg font-medium bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+                Simular Passo a Passo (Ao Vivo)
+              </button>
+              <button id="btn-send-sim-to-ai" type="button" class="px-3.5 py-2 rounded-lg font-medium bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+                Auditar Resultado na IA Vértice →
+              </button>
+              <span id="sim-status-label" class="text-[var(--muted-foreground)] ml-auto">Pronto para simular (0% de capital real em risco)</span>
+            </div>
+          </div>
+
+          <!-- KPI RESULTS OF SIMULATION -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Líquido (pós taxas/IR)</div>
+              <div id="sim-kpi-net" class="text-lg font-bold font-mono tabular-nums">R$ 0,00</div>
+              <div id="sim-kpi-tax" class="text-[var(--muted-foreground)] tabular-nums">Taxas + IR: R$ 0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Win Rate / Trades</div>
+              <div id="sim-kpi-wr" class="text-lg font-bold font-mono tabular-nums">0%</div>
+              <div id="sim-kpi-trades" class="text-[var(--muted-foreground)] tabular-nums">0W / 0L</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Fator de Lucro</div>
+              <div id="sim-kpi-pf" class="text-lg font-bold font-mono tabular-nums">0,00</div>
+              <div id="sim-kpi-dd" class="text-[var(--muted-foreground)] tabular-nums">Drawdown: R$ 0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Bloqueios do Filtro IA</div>
+              <div id="sim-kpi-blocked" class="text-lg font-bold font-mono tabular-nums text-[var(--primary)]">0</div>
+              <div class="text-[var(--muted-foreground)]">Entradas ruins evitadas</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Comparativo s/ Filtro</div>
+              <div id="sim-kpi-compare" class="text-lg font-bold font-mono tabular-nums">R$ 0,00</div>
+              <div class="text-[var(--muted-foreground)]">Motor quant puro</div>
+            </div>
+          </div>
+
+          <!-- EQUITY CHART + DECISION LOG -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <div class="xl:col-span-7 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <h3 class="text-sm font-semibold">Curva de Capital do Simulador</h3>
+                <span class="text-[var(--muted-foreground)]">Verde = Com Filtro IA • Tracejado = Sem Filtro</span>
+              </div>
+              <div class="h-[240px] w-full">
+                <canvas id="canvas-sim-equity" class="h-full"></canvas>
+              </div>
+            </div>
+
+            <div class="xl:col-span-5 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5 flex flex-col" style="max-height: 310px;">
+              <h3 class="text-sm font-semibold">Log de Decisões do Motor Híbrido</h3>
+              <div id="sim-decision-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs font-mono">
+                <div class="text-[var(--muted-foreground)]">Clique em "Rodar Backtest" para ver cada decisão de entrada, stop, alvo e bloqueio do Filtro IA.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- ========================================================= -->
@@ -4806,6 +4949,308 @@
         });
       }
 
+
+      // ==========================================================
+      // 19. SIMULADOR DE ESTRATÉGIA HÍBRIDA (QUANT + FILTRO IA)
+      // ==========================================================
+      let lastSimReport = null;
+      let paperLiveTimer = null;
+
+      function generateSimCandles(asset, count, regime) {
+        const spec = ASSET_SPECS[asset] || ASSET_SPECS.WINJ26;
+        const candles = [];
+        let price = spec.base;
+        let cumPV = 0, cumV = 0;
+        let trendDir = Math.random() > 0.5 ? 1 : -1;
+
+        for (let i = 0; i < count; i++) {
+          if (i % 40 === 0) trendDir = Math.random() > 0.45 ? trendDir : -trendDir;
+          const isNewsWindow = (i % 50 === 18 || i % 50 === 19 || i % 50 === 38);
+          let drift = 0;
+          if (regime === 'trend') drift = trendDir * spec.vol * 0.22 + (Math.random() - 0.5) * spec.vol * 0.85;
+          else if (regime === 'chop') drift = (Math.random() - 0.5) * spec.vol * 1.15;
+          else drift = (i % 60 < 35 ? trendDir * spec.vol * 0.14 : 0) + (Math.random() - 0.5) * spec.vol * (isNewsWindow ? 2.1 : 0.95);
+
+          const open = price;
+          const close = Math.max(spec.base * 0.7, open + drift);
+          const high = Math.max(open, close) + Math.random() * spec.vol * (isNewsWindow ? 1.2 : 0.55);
+          const low = Math.min(open, close) - Math.random() * spec.vol * (isNewsWindow ? 1.2 : 0.55);
+          const volume = Math.round((isNewsWindow ? 5500 : 1800) + Math.random() * 2500);
+          const typ = (high + low + close) / 3;
+          cumPV += typ * volume;
+          cumV += volume;
+          const day = Math.floor(i / 40) + 1;
+          const min = 9 * 60 + (i % 40) * 10;
+          const hh = String(Math.floor(min / 60)).padStart(2, '0');
+          const mm = String(min % 60).padStart(2, '0');
+          candles.push({
+            idx: i, day, time: `D${day} ${hh}:${mm}`,
+            open, high, low, close, volume, vwap: cumPV / cumV,
+            isNews: isNewsWindow
+          });
+          price = close;
+        }
+        return candles;
+      }
+
+      function runStrategyOnCandles(candles, cfg, useFilter) {
+        const spec = ASSET_SPECS[cfg.asset] || ASSET_SPECS.WINJ26;
+        const closes = candles.map((c) => c.close);
+        const ema9 = calcEMA(closes, 9);
+        const ema21 = calcEMA(closes, 21);
+
+        let equity = 0, peak = 0, maxDD = 0;
+        let grossWins = 0, grossLosses = 0, totalFees = 0;
+        let wins = 0, losses = 0, blocked = 0;
+        let consecLossesToday = 0, lastDay = 1;
+        const curve = [0];
+        const logs = [];
+
+        const riskBRL = cfg.capital * (cfg.riskPct / 100);
+        const stopPts = spec.vol * 1.15;
+        const targetPts = stopPts * cfg.rr;
+        const qty = Math.max(1, Math.floor(riskBRL / (stopPts * spec.tickValue)));
+
+        for (let i = 22; i < candles.length - 4; i++) {
+          const c = candles[i];
+          if (c.day !== lastDay) { consecLossesToday = 0; lastDay = c.day; }
+
+          const spreadEma = Math.abs(ema9[i] - ema21[i]);
+          const isChoppy = spreadEma < spec.vol * 0.18;
+          const bullSignal = c.close > c.vwap && ema9[i] > ema21[i] && c.close > c.open;
+          const bearSignal = c.close < c.vwap && ema9[i] < ema21[i] && c.close < c.open;
+
+          if (!bullSignal && !bearSignal) continue;
+          const side = bullSignal ? 'Compra' : 'Venda';
+
+          if (useFilter) {
+            if (c.isNews) {
+              blocked++;
+              logs.push({ type: 'block', text: `[${c.time}] BLOQUEADO (Filtro Macro): Janela de notícia 3/3 — ${side} ignorada.` });
+              continue;
+            }
+            if (isChoppy) {
+              blocked++;
+              logs.push({ type: 'block', text: `[${c.time}] BLOQUEADO (IA Anti-Ruído): Médias coladas (mercado lateral).` });
+              continue;
+            }
+            if (consecLossesToday >= cfg.killStops) {
+              blocked++;
+              logs.push({ type: 'block', text: `[${c.time}] KILL SWITCH: ${cfg.killStops} stops no dia — operações pausadas até amanhã.` });
+              continue;
+            }
+          }
+
+          // Simulate execution over next 4 candles
+          const entry = c.close;
+          const slippage = spec.vol * 0.06;
+          let exit = candles[i + 4].close;
+          let outcome = 'Tempo';
+
+          for (let j = i + 1; j <= i + 4; j++) {
+            const bar = candles[j];
+            if (side === 'Compra') {
+              if (bar.low <= entry - stopPts) { exit = entry - stopPts - slippage; outcome = 'Stop'; break; }
+              if (bar.high >= entry + targetPts) { exit = entry + targetPts - slippage; outcome = 'Alvo'; break; }
+            } else {
+              if (bar.high >= entry + stopPts) { exit = entry + stopPts + slippage; outcome = 'Stop'; break; }
+              if (bar.low <= entry - targetPts) { exit = entry - targetPts + slippage; outcome = 'Alvo'; break; }
+            }
+          }
+
+          const diff = side === 'Compra' ? (exit - entry) : (entry - exit);
+          const gross = diff * spec.tickValue * qty;
+          const fees = spec.feePerUnit * qty * 2;
+          const net = gross - fees;
+          totalFees += fees;
+          equity += net;
+          if (equity > peak) peak = equity;
+          const dd = peak - equity;
+          if (dd > maxDD) maxDD = dd;
+
+          if (net >= 0) {
+            wins++; grossWins += net; consecLossesToday = 0;
+          } else {
+            losses++; grossLosses += Math.abs(net); consecLossesToday++;
+          }
+
+          curve.push(equity);
+          logs.push({
+            type: net >= 0 ? 'win' : 'loss',
+            text: `[${c.time}] ${side} ${qty}x ${cfg.asset} (${outcome}) → ${fmtBRL(net, true)}`
+          });
+          i += 3; // cooldown after exit
+        }
+
+        const irTax = equity > 0 ? equity * 0.20 : 0;
+        const netAfterTax = equity - irTax;
+        const total = wins + losses;
+        const wr = total ? (wins / total) * 100 : 0;
+        const pf = grossLosses > 0 ? grossWins / grossLosses : (grossWins > 0 ? 9.99 : 0);
+
+        return { netAfterTax, rawNet: equity, totalFees, irTax, wins, losses, total, wr, pf, maxDD, blocked, curve, logs };
+      }
+
+      function drawSimEquityChart(curveMain, curveBase) {
+        const canvas = document.getElementById('canvas-sim-equity');
+        if (!canvas || canvas.offsetWidth === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.offsetWidth;
+        const h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        const allVals = [0, ...curveMain, ...curveBase];
+        let minV = Math.min(...allVals);
+        let maxV = Math.max(...allVals);
+        const span = Math.max(200, maxV - minV);
+        minV -= span * 0.1;
+        maxV += span * 0.1;
+
+        const padL = 66, padR = 14, padT = 16, padB = 24;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+        const yAt = (v) => padT + ((maxV - v) / (maxV - minV)) * ch;
+
+        // Grid
+        ctx.strokeStyle = c.border;
+        ctx.fillStyle = c.muted;
+        ctx.font = '12px monospace';
+        for (let g = 0; g <= 3; g++) {
+          const v = minV + ((maxV - minV) * g) / 3;
+          const y = yAt(v);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtBRL(v).replace(',00', ''), padL - 6, y + 4);
+        }
+
+        // Baseline (without AI filter) dashed
+        if (curveBase.length > 1) {
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          curveBase.forEach((v, i) => {
+            const x = padL + (i / (curveBase.length - 1)) * cw;
+            if (i === 0) ctx.moveTo(x, yAt(v)); else ctx.lineTo(x, yAt(v));
+          });
+          ctx.strokeStyle = c.muted;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Main curve
+        if (curveMain.length > 1) {
+          const last = curveMain[curveMain.length - 1];
+          ctx.beginPath();
+          curveMain.forEach((v, i) => {
+            const x = padL + (i / (curveMain.length - 1)) * cw;
+            if (i === 0) ctx.moveTo(x, yAt(v)); else ctx.lineTo(x, yAt(v));
+          });
+          ctx.strokeStyle = last >= 0 ? c.success : c.error;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
+      }
+
+      function readSimConfig() {
+        return {
+          asset: document.getElementById('sim-asset').value,
+          capital: Math.max(1000, Number(document.getElementById('sim-capital').value) || 25000),
+          riskPct: Math.max(0.1, Number(document.getElementById('sim-risk-pct').value) || 1.0),
+          rr: Number(document.getElementById('sim-rr').value) || 2.0,
+          regime: document.getElementById('sim-regime').value,
+          killStops: Math.max(1, Number(document.getElementById('sim-kill-stops').value) || 2),
+          useFilter: document.getElementById('sim-use-ai-filter').checked
+        };
+      }
+
+      function renderSimResult(resMain, resBase, cfg) {
+        lastSimReport = { resMain, resBase, cfg };
+        const netEl = document.getElementById('sim-kpi-net');
+        netEl.textContent = fmtBRL(resMain.netAfterTax, true);
+        netEl.className = 'text-lg font-bold font-mono tabular-nums ' + (resMain.netAfterTax >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+        document.getElementById('sim-kpi-tax').textContent = `Taxas: ${fmtBRL(resMain.totalFees)} • IR 20%: ${fmtBRL(resMain.irTax)}`;
+
+        document.getElementById('sim-kpi-wr').textContent = resMain.wr.toFixed(1) + '%';
+        document.getElementById('sim-kpi-trades').textContent = `${resMain.wins}W / ${resMain.losses}L (${resMain.total} ops)`;
+        document.getElementById('sim-kpi-pf').textContent = resMain.pf.toFixed(2).replace('.', ',');
+        document.getElementById('sim-kpi-dd').textContent = `Drawdown: -${fmtBRL(resMain.maxDD)}`;
+        document.getElementById('sim-kpi-blocked').textContent = String(resMain.blocked);
+
+        const cmpEl = document.getElementById('sim-kpi-compare');
+        cmpEl.textContent = fmtBRL(resBase.netAfterTax, true);
+        cmpEl.className = 'text-lg font-bold font-mono tabular-nums ' + (resBase.netAfterTax >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+
+        const logEl = document.getElementById('sim-decision-log');
+        logEl.innerHTML = resMain.logs.slice(-30).reverse().map((l) => {
+          const col = l.type === 'win' ? 'text-[var(--success)]' : (l.type === 'loss' ? 'text-[var(--error)]' : 'text-[var(--primary)]');
+          return `<div class="p-1.5 rounded bg-[var(--content)] ${col}">${escapeHTML(l.text)}</div>`;
+        }).join('') || '<div class="text-[var(--muted-foreground)]">Nenhum sinal gerado neste cenário.</div>';
+
+        drawSimEquityChart(resMain.curve, resBase.curve);
+      }
+
+      function bindHybridSimEvents() {
+        document.querySelectorAll('.ai-sub-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.aiSub;
+            document.querySelectorAll('.ai-sub-btn').forEach((b) => { b.dataset.active = String(b.dataset.aiSub === target); });
+            document.getElementById('ai-sub-chat').classList.toggle('hidden', target !== 'chat');
+            document.getElementById('ai-sub-sim').classList.toggle('hidden', target !== 'sim');
+            if (target === 'sim' && !lastSimReport) {
+              document.getElementById('btn-run-backtest').click();
+            } else if (target === 'sim' && lastSimReport) {
+              drawSimEquityChart(lastSimReport.resMain.curve, lastSimReport.resBase.curve);
+            }
+          });
+        });
+
+        document.getElementById('btn-run-backtest')?.addEventListener('click', () => {
+          if (paperLiveTimer) { clearInterval(paperLiveTimer); paperLiveTimer = null; }
+          const cfg = readSimConfig();
+          const candles = generateSimCandles(cfg.asset, 200, cfg.regime);
+          const resBase = runStrategyOnCandles(candles, cfg, false);
+          const resMain = runStrategyOnCandles(candles, cfg, cfg.useFilter);
+          renderSimResult(resMain, resBase, cfg);
+          document.getElementById('sim-status-label').textContent = `Backtest concluído em 200 candles (${cfg.asset} • 5 pregões simulados)`;
+        });
+
+        document.getElementById('btn-run-paper-live')?.addEventListener('click', () => {
+          if (paperLiveTimer) { clearInterval(paperLiveTimer); paperLiveTimer = null; }
+          const cfg = readSimConfig();
+          const fullCandles = generateSimCandles(cfg.asset, 200, cfg.regime);
+          let step = 45;
+          document.getElementById('sim-status-label').textContent = 'Simulando pregão passo a passo...';
+          paperLiveTimer = setInterval(() => {
+            const slice = fullCandles.slice(0, step);
+            const resBase = runStrategyOnCandles(slice, cfg, false);
+            const resMain = runStrategyOnCandles(slice, cfg, cfg.useFilter);
+            renderSimResult(resMain, resBase, cfg);
+            document.getElementById('sim-status-label').textContent = `Paper Trading ao vivo: candle ${step}/200 (${cfg.asset})`;
+            step += 15;
+            if (step > 200) {
+              clearInterval(paperLiveTimer);
+              paperLiveTimer = null;
+              document.getElementById('sim-status-label').textContent = `Simulação concluída (200/200 candles • ${cfg.asset})`;
+            }
+          }, 350);
+        });
+
+        document.getElementById('btn-send-sim-to-ai')?.addEventListener('click', () => {
+          if (!lastSimReport) document.getElementById('btn-run-backtest').click();
+          const { resMain, resBase, cfg } = lastSimReport;
+          document.querySelector('[data-ai-sub="chat"]').click();
+          const summaryPrompt = `Audite minha simulação híbrida em ${cfg.asset} (R:R 1:${cfg.rr}, Risco ${cfg.riskPct}%): Com Filtro IA foram ${resMain.total} trades, Win Rate ${resMain.wr.toFixed(1)}%, Fator de Lucro ${resMain.pf.toFixed(2)}, Líquido pós taxas/IR de ${fmtBRL(resMain.netAfterTax, true)} e ${resMain.blocked} entradas bloqueadas (vs ${fmtBRL(resBase.netAfterTax, true)} sem filtro). Quais ajustes devo testar no simulador?`;
+          handleSendAI(summaryPrompt);
+        });
+      }
+
       // Boot
       initMarketData();
       bindEvents();
@@ -4815,6 +5260,7 @@
       bindLiveDataEvents();
       bindUserEvents();
       bindCleanUIEvents();
+      bindHybridSimEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
