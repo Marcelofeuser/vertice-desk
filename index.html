@@ -111,6 +111,38 @@
       from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Clean & Calm Visual Polish */
+    .tip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--content);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+    .tip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .card-clean {
+      border-radius: 1rem;
+    }
+    .step-card {
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .step-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -127,39 +159,40 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-sim-toggle" type="button" title="Pausar ou retomar simulação de preços"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">
-          <span id="sim-dot" class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
-          <span id="sim-label" class="hidden sm:inline">Mercado Ao Vivo</span>
-          <span class="sm:hidden">Live</span>
-        </button>
-
-        <button id="btn-didactic-toggle" type="button" title="Ativar ou desativar explicações didáticas"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Modo Didático: <strong id="didactic-state">ON</strong></span>
-        </button>
-
-        
-        <button id="btn-theme-toggle" type="button" title="Alternar tema claro/escuro"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
-          <span id="theme-icon">☀️</span>
-          <span class="hidden md:inline" id="theme-label">Claro</span>
-        </button>
-        
-        
+            <div class="flex items-center gap-2 shrink-0 relative">
         <button id="btn-users-modal" type="button" title="Gerenciar ou criar novo usuário"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
+          class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
           <span id="header-user-avatar" class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px] font-bold">DM</span>
-          <span id="header-user-name" class="hidden md:inline max-w-[110px] truncate">Conta Demo</span>
+          <span id="header-user-name" class="hidden sm:inline max-w-[110px] truncate">Conta Demo</span>
         </button>
-        <button id="btn-brokers-modal" type="button" title="Acessar B3 e Corretoras Reguladas"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span class="hidden sm:inline">B3 & Corretoras</span>
-          <span class="sm:hidden">B3</span>
-        </button>
+
+        <div class="relative">
+          <button id="btn-settings-menu" type="button" aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="hidden sm:inline">Ajustes</span>
+          </button>
+
+          <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg p-2 space-y-1 z-50 text-xs">
+            <button id="btn-didactic-toggle" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--content)] cursor-pointer text-left">
+              <span>Explicações Expandidas</span>
+              <strong id="didactic-state" class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">OFF</strong>
+            </button>
+            <button id="btn-sim-toggle" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--content)] cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span id="sim-dot" class="w-2 h-2 rounded-full bg-[var(--success)]"></span><span id="sim-label">Mercado Ao Vivo</span></span>
+            </button>
+            <button id="btn-theme-toggle" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--content)] cursor-pointer text-left">
+              <span>Alternar Tema</span>
+              <span class="flex items-center gap-1"><span id="theme-icon">☀️</span><span id="theme-label">Claro</span></span>
+            </button>
+            <div class="border-t border-[var(--card-border)] my-1"></div>
+            <button id="btn-brokers-modal" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--content)] cursor-pointer text-left font-medium text-[var(--link)]">
+              <span>B3 & Corretoras Oficiais</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
         <button id="btn-new-trade" type="button"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -195,48 +228,58 @@
   <!-- MAIN SHELL -->
   <div class="flex min-h-[calc(100vh-96px)]">
     <!-- DESKTOP SIDEBAR -->
-    <aside class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] p-3 justify-between">
-      <div class="space-y-1">
-        <p class="px-3 pt-1 pb-2 text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Mesa Operacional</p>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="overview" data-active="true">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-          <span>Visão Geral (Cockpit)</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="market" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-          <span>Mercado & Gráfico</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="journal" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>Diário de Operações</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="macro" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span>Macroeconomia</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="risk" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Gestão de Risco</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="analytics" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>Performance & Playbook</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="ai" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-          <span>IA de Investimentos</span>
-        </button>
-        <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="community" data-active="false">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Comunidade & Chat</span>
-        </button>
-        <button class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="pro" data-active="false">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <span class="truncate">Mentoria & Cursos</span>
-          </span>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--warning)] text-[var(--primary-foreground)] shrink-0">PRO</span>
-        </button>
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] p-3 justify-between">
+            <div class="space-y-5">
+        <div class="space-y-1">
+          <p class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Pregão</p>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="overview" data-active="true">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Visão Geral</span>
+          </button>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="market" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span>Mercado & Gráfico</span>
+          </button>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="journal" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Diário de Operações</span>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <p class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Análise & Risco</p>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="macro" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Macroeconomia</span>
+          </button>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="risk" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Gestão de Risco</span>
+          </button>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="analytics" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Performance & Guia</span>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <p class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Evolução</p>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="ai" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+            <span>IA de Investimentos</span>
+          </button>
+          <button class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="community" data-active="false">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Comunidade & Chat</span>
+          </button>
+          <button class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left cursor-pointer" data-tab="pro" data-active="false">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span class="truncate">Mentoria & Cursos</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[var(--content)] text-[var(--warning)] border border-[var(--border)] shrink-0">PRO</span>
+          </button>
+        </div>
       </div>
 
       <!-- SIDEBAR RISK STATUS CARD -->
@@ -271,7 +314,7 @@
     </aside>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 max-w-[1440px] mx-auto w-full space-y-5">
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto w-full space-y-6">
 
       <!-- ========================================================= -->
       <!-- TAB 1: VISÃO GERAL (COCKPIT)                              -->
@@ -301,11 +344,48 @@
           </p>
         </div>
 
+        
+        <!-- ROTEIRO GUIADO DO PREGÃO (4 PASSOS DIDÁTICOS) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <button type="button" data-jump-tab="macro" class="step-card p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-left space-y-1 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[var(--primary)]">Passo 1</span>
+              <span class="text-[var(--muted-foreground)]">→</span>
+            </div>
+            <div class="font-semibold text-[var(--foreground)]">Conferir Macro</div>
+            <p class="text-[var(--muted-foreground)] leading-snug">Veja notícias 3/3 (Payroll, IPCA) antes de operar.</p>
+          </button>
+          <button type="button" data-jump-tab="risk" class="step-card p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-left space-y-1 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[var(--primary)]">Passo 2</span>
+              <span class="text-[var(--muted-foreground)]">→</span>
+            </div>
+            <div class="font-semibold text-[var(--foreground)]">Definir Mão & Stop</div>
+            <p class="text-[var(--muted-foreground)] leading-snug">Calcule contratos ideais para arriscar ≤ 1%.</p>
+          </button>
+          <button type="button" data-jump-tab="market" class="step-card p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-left space-y-1 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[var(--primary)]">Passo 3</span>
+              <span class="text-[var(--muted-foreground)]">→</span>
+            </div>
+            <div class="font-semibold text-[var(--foreground)]">Ler o Gráfico</div>
+            <p class="text-[var(--muted-foreground)] leading-snug">Cheque VWAP, tendência e correlações ao vivo.</p>
+          </button>
+          <button type="button" id="step-new-trade-btn" class="step-card p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-left space-y-1 cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[var(--primary)]">Passo 4</span>
+              <span class="text-[var(--muted-foreground)]">+</span>
+            </div>
+            <div class="font-semibold text-[var(--foreground)]">Registrar & Revisar</div>
+            <p class="text-[var(--muted-foreground)] leading-snug">Anote cada trade para a IA medir sua evolução.</p>
+          </button>
+        </div>
+
         <!-- 4 KPI CARDS -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
           <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span>Resultado Líquido</span>
+              <span class="inline-flex items-center gap-1.5">Resultado Líquido <button type="button" data-tip="pnl" class="tip-btn" title="O que é?">?</button></span>
               <span id="kpi-pnl-badge" class="px-2 py-0.5 rounded-md font-medium bg-[var(--content)]">--</span>
             </div>
             <div id="kpi-pnl" class="text-2xl font-bold tabular-nums tracking-tight">R$ 0,00</div>
@@ -314,7 +394,7 @@
 
           <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span>Taxa de Acerto & Payoff</span>
+              <span class="inline-flex items-center gap-1.5">Taxa de Acerto & Payoff <button type="button" data-tip="winrate" class="tip-btn" title="O que é?">?</button></span>
               <span id="kpi-win-count" class="font-mono tabular-nums">0W / 0L</span>
             </div>
             <div class="flex items-baseline gap-2.5">
@@ -326,7 +406,7 @@
 
           <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span>Fator de Lucro</span>
+              <span class="inline-flex items-center gap-1.5">Fator de Lucro <button type="button" data-tip="pf" class="tip-btn" title="O que é?">?</button></span>
               <span class="didactic-inline px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]" title="Total de ganhos dividido pelo total de perdas. Acima de 1,50 indica boa vantagem estatística.">Ideal &gt; 1,50</span>
             </div>
             <div id="kpi-pf" class="text-2xl font-bold tabular-nums tracking-tight">0,00</div>
@@ -335,7 +415,7 @@
 
           <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span>Drawdown Máximo</span>
+              <span class="inline-flex items-center gap-1.5">Drawdown Máximo <button type="button" data-tip="dd" class="tip-btn" title="O que é?">?</button></span>
               <span id="kpi-discipline-badge" class="px-2 py-0.5 rounded-md font-medium bg-[var(--content)]">--</span>
             </div>
             <div id="kpi-dd" class="text-2xl font-bold tabular-nums tracking-tight">R$ 0,00</div>
@@ -1608,6 +1688,16 @@
         <strong class="text-[var(--foreground)]">Como os resultados são gerados:</strong> Ao criar o usuário, o sistema calibra automaticamente o Stop Diário, Meta Diária e Calculadora de Risco a partir do Capital + Perfil. Conforme você registra operações em <strong>+ Nova Operação</strong>, todos os KPIs (Win Rate, Payoff, Fator de Lucro, Curva de Capital e diagnósticos da IA) são calculados exclusivamente com seus dados.
       </div>
     </div>
+  </div>
+
+
+  <!-- POPOVER DIDÁTICO SOB DEMANDA -->
+  <div id="didactic-toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm p-4 rounded-2xl bg-[var(--card)] border border-[var(--primary)] shadow-xl space-y-1.5 text-xs fade-in">
+    <div class="flex items-center justify-between gap-3">
+      <span id="didactic-toast-title" class="font-semibold text-[var(--primary)]">Conceito</span>
+      <button id="btn-close-toast" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" aria-label="Fechar dica">✕</button>
+    </div>
+    <p id="didactic-toast-body" class="text-[var(--muted-foreground)] leading-relaxed"></p>
   </div>
 
   <script>
@@ -4658,6 +4748,64 @@
         loadUserWorkspace(activeUserId);
       }
 
+
+      // ==========================================================
+      // 18. CLEAN UI: MENU AJUSTES + DICAS DIDÁTICAS SOB DEMANDA
+      // ==========================================================
+      const DIDACTIC_TIPS = {
+        pnl: { title: 'Resultado Líquido (P&L)', body: 'É o lucro ou prejuízo real após descontar taxas da B3 e emolumentos. Avalie sempre o líquido, pois muitas operações curtas podem ficar positivas no bruto e negativas no líquido.' },
+        winrate: { title: 'Taxa de Acerto & Payoff', body: 'Taxa de Acerto é o % de trades positivos. Payoff é quanto você ganha em média quando acerta dividido por quanto perde quando erra. Exemplo: 50% de acerto com Payoff 1,8x já é altamente lucrativo.' },
+        pf: { title: 'Fator de Lucro (Profit Factor)', body: 'Soma de todos os ganhos dividida pela soma de todas as perdas. Abaixo de 1,0 indica prejuízo; acima de 1,50 demonstra uma estratégia com boa margem de segurança.' },
+        dd: { title: 'Drawdown Máximo', body: 'É a maior queda medida do pico de lucro até o fundo seguinte na sua curva de capital. Mantê-lo pequeno protege seu capital e seu equilíbrio emocional.' }
+      };
+
+      function showDidacticTip(key) {
+        const tip = DIDACTIC_TIPS[key];
+        if (!tip) return;
+        document.getElementById('didactic-toast-title').textContent = tip.title;
+        document.getElementById('didactic-toast-body').textContent = tip.body;
+        document.getElementById('didactic-toast').classList.remove('hidden');
+      }
+
+      function bindCleanUIEvents() {
+        // Default didactic expanded boxes OFF for a calmer initial layout (on-demand ? tips always work)
+        state.didactic = false;
+        document.body.classList.remove('didactic-on');
+        const ds = document.getElementById('didactic-state');
+        if (ds) ds.textContent = 'OFF';
+
+        // Settings dropdown toggle
+        const btn = document.getElementById('btn-settings-menu');
+        const menu = document.getElementById('settings-dropdown');
+        if (btn && menu) {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(open));
+          });
+          document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !btn.contains(e.target)) {
+              menu.classList.add('hidden');
+              btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        // Step 4 shortcut in guided flow
+        document.getElementById('step-new-trade-btn')?.addEventListener('click', openTradeModal);
+
+        // On-demand ? didactic buttons
+        document.querySelectorAll('[data-tip]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showDidacticTip(el.dataset.tip);
+          });
+        });
+        document.getElementById('btn-close-toast')?.addEventListener('click', () => {
+          document.getElementById('didactic-toast').classList.add('hidden');
+        });
+      }
+
       // Boot
       initMarketData();
       bindEvents();
@@ -4666,6 +4814,7 @@
       bindBrokerEvents();
       bindLiveDataEvents();
       bindUserEvents();
+      bindCleanUIEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
