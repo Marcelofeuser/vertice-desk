@@ -916,25 +916,61 @@
 
           <!-- DAILY LIMITS + DRAWDOWN RECOVERY TABLE -->
           <div class="space-y-4">
-            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-              <h3 class="text-sm font-semibold">Configurar Regras de Ouro Diárias</h3>
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-semibold">Cofre de Limites Operacionais</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">Regra anti-impulso: alteração permitida no máximo <strong>2x por mês</strong>, com intervalo mínimo de <strong>15 dias</strong>.</p>
+                </div>
+                <span id="vault-lock-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--success)] border border-[var(--border)]">
+                  🔓 Aberto para edição
+                </span>
+              </div>
+
+              <!-- STATUS BAR OF 15-DAY LOCK -->
+              <div id="vault-status-banner" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="vault-countdown-text" class="text-[var(--muted-foreground)]">Nenhuma trava ativa ainda. Ao salvar, os limites ficam travados por 15 dias.</span>
+                <span id="vault-monthly-quota" class="font-mono tabular-nums font-semibold text-[var(--foreground)]">0 / 2 alterações no mês</span>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <label class="space-y-1 block">
                   <span class="text-[var(--muted-foreground)]">Meta Diária (R$)</span>
-                  <input id="cfg-daily-goal" type="number" value="1500" min="100" step="100" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+                  <input id="cfg-daily-goal" type="number" value="1500" min="100" step="100" class="w-full px-3 py-2 rounded-lg tabular-nums disabled:opacity-50 disabled:cursor-not-allowed" />
                 </label>
                 <label class="space-y-1 block">
-                  <span class="text-[var(--muted-foreground)]">Stop Diário (R$)</span>
-                  <input id="cfg-daily-stop" type="number" value="600" min="50" step="50" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+                  <span class="text-[var(--muted-foreground)]">Stop Diário Máx. (R$)</span>
+                  <input id="cfg-daily-stop" type="number" value="600" min="50" step="50" class="w-full px-3 py-2 rounded-lg tabular-nums disabled:opacity-50 disabled:cursor-not-allowed" />
                 </label>
                 <label class="space-y-1 block">
-                  <span class="text-[var(--muted-foreground)]">Máx. Trades/Dia</span>
-                  <input id="cfg-max-trades" type="number" value="8" min="1" max="50" class="w-full px-3 py-2 rounded-lg tabular-nums" />
+                  <span class="text-[var(--muted-foreground)]">Máx. Trades / Dia</span>
+                  <input id="cfg-max-trades" type="number" value="8" min="1" max="50" class="w-full px-3 py-2 rounded-lg tabular-nums disabled:opacity-50 disabled:cursor-not-allowed" />
+                </label>
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Máx. Contratos / Trade</span>
+                  <input id="cfg-max-qty" type="number" value="10" min="1" max="500" class="w-full px-3 py-2 rounded-lg tabular-nums disabled:opacity-50 disabled:cursor-not-allowed" />
+                </label>
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Horário Início</span>
+                  <input id="cfg-time-start" type="time" value="09:15" class="w-full px-3 py-2 rounded-lg tabular-nums disabled:opacity-50 disabled:cursor-not-allowed" />
+                </label>
+                <label class="space-y-1 block">
+                  <span class="text-[var(--muted-foreground)]">Horário Limite</span>
+                  <input id="cfg-time-end" type="time" value="16:30" class="w-full px-3 py-2 rounded-lg tabular-nums disabled:opacity-50 disabled:cursor-not-allowed" />
                 </label>
               </div>
-              <div class="flex items-center justify-between pt-1">
-                <span id="cfg-saved-msg" class="text-xs text-[var(--success)]"></span>
-                <button id="btn-save-limits" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Salvar Limites</button>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span id="cfg-saved-msg" class="text-xs font-medium text-[var(--success)]"></span>
+                <button id="btn-save-limits" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                  🔒 Salvar e Travar por 15 Dias
+                </button>
+              </div>
+
+              <!-- AUDIT LOG OF CHANGES -->
+              <div class="pt-3 border-t border-[var(--card-border)] space-y-1.5 text-xs">
+                <div class="font-semibold text-[var(--muted-foreground)]">Histórico de Alterações do Cofre</div>
+                <div id="vault-history-list" class="space-y-1 text-[var(--muted-foreground)]"></div>
               </div>
             </div>
 
@@ -1579,6 +1615,9 @@
           <span class="text-[var(--muted-foreground)]">Observações / Aprendizado</span>
           <textarea id="f-notes" rows="2" placeholder="Ex: Entrou após rejeição na VWAP com fluxo comprador no WDO caindo..." class="w-full px-3 py-2 rounded-lg"></textarea>
         </label>
+
+        <!-- VAULT LIMIT WARNING IN NEW TRADE MODAL -->
+        <div id="trade-vault-alert" class="hidden p-3 rounded-xl bg-[var(--content)] border border-[var(--error)] text-[var(--error)] text-xs font-medium leading-relaxed"></div>
 
         <!-- PREVIEW -->
         <div id="f-preview" class="p-3 rounded-lg bg-[var(--content)] flex items-center justify-between font-mono tabular-nums"></div>
@@ -3051,7 +3090,7 @@
           if (tabId === 'market') renderMarketPanel();
           if (tabId === 'journal') renderJournal();
           if (tabId === 'macro') renderMacro();
-          if (tabId === 'risk') updateRiskCalc();
+          if (tabId === 'risk') { updateRiskCalc(); renderRiskVaultUI(); }
           if (tabId === 'analytics') renderAnalytics();
           if (tabId === 'ai') renderAIPanel();
           if (tabId === 'community') { applyCommunityView(); renderForum(); renderChatRoom(); }
@@ -4788,6 +4827,7 @@
         if (state.activeTab === 'ai') renderAIPanel();
         if (state.activeTab === 'community') { renderForum(); renderChatRoom(); }
         renderUsersList();
+        if (typeof renderRiskVaultUI === 'function') renderRiskVaultUI();
       }
 
       function calcDefaultLimits(capital, profile) {
@@ -5251,6 +5291,250 @@
         });
       }
 
+
+      // ==========================================================
+      // 20. COFRE DE LIMITES OPERACIONAIS (TRAVA DE 15 EM 15 DIAS • MÁX 2x/MÊS)
+      // ==========================================================
+      const VAULT_INTERVAL_MS = 15 * 24 * 60 * 60 * 1000; // 15 dias exatos
+      const VAULT_MAX_PER_MONTH = 2;
+
+      function getVaultStorageKey() {
+        return userKey('vertice_desk_risk_vault_v1');
+      }
+
+      function loadVaultMeta() {
+        return loadJSON(getVaultStorageKey(), {
+          lastChangedAt: null,
+          changes: [] // [{ at: ISO, month: 'YYYY-MM', summary: '...' }]
+        });
+      }
+
+      function saveVaultMeta(meta) {
+        try { localStorage.setItem(getVaultStorageKey(), JSON.stringify(meta)); } catch {}
+      }
+
+      function getCurrentMonthKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function getVaultStatus() {
+        const meta = loadVaultMeta();
+        const now = Date.now();
+        const curMonth = getCurrentMonthKey();
+        const usedThisMonth = meta.changes.filter((c) => c.month === curMonth).length;
+        const lastMs = meta.lastChangedAt ? new Date(meta.lastChangedAt).getTime() : 0;
+        const nextBy15Days = lastMs ? lastMs + VAULT_INTERVAL_MS : 0;
+        const lockedBy15Days = lastMs > 0 && now < nextBy15Days;
+        const lockedByMonth = usedThisMonth >= VAULT_MAX_PER_MONTH;
+
+        let unlockDate = null;
+        if (lockedByMonth) {
+          const d = new Date();
+          const firstNextMonth = new Date(d.getFullYear(), d.getMonth() + 1, 1, 0, 0, 0).getTime();
+          unlockDate = new Date(Math.max(firstNextMonth, nextBy15Days));
+        } else if (lockedBy15Days) {
+          unlockDate = new Date(nextBy15Days);
+        }
+
+        return {
+          meta,
+          usedThisMonth,
+          locked: lockedBy15Days || lockedByMonth,
+          lockedBy15Days,
+          lockedByMonth,
+          unlockDate
+        };
+      }
+
+      function formatRemainingTime(targetDate) {
+        const diff = Math.max(0, targetDate.getTime() - Date.now());
+        const days = Math.floor(diff / (24 * 60 * 60 * 1000));
+        const hours = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+        const dateStr = targetDate.toLocaleDateString('pt-BR');
+        return `${days} dia(s) e ${hours}h (${dateStr})`;
+      }
+
+      function renderRiskVaultUI() {
+        const st = getVaultStatus();
+        // Ensure extended defaults exist
+        if (!state.limits.maxQty) state.limits.maxQty = 10;
+        if (!state.limits.timeStart) state.limits.timeStart = '09:15';
+        if (!state.limits.timeEnd) state.limits.timeEnd = '16:30';
+
+        const fields = [
+          ['cfg-daily-goal', state.limits.goal],
+          ['cfg-daily-stop', state.limits.stop],
+          ['cfg-max-trades', state.limits.maxTrades],
+          ['cfg-max-qty', state.limits.maxQty],
+          ['cfg-time-start', state.limits.timeStart],
+          ['cfg-time-end', state.limits.timeEnd]
+        ];
+        fields.forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = val;
+            el.disabled = st.locked;
+          }
+        });
+
+        const badge = document.getElementById('vault-lock-badge');
+        const cdTxt = document.getElementById('vault-countdown-text');
+        const quota = document.getElementById('vault-monthly-quota');
+        const saveBtn = document.getElementById('btn-save-limits');
+
+        if (quota) quota.textContent = `${st.usedThisMonth} / ${VAULT_MAX_PER_MONTH} alterações no mês`;
+
+        if (st.locked) {
+          if (badge) {
+            badge.textContent = '🔒 Cofre Travado';
+            badge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--warning)] border border-[var(--warning)]';
+          }
+          if (cdTxt) {
+            const reason = st.lockedByMonth ? 'Limite mensal (2/2) atingido.' : 'Trava quinzenal (15 dias) ativa.';
+            cdTxt.innerHTML = `<strong class="text-[var(--foreground)]">${reason}</strong> Próxima alteração liberada em <strong>${formatRemainingTime(st.unlockDate)}</strong>.`;
+          }
+          if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = '🔒 Alteração Bloqueada pela Trava';
+          }
+        } else {
+          if (badge) {
+            badge.textContent = '🔓 Janela Aberta';
+            badge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--success)] border border-[var(--border)]';
+          }
+          if (cdTxt) {
+            cdTxt.textContent = 'Janela de edição liberada. Ao salvar, os novos limites ficarão travados por 15 dias.';
+          }
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '🔒 Salvar e Travar por 15 Dias';
+          }
+        }
+
+        const histEl = document.getElementById('vault-history-list');
+        if (histEl) {
+          if (!st.meta.changes.length) {
+            histEl.innerHTML = '<div class="text-[var(--muted-foreground)]">Nenhuma alteração registrada no Cofre ainda.</div>';
+          } else {
+            histEl.innerHTML = st.meta.changes.slice(0, 5).map((c) => `
+              <div class="p-2 rounded-lg bg-[var(--content)] flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[var(--foreground)]">${new Date(c.at).toLocaleString('pt-BR')}</span>
+                <span>${escapeHTML(c.summary)}</span>
+              </div>
+            `).join('');
+          }
+        }
+      }
+
+      function checkTradeAgainstVaultLimits(qty, tradeTime) {
+        const todayTrades = state.trades.filter((t) => t.date === 'Hoje');
+        const netToday = todayTrades.reduce((acc, t) => acc + computeTradeMetrics(t).net, 0);
+        const maxQty = state.limits.maxQty || 10;
+        const tStart = state.limits.timeStart || '09:15';
+        const tEnd = state.limits.timeEnd || '16:30';
+
+        if (netToday <= -state.limits.stop) {
+          return `Bloqueado pelo Cofre: Stop Diário Máximo (-${fmtBRL(state.limits.stop)}) já foi atingido hoje.`;
+        }
+        if (netToday >= state.limits.goal) {
+          return `Bloqueado pelo Cofre: Meta Diária (${fmtBRL(state.limits.goal)}) já foi batida hoje! Proteja seu lucro.`;
+        }
+        if (todayTrades.length >= state.limits.maxTrades) {
+          return `Bloqueado pelo Cofre: Limite máximo de ${state.limits.maxTrades} trades/dia já foi atingido.`;
+        }
+        if (qty > maxQty) {
+          return `Bloqueado pelo Cofre: Quantidade (${qty}) excede o máximo permitido de ${maxQty} contratos/ações por operação.`;
+        }
+        if (tradeTime && (tradeTime < tStart || tradeTime > tEnd)) {
+          return `Bloqueado pelo Cofre: Horário (${tradeTime}) fora da janela operacional permitida (${tStart} às ${tEnd}).`;
+        }
+        return null;
+      }
+
+      function bindRiskVaultEvents() {
+        // Replace old save handler by cloning button cleanly
+        const oldBtn = document.getElementById('btn-save-limits');
+        if (oldBtn) {
+          const newBtn = oldBtn.cloneNode(true);
+          oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+          newBtn.addEventListener('click', () => {
+            const st = getVaultStatus();
+            if (st.locked) {
+              renderRiskVaultUI();
+              return;
+            }
+            const goal = Math.max(50, Number(document.getElementById('cfg-daily-goal').value) || 1500);
+            const stop = Math.max(50, Number(document.getElementById('cfg-daily-stop').value) || 600);
+            const maxTrades = Math.max(1, Number(document.getElementById('cfg-max-trades').value) || 8);
+            const maxQty = Math.max(1, Number(document.getElementById('cfg-max-qty').value) || 10);
+            const timeStart = document.getElementById('cfg-time-start').value || '09:15';
+            const timeEnd = document.getElementById('cfg-time-end').value || '16:30';
+
+            const ok = confirm(
+              `CONFIRMAR TRAVA DE 15 DIAS?\n\n` +
+              `• Meta Diária: ${fmtBRL(goal)}\n` +
+              `• Stop Diário: -${fmtBRL(stop)}\n` +
+              `• Máx. Trades/Dia: ${maxTrades} | Máx. Contratos: ${maxQty}\n` +
+              `• Horário: ${timeStart} às ${timeEnd}\n\n` +
+              `Após confirmar, você só poderá alterar novamente daqui a 15 dias (limite de 2 alterações por mês).`
+            );
+            if (!ok) return;
+
+            state.limits = { goal, stop, maxTrades, maxQty, timeStart, timeEnd };
+            saveState();
+
+            const nowIso = new Date().toISOString();
+            const meta = loadVaultMeta();
+            meta.lastChangedAt = nowIso;
+            meta.changes.unshift({
+              at: nowIso,
+              month: getCurrentMonthKey(),
+              summary: `Meta ${fmtBRL(goal)} • Stop -${fmtBRL(stop)} • ${maxTrades} ops/dia • Máx ${maxQty} cts • ${timeStart}-${timeEnd}`
+            });
+            saveVaultMeta(meta);
+
+            renderSidebarRisk();
+            renderRiskVaultUI();
+            const msg = document.getElementById('cfg-saved-msg');
+            if (msg) {
+              msg.textContent = 'Limites salvos e Cofre travado por 15 dias!';
+              setTimeout(() => { msg.textContent = ''; }, 5000);
+            }
+          });
+        }
+
+        // Enforce vault limits on New Trade Modal submission (capture phase so it blocks before default submit)
+        const tradeForm = document.getElementById('trade-form');
+        if (tradeForm) {
+          tradeForm.addEventListener('submit', (e) => {
+            const qty = Number(document.getElementById('f-qty').value) || 1;
+            const tTime = document.getElementById('f-time').value || '';
+            const violation = checkTradeAgainstVaultLimits(qty, tTime);
+            const alertEl = document.getElementById('trade-vault-alert');
+            if (violation) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              if (alertEl) {
+                alertEl.textContent = '🔒 ' + violation;
+                alertEl.classList.remove('hidden');
+              }
+            } else if (alertEl) {
+              alertEl.classList.add('hidden');
+            }
+          }, true);
+
+          ['f-qty', 'f-time'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('input', () => {
+              const alertEl = document.getElementById('trade-vault-alert');
+              if (alertEl) alertEl.classList.add('hidden');
+            });
+          });
+        }
+
+        renderRiskVaultUI();
+      }
+
       // Boot
       initMarketData();
       bindEvents();
@@ -5261,6 +5545,7 @@
       bindUserEvents();
       bindCleanUIEvents();
       bindHybridSimEvents();
+      bindRiskVaultEvents();
       renderTicker();
       renderSidebarRisk();
       renderOverview();
